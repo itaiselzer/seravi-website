@@ -1,0 +1,581 @@
+/* Seravi language + currency switcher
+ * ------------------------------------------------------------
+ * English (EUR) is the default and lives in the HTML itself.
+ * Visitors from Israel (device time zone Asia/Jerusalem, or a Hebrew
+ * browser) get Hebrew, right-to-left layout and shekel prices.
+ *
+ * Override order: ?lang=he / ?lang=en in the URL  >  saved choice
+ * (the EN/עב button)  >  automatic detection.
+ *
+ * Load it in <head> with:  <script src="/i18n.js"></script>
+ * Mark translatable elements with data-i18n="key" (innerHTML is replaced),
+ * data-i18n-ph="key" (placeholder), data-i18n-title="key" (title),
+ * data-i18n-content="key" (meta content).
+ */
+(function () {
+  var STORE_KEY = 'seravi_lang';
+
+  // ---- Stripe checkout links ----------------------------------------
+  var LINKS_EUR = {
+    monthly:  'https://buy.stripe.com/bJe14n5sI8k58761NR97G03',
+    sixmonth: 'https://buy.stripe.com/28E00j2gwfMxevueAD97G05',
+    yearly:   'https://buy.stripe.com/3cIbJ19IYcAlgDC64797G04'
+  };
+  var LINKS_ILS = {
+    monthly:  'https://buy.stripe.com/00wdR9g7mcAlevu0JN97G06',
+    sixmonth: 'https://buy.stripe.com/28EdR9bR69o9drqfEH97G07',
+    yearly:   'https://buy.stripe.com/fZu5kDbR6gQB5YYdwz97G08'
+  };
+
+  // amount (smallest unit) -> currency + plan. Must match stripe-webhook.
+  var AMOUNTS = {
+    500:   { cur: 'EUR', plan: 'monthly',  shown: '€5' },
+    2700:  { cur: 'EUR', plan: 'sixmonth', shown: '€27' },
+    5000:  { cur: 'EUR', plan: 'yearly',   shown: '€50' },
+    1900:  { cur: 'ILS', plan: 'monthly',  shown: '₪19' },
+    9900:  { cur: 'ILS', plan: 'sixmonth', shown: '₪99' },
+    17900: { cur: 'ILS', plan: 'yearly',   shown: '₪179' }
+  };
+  var LEGACY_EUR = { monthly: '€5', sixmonth: '€27', yearly: '€50' };
+
+  // Legal pages have their own Hebrew files
+  var LEGAL = {
+    '/terms.html': '/terms-he.html',
+    '/privacy.html': '/privacy-he.html',
+    '/medical-disclaimer.html': '/medical-disclaimer-he.html'
+  };
+
+  // ---- detection ----------------------------------------------------
+  function detect() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    if (q === 'he' || q === 'en') {
+      try { localStorage.setItem(STORE_KEY, q); } catch (e) {}
+      return q;
+    }
+    try {
+      var saved = localStorage.getItem(STORE_KEY);
+      if (saved === 'he' || saved === 'en') return saved;
+    } catch (e) {}
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz === 'Asia/Jerusalem' || tz === 'Asia/Tel_Aviv') return 'he';
+    var primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    if (/^(he|iw)\b/i.test(primary)) return 'he';
+    return 'en';
+  }
+
+  var lang = detect();
+  var isHe = lang === 'he';
+  var path = window.location.pathname;
+
+  // Legal pages: jump to the matching language version
+  for (var en in LEGAL) {
+    if (isHe && path === en) { window.location.replace(LEGAL[en] + window.location.hash); return; }
+    if (!isHe && path === LEGAL[en]) { window.location.replace(en + window.location.hash); return; }
+  }
+
+  // ---- Hebrew dictionary --------------------------------------------
+  var HE = {
+    /* shared */
+    'common.signout': 'התנתקות',
+    'common.loading': 'טוען…',
+    'common.pleaseSignIn': 'יש להתחבר',
+    'common.backHome': 'חזרה לדף הבית',
+    'common.backToSite': '→ חזרה ל-seravi.eu',
+    'common.wrong': 'משהו השתבש. נסו שוב.',
+    'common.unknownErr': 'שגיאה לא ידועה',
+
+    /* index: meta */
+    'idx.title': 'Seravi — אחסון Nightscout בקלות',
+    'idx.metaDesc': 'Seravi הוא אחסון Nightscout מנוהל לאנשים עם סוכרת. מתחברים עם Google או Apple ומקבלים אתר Nightscout פרטי, מאוחסן באירופה, תוך דקות. 30 ימים חינם, ואז מ-₪19 לחודש. ביטול בכל עת.',
+
+    /* index: nav */
+    'idx.navHow': 'איך זה עובד',
+    'idx.navFeatures': 'יתרונות',
+    'idx.navPricing': 'מחירים',
+    'idx.navAbout': 'עלינו',
+    'idx.signIn': 'התחברות',
+    'idx.signUp': 'הרשמה / התחברות',
+    'idx.dashboard': 'ללוח הבקרה ←',
+    'idx.hi': 'שלום, {name}',
+
+    /* index: hero */
+    'idx.eyebrow': 'אחסון Nightscout מנוהל',
+    'idx.h1': 'נתוני הסוכר שלכם, <em>תמיד זמינים.</em> בלי כאב ראש.',
+    'idx.lead': 'Seravi מקימה ומפעילה עבורכם את אתר ה-Nightscout. בלי שרתים, בלי הגדרות, בלי לחץ — פשוט מתחברים ומתחילים.',
+    'idx.ctaTrial': 'להתחיל 30 ימי ניסיון חינם ←',
+    'idx.ctaHow': 'איך זה עובד',
+    'idx.re1': '30 ימים חינם',
+    'idx.re2': 'מאוחסן באירופה ומאובטח',
+    'idx.re3': 'ביטול בכל עת',
+    'idx.devNow': '115',
+    'idx.devUnit': 'mg/dL &middot; עכשיו',
+    'idx.devTrend': 'יציב ←',
+
+    /* index: strip */
+    'idx.strip1': '<b>שרתים באירופה</b> — המידע שלכם נשאר באירופה',
+    'idx.strip2': '<b>גיבויים אוטומטיים</b> כל כמה שעות',
+    'idx.strip3': '<b>תמיד מעודכן</b> לגרסת Nightscout האחרונה',
+
+    /* index: how */
+    'idx.howEyebrow': 'שלושה צעדים',
+    'idx.howH2': 'מהרשמה לאתר פעיל תוך דקות',
+    'idx.howP': 'הורדנו כל שלב מבלבל. אתם מביאים חשבון — אנחנו דואגים לכל השאר.',
+    'idx.s1h': 'מתחברים',
+    'idx.s1p': 'עם חשבון Google או Apple. בלי להמציא סיסמאות ובלי טפסים מסורבלים.',
+    'idx.s2h': 'אנחנו בונים',
+    'idx.s2p': 'אתר ה-Nightscout הפרטי שלכם נוצר ומאובטח אוטומטית. אין לכם מה להגדיר.',
+    'idx.s3h': 'מחברים ומתחילים',
+    'idx.s3p': 'מחברים את החיישן והערכים מתחילים לזרום. מכאן הכול אוטומטי — עדכונים, גיבויים וניטור כלולים.',
+
+    /* index: features */
+    'idx.fEyebrow': 'למה Seravi',
+    'idx.fH2': 'הכול מטופל, אין מה לנהל',
+    'idx.fP': 'החלקים הטכניים של Nightscout — נעלמו. מקבלים אתר שפשוט עובד, תחת השגחה מסביב לשעון.',
+    'idx.f1h': 'הקמה בלי לגעת בכלום',
+    'idx.f1p': 'מתחברים עם Google או Apple — וזהו. האתר נבנה, מאובטח ומתוחזק בשבילכם. בלי שרתים, בלי קובצי הגדרות, בלי סיסמאות לנהל.',
+    'idx.f2h': 'ניטור כל שעה',
+    'idx.f2p': 'המערכות שלנו בודקות את האתר שלכם מסביב לשעון. אם משהו משתבש, אנחנו יודעים לפניכם — ואתם מקבלים מייל, לא הפתעה.',
+    'idx.f3h': 'פרטי ומאוחסן באירופה',
+    'idx.f3p': 'המידע שלכם נשמר בחוות שרתים באירופה, פרטי ומאובטח. שלכם בלבד — לא משותף ולא נמכר, אף פעם.',
+    'idx.f4h': 'גיבויים אוטומטיים',
+    'idx.f4p': 'ההיסטוריה שלכם מגובה אוטומטית — הגנה מפני אובדן הנתונים שפוגע באחסון חינמי ובאחסון עצמי.',
+    'idx.f5h': 'תמיד מעודכן',
+    'idx.f5p': 'אנחנו מעדכנים את ה-Nightscout שלכם לגרסה האחרונה, כך שלא תישארו מאחור.',
+    'idx.f6h': 'תמיכה אנושית, בעברית',
+    'idx.f6p': 'נתקעתם בחיבור החיישן? אדם אמיתי שמכיר טכנולוגיות סוכרת עונה לכם, בעברית — לא בוט.',
+
+    /* index: pricing */
+    'idx.pEyebrow': 'מחיר פשוט',
+    'idx.pH2': '30 ימים חינם. מחיר הוגן אחד אחר כך.',
+    'idx.pP': 'אין חיוב בתקופת הניסיון. ביטול בכל עת. בוחרים איך לשלם כשמוכנים.',
+    'idx.planMonthly': 'חודשי',
+    'idx.planYearly': 'שנתי',
+    'idx.planSix': 'חצי שנתי',
+    'idx.priceMonthly': '₪19<small> לחודש</small>',
+    'idx.priceYearly': '₪179<small> לשנה</small>',
+    'idx.priceSix': '₪99<small> ל-6 חודשים</small>',
+    'idx.perMonthly': '30 ימים חינם, ואז חיוב חודשי',
+    'idx.perYearly': '30 ימים חינם, ואז חיוב פעם בשנה',
+    'idx.perSix': '30 ימים חינם, ואז חיוב פעמיים בשנה',
+    'idx.bestValue': 'הכי משתלם',
+    'idx.li1': 'אתר Nightscout פרטי משלכם',
+    'idx.li2': 'אחסון וגיבויים באירופה',
+    'idx.li3': 'ניטור והתראות כל שעה',
+    'idx.li4': 'עדכונים אוטומטיים',
+    'idx.li5': 'תמיכה אנושית בעברית',
+    'idx.liY1': 'כל מה שבמסלול החודשי',
+    'idx.liY2': 'חיסכון של כ-21% לעומת חודשי',
+    'idx.liY3': 'תמיכה בעדיפות',
+    'idx.liY4': 'מחיר נעול',
+    'idx.startTrial': 'להתחיל ניסיון חינם',
+    'idx.startTrialArrow': 'להתחיל ניסיון חינם ←',
+
+    /* index: about */
+    'idx.aEyebrow': 'ההבטחה שלנו',
+    'idx.aH2': 'נבנה בשביל אנשים, לא בשביל מהנדסים',
+    'idx.aP1': 'Nightscout היא תוכנה שמשנה חיים — אבל ההקמה שלה תמיד דרשה יותר מדי מהאנשים שהכי צריכים אותה. שרתים, סודות, מסלולים חינמיים שנשברים, אינסוף שרשורים בפורומים.',
+    'idx.aP2': 'Seravi קיימת כדי שכל זה ייעלם. אנחנו מטפלים בחלקים הקשים, ואתם מתמקדים במה שחשוב: לראות את הערכים, לשתף אותם עם מי שאתם סומכים עליו, ולהמשיך בשגרה.',
+    'idx.aP3': 'מאוחסן באירופה, פרטיות במקום הראשון, ומתוכנן להיות הדרך הקלה ביותר להפעיל Nightscout — להורים, לבני זוג ולכל מי שחי עם סוכרת.',
+    'idx.aQuote': '„הדבר האחרון שאתם צריכים זה עוד פרויקט טכני.”',
+    'idx.aQuoteP': 'האמונה הזו מכתיבה כל החלטה שלנו. אם אפשר לוותר על שלב — מוותרים. אם משהו יכול להיות אוטומטי — הוא אוטומטי. Seravi היא מה שאחסון Nightscout היה צריך להיות מההתחלה — רגוע, אמין ולא מפריע.',
+
+    /* index: final + footer */
+    'idx.finalH2': 'מוכנים כשאתם מוכנים.',
+    'idx.finalP': 'נסו את Seravi חינם ל-30 יום. אין חיוב בתקופת הניסיון — ביטול בכל עת, בלי שאלות.',
+    'idx.footTag': 'Nightscout קל ומאוחסן באירופה, לכל מי שחי עם סוכרת.',
+    'idx.footProduct': 'מוצר',
+    'idx.footCompany': 'חברה',
+    'idx.footLegal': 'מידע משפטי',
+    'idx.footStatus': 'סטטוס',
+    'idx.footContact': 'צור קשר',
+    'idx.footSupport': 'תמיכה',
+    'idx.footPrivacy': 'פרטיות',
+    'idx.footTerms': 'תנאי שימוש',
+    'idx.footMedical': 'הצהרה רפואית',
+    'idx.footCopy': '© 2026 Seravi. ללא קשר ל-Nightscout Foundation.',
+    'idx.footMade': 'נבנה באכפתיות · מאוחסן באירופה 🇪🇺',
+
+    /* index: sign-in modal */
+    'idx.mH3': 'התחילו 30 ימי ניסיון חינם',
+    'idx.mP': 'התחברו כדי להתחיל. אין חיוב בתקופת הניסיון — ביטול בכל עת.',
+    'idx.mGoogle': 'המשך עם Google',
+    'idx.mApple': 'המשך עם Apple',
+    'idx.mLegal': 'בהמשך אתם מסכימים ל<a href="/terms-he.html" style="color:var(--teal);text-decoration:underline">תנאי השימוש</a> ול<a href="/privacy-he.html" style="color:var(--teal);text-decoration:underline">מדיניות הפרטיות</a>. ביטול בכל עת.',
+    'idx.signInErr': 'ההתחברות עדיין לא מוכנה: ',
+
+    /* dashboard */
+    'db.title': 'לוח הבקרה שלכם ב-Seravi',
+    'db.loading': 'טוען את לוח הבקרה…',
+    'db.gateP': 'כדי לראות את לוח הבקרה צריך להתחבר.',
+    'db.welcome': 'ברוכים הבאים 👋',
+    'db.welcomeName': 'ברוכים הבאים, {name} 👋',
+    'db.back': 'חזרה לעמוד הראשי',
+    'db.siteH3': 'אתר ה-Nightscout שלכם',
+    'db.siteMuted': 'זה אתר ה-Nightscout הפרטי שלכם.',
+    'db.preparing': 'מכינים את האתר… זה יכול לקחת כמה דקות.',
+    'db.live': 'פעיל',
+    'db.suspended': 'האתר מושהה',
+    'db.yourSite': 'האתר שלכם',
+    'db.apiSecret': 'API secret',
+    'db.changeSecret': 'שינוי API secret',
+    'db.min12': 'לפחות 12 תווים',
+    'db.save': 'שמירה',
+    'db.cancel': 'ביטול',
+    'db.units': 'יחידות תצוגה',
+    'db.advanced': 'הגדרות מתקדמות',
+    'db.loopTitle': 'שליטה מרחוק ב-Loop',
+    'db.loopSub': 'שליחת פקודות מרחוק מ-Nightscout לאפליקציית Loop באייפון.',
+    'db.migTitle': 'מעבר מ-Nightscout אחר',
+    'db.migSub': 'העברת ההיסטוריה מאתר Nightscout קיים.',
+    'db.off': 'כבוי',
+    'db.on': 'פעיל',
+    'db.downMsg': '<strong>המנוי שלכם אינו פעיל.</strong> אתר ה-Nightscout שלכם הושהה וכרגע אינו זמין. המידע שלכם שמור — ברגע שתחדשו את המנוי למטה, האתר יחזור לפעול תוך דקה-שתיים.',
+    'db.loopWarn': '<strong>למשתמשי Loop:</strong> כך אפשר לשלוח פקודות ו-overrides מרחוק מ-Nightscout לאפליקציית Loop באייפון. תצטרכו <strong>מפתח APNS</strong> מחשבון ה-Apple Developer — אותו חשבון שבו בניתם את Loop. השמירה מפעילה מחדש את האתר (1–3 דקות).',
+    'db.apnsLabel': 'מפתח APNS (התוכן של קובץ ה-‎.p8)',
+    'db.apnsPh': '-----BEGIN PRIVATE KEY-----\n(הדביקו כאן את כל הקובץ)\n-----END PRIVATE KEY-----',
+    'db.apnsHint': 'פתחו את קובץ ה-‎.p8 שהורדתם מאפל בכל עורך טקסט והדביקו הכול, כולל שורות ה-BEGIN וה-END.',
+    'db.keyIdLabel': 'Key ID',
+    'db.keyIdPh': 'לדוגמה ABC123DEFG',
+    'db.keyIdHint': '10 תווים, מופיע ליד המפתח בפורטל ה-Apple Developer (וגם בשם הקובץ: AuthKey_<b>ABC123DEFG</b>.p8).',
+    'db.teamIdLabel': 'Team ID',
+    'db.teamIdPh': 'לדוגמה A1B2C3D4E5',
+    'db.teamIdHint': '10 תווים, מופיע בפינה העליונה של חשבון ה-Apple Developer (Membership details).',
+    'db.howInstalled': 'איך התקנתם את Loop?',
+    'db.envProdT': 'TestFlight / Browser Build',
+    'db.envProdS': 'נבנה עם GitHub, הותקן דרך TestFlight',
+    'db.envDevT': 'Xcode במחשב Mac',
+    'db.envDevS': 'נבנה והותקן עם כבל',
+    'db.loopEnable': 'הפעלת שליטה מרחוק ב-Loop',
+    'db.loopEnabling': 'מפעיל…',
+    'db.loopEnabledP': 'השליטה מרחוק ב-Loop <strong style="color:var(--teal)">פעילה</strong> באתר שלכם.',
+    'db.loopUpdate': 'עדכון הגדרות',
+    'db.loopDisable': 'כיבוי',
+    'db.loopDisabling': 'מכבה…',
+    'db.close': 'סגירה',
+    'db.planH3': 'בחרו מסלול',
+    'db.planMuted': 'מתחילים עם 30 ימים חינם. אפשר לבטל בכל שלב בתקופת הניסיון — בלי חיוב.',
+    'db.planMonthly': 'חודשי',
+    'db.planYearly': 'שנתי',
+    'db.planSix': 'חצי שנתי',
+    'db.ppMonthly': '₪19',
+    'db.ppYearly': '₪179',
+    'db.ppSix': '₪99',
+    'db.perMonthly': 'לחודש, אחרי הניסיון',
+    'db.perYearly': 'לשנה, אחרי הניסיון',
+    'db.perSix': 'כל 6 חודשים, אחרי הניסיון',
+    'db.goTrial': 'להתחיל ניסיון חינם',
+    'db.bestValue': 'הכי משתלם',
+    'db.account': 'חשבון',
+    'db.signedInAs': 'מחובר/ת בתור',
+    'db.billing': 'חיוב',
+    'db.billingMuted': 'המנוי הנוכחי שלכם.',
+    'db.plan': 'מסלול',
+    'db.price': 'מחיר',
+    'db.status': 'סטטוס',
+    'db.planSettings': 'הגדרות מסלול',
+    'db.reactivate': 'חידוש מנוי',
+    'db.opening': 'פותח…',
+    'db.lblMonthly': 'חודשי',
+    'db.lblSix': 'חצי שנתי',
+    'db.lblYearly': 'שנתי',
+    'db.lblUnknown': 'מסלול פעיל',
+    'db.stActive': 'פעיל',
+    'db.stPastDue': 'תשלום באיחור',
+    'db.stCanceled': 'בוטל',
+    'db.siteSuspendedMuted': 'האתר שלכם מושהה כרגע.',
+    'db.siteReadyMuted': 'אתר ה-Nightscout הפרטי שלכם מוכן.',
+    'db.buildingMuted': 'אנחנו בונים את האתר שלכם עכשיו.',
+    'db.secretTooShort': 'ה-API secret צריך לפחות 12 תווים ({n}/12).',
+    'db.secretConfirm': 'לשנות את ה-API secret? האתר יופעל מחדש (1–3 דקות) והאפליקציה שמעלה את נתוני החיישן תפסיק לעבוד עד שתעדכנו גם בה את ה-secret.',
+    'db.secretOk': '✓ ה-secret עודכן. האתר מופעל מחדש (1–3 דקות) — עדכנו אותו גם באפליקציית ההעלאה.',
+    'db.couldNotUpdate': 'לא הצלחנו לעדכן: ',
+    'db.unitsConfirm': 'לשנות את יחידות התצוגה ל-{label}? האתר יופעל מחדש (1–3 דקות).',
+    'db.unitsOk': '✓ היחידות שונו ל-{label}. האתר מופעל מחדש (1–3 דקות). אם הדפדפן שלכם כבר ביקר באתר, ייתכן שתצטרכו להחליף יחידות פעם אחת גם בתפריט ההגדרות ☰ של האתר.',
+    'db.unitsFail': 'לא הצלחנו לשנות יחידות: ',
+    'db.loopDetail': 'Key ID: {key} · Team ID: {team} · {env}',
+    'db.envXcode': 'בנייה ב-Xcode',
+    'db.envTF': 'TestFlight / Browser Build',
+    'db.loopDisableConfirm': 'לכבות את השליטה מרחוק ב-Loop? פקודות מרחוק מ-Nightscout יפסיקו לעבוד. האתר יופעל מחדש (1–3 דקות).',
+    'db.loopDisabledOk': '✓ השליטה מרחוק ב-Loop כובתה. האתר מופעל מחדש (1–3 דקות).',
+    'db.loopDisableFail': 'לא הצלחנו לכבות: ',
+    'db.loopNeedKey': 'הדביקו את כל התוכן של קובץ המפתח ‎.p8 (כולל שורות ה-BEGIN/END).',
+    'db.loopBadKeyId': 'ה-Key ID צריך להיות בדיוק 10 אותיות/ספרות.',
+    'db.loopBadTeamId': 'ה-Team ID צריך להיות בדיוק 10 אותיות/ספרות.',
+    'db.loopNeedEnv': 'בחרו איך התקנתם את Loop.',
+    'db.loopEnableConfirm': 'להפעיל שליטה מרחוק ב-Loop? האתר יופעל מחדש (1–3 דקות).',
+    'db.loopEnabledOk': '✓ השליטה מרחוק ב-Loop הופעלה. האתר מופעל מחדש (1–3 דקות) — אחרי זה, פקודות מרחוק מ-Nightscout אמורות להגיע לאפליקציית Loop.',
+    'db.loopEnableFail': 'לא הצלחנו להפעיל: ',
+    'db.portalFail': 'לא הצלחנו לפתוח את פורטל החיוב: ',
+    'db.portalWrong': 'משהו השתבש בפתיחת החיוב.',
+
+    /* setup */
+    'su.title': 'הקמת האתר שלכם — Seravi',
+    'su.gateP': 'כדי להקים את האתר צריך להתחבר.',
+    'su.step': 'שלב אחרון',
+    'su.h1': 'הקמת אתר ה-Nightscout שלכם',
+    'su.lead': 'שני פרטים קצרים ואנחנו בונים לכם את האתר הפרטי.',
+    'su.userLabel': 'בחרו כתובת לאתר',
+    'su.userPh': 'yourname',
+    'su.userHint': 'אותיות באנגלית קטנות, ספרות ומקפים בלבד. זו תהיה כתובת האתר שלכם.',
+    'su.secretLabel': 'ה-API secret שלכם',
+    'su.secretPh': 'לפחות 12 תווים',
+    'su.generate': 'יצירה',
+    'su.secretHint': 'הוא מגן על האתר שלכם. שמרו אותו בסוד — תשתמשו בו כדי לחבר את החיישן. עוברים מ-Nightscout קיים? הזינו את ה-secret הנוכחי כדי שאפליקציית ההעלאה תמשיך לעבוד.',
+    'su.create': 'צרו לי את האתר',
+    'su.creating': 'יוצר…',
+    'su.tooShort': 'קצר מדי (לפחות 3 תווים).',
+    'su.reserved': 'השם הזה שמור — בחרו שם אחר.',
+    'su.checking': 'בודק זמינות…',
+    'su.taken': 'מצטערים, הכתובת הזו תפוסה.',
+    'su.available': '✓ {addr} פנויה',
+    'su.needs12': 'צריך לפחות 12 תווים ({n}/12).',
+    'su.looksGood': '✓ נראה טוב',
+    'su.dup': 'הכתובת הזו נתפסה הרגע, או שכבר הקמתם אתר. נסו שם אחר.',
+    'su.wrongMsg': 'משהו השתבש: ',
+
+    /* welcome */
+    'wl.title': 'ברוכים הבאים ל-Seravi',
+    'wl.gateP': 'כדי לראות את העמוד הזה צריך להתחבר.',
+    'wl.step': 'ברוכים הבאים',
+    'wl.h1': 'הכול מוכן 🎉',
+    'wl.h1Name': 'הכול מוכן, {name} 🎉',
+    'wl.lead': 'אנחנו מכינים את האתר שלכם ב-Seravi. בינתיים, בחרו מה הלאה.',
+    'wl.building': 'בונים את האתר…',
+    'wl.pendingText': 'זה לוקח בערך 1–2 דקות. אפשר לבחור מה לעשות הלאה בזמן שאנחנו מקימים אותו.',
+    'wl.live': '✓ האתר שלכם פעיל בכתובת <strong id="liveUrl"></strong>',
+    'wl.freshH': 'להתחיל מאפס',
+    'wl.freshP': 'עוברים ללוח הבקרה ומתחילים להשתמש באתר ה-Nightscout החדש מיד.',
+    'wl.freshGo': 'קחו אותי לשם ←',
+    'wl.migH': 'להעביר את הנתונים שלי',
+    'wl.migP': 'מעבירים את ההיסטוריה מאתר Nightscout קיים כדי לא להתחיל מאפס.',
+    'wl.migGo': 'להעביר עכשיו ←',
+    'wl.skip': 'אפשר לעשות את זה גם אחר כך מ<a href="/dashboard.html">לוח הבקרה</a>.',
+
+    /* migrate */
+    'mg.title': 'מעבר מ-Nightscout אחר — Seravi',
+    'mg.gateP': 'כדי להעביר נתונים צריך להתחבר.',
+    'mg.back': 'חזרה ללוח הבקרה',
+    'mg.h1': 'מעבר מ-Nightscout אחר',
+    'mg.lead': 'נעתיק את ההיסטוריה שלכם (ערכים, טיפולים, פרופיל, סטטוס מכשירים) מאתר ה-Nightscout הנוכחי לאתר החדש ב-Seravi. האתר הנוכחי לא ישתנה.',
+    'mg.warn': '<strong>השאירו את הלשונית פתוחה</strong> בזמן ההעברה. סגירה תעצור את התהליך — אפשר לחזור ולהמשיך אחר כך.',
+    'mg.urlLabel': 'כתובת ה-Nightscout הנוכחי',
+    'mg.urlHint': 'הכתובת המלאה של אתר ה-Nightscout הקיים, כולל https://',
+    'mg.secLabel': 'ה-API secret של הכתובת שלמעלה',
+    'mg.secPh': 'ה-API secret של האתר הקיים',
+    'mg.secHint': 'זה ה-secret שבו אתם משתמשים כדי להעלות נתונים לאתר ההוא. אנחנו לא שומרים אותו.',
+    'mg.rangeLabel': 'כמה נתונים להעביר?',
+    'mg.rAll': 'את כל הנתונים',
+    'mg.r730': 'השנתיים האחרונות',
+    'mg.r365': 'השנה האחרונה',
+    'mg.r180': 'חצי השנה האחרונה',
+    'mg.r90': '3 החודשים האחרונים',
+    'mg.rangeHint': 'פחות נתונים = העברה מהירה יותר. תמיד אפשר להעביר עוד אחר כך.',
+    'mg.start': 'להתחיל העברה',
+    'mg.starting': 'מתחיל…',
+    'mg.inProgress': 'ההעברה בעיצומה',
+    'mg.kProfile': 'פרופיל',
+    'mg.kEntries': 'ערכים (מדידות סוכר)',
+    'mg.kTreatments': 'טיפולים',
+    'mg.kDevice': 'סטטוס מכשירים',
+    'mg.waiting': 'ממתין…',
+    'mg.fetching': 'מוריד…',
+    'mg.uploading': 'מעלה…',
+    'mg.noneSkipped': 'לא נמצא (דילגנו)',
+    'mg.profileDone': 'הושלם — פרופיל אחד',
+    'mg.profileExisting': 'דילגנו (יש כבר פרופיל בשימוש)',
+    'mg.skipped': 'דילגנו',
+    'mg.startingS': 'מתחיל…',
+    'mg.fetchDay': 'מוריד יום {n}…',
+    'mg.fetchWeek': 'מוריד שבוע {n}…',
+    'mg.uploadingN': 'מעלה {n}…',
+    'mg.noneFound': 'לא נמצא',
+    'mg.uploaded': '{n} הועלו',
+    'mg.failed': ' ({n} נכשלו)',
+    'mg.finished': '<strong>✓ ההעברה הסתיימה.</strong><br>ערכים: {e} &middot; טיפולים: {t} &middot; סטטוס מכשירים: {d} &middot; פרופיל: {p}<br>',
+    'mg.yes': 'כן',
+    'mg.skippedWord': 'דילגנו',
+    'mg.openSite': 'לפתוח את האתר שלכם ב-Seravi ←',
+    'mg.needHttps': 'יש לכלול https:// בכתובת.',
+    'mg.needSecret': 'הזינו את ה-API secret של האתר הנוכחי.',
+    'mg.notReady': 'האתר שלכם ב-Seravi עוד לא מוכן. נסו שוב בעוד דקה.',
+    'mg.notActive': 'האתר שלכם ב-Seravi עוד לא פעיל. חכו שיהיה פעיל (בדקו בלוח הבקרה) לפני ההעברה.',
+    'mg.loadFail': 'לא הצלחנו לטעון את פרטי האתר: ',
+    'mg.err': 'שגיאה בהעברה: ',
+
+    /* status */
+    'st.title': 'סטטוס השירות — Seravi',
+    'st.checkingBadge': 'בודק…',
+    'st.checkingH1': 'בודקים את סטטוס השירות…',
+    'st.checkingSub': 'רגע אחד — מביאים את נתוני הניטור העדכניים.',
+    'st.mTotal': 'אתרי לקוחות',
+    'st.mUp': 'פעילים עכשיו',
+    'st.mInterval': 'תדירות בדיקה',
+    'st.howH2': 'איך עובד הניטור של Seravi',
+    'st.howP1': 'כל אתר של לקוח Seravi נבדק אוטומטית כל שעה על ידי מערכת הניטור שלנו, שרצה על תשתית נפרדת מהאתרים עצמם.',
+    'st.howP2': 'אם אתר הופך ללא זמין, הבעלים מקבלים מייל מיד, הצוות שלנו מקבל התראה באותו רגע, ומייל אישור נשלח ברגע שהאתר חוזר לפעול. אין צורך לדווח על תקלה — אנחנו כבר יודעים.',
+    'st.howP3': 'שאלות? כתבו ל-<a href="mailto:support@seravi.eu" style="color:var(--teal);text-decoration:underline">support@seravi.eu</a> — אדם אמיתי עונה.',
+    'st.lastCheck': 'בדיקה אחרונה: ',
+    'st.okBadge': 'כל המערכות תקינות',
+    'st.okH1': 'כל המערכות תקינות',
+    'st.okSub': 'כל אתרי הלקוחות פעילים ומגיבים כרגיל.',
+    'st.partBadge': 'שיבוש חלקי',
+    'st.partH1': 'חלק מהאתרים חווים תקלות',
+    'st.partSub': 'אנחנו מודעים לכך ועובדים על זה. הלקוחות שנפגעו קיבלו הודעה במייל.',
+    'st.badBadge': 'שיבוש בשירות',
+    'st.badH1': 'יש שיבוש בשירות',
+    'st.badSub': 'הצוות שלנו קיבל התראה ועובד על החזרת השירות. הלקוחות שנפגעו קיבלו הודעה במייל.',
+    'st.naBadge': 'הסטטוס לא זמין',
+    'st.naH1': 'מידע על הסטטוס לא זמין',
+    'st.naSub': 'לא הצלחנו לטעון כרגע נתוני סטטוס. זה לא בהכרח אומר שהאתרים למטה. אם האתר שלכם לא זמין, כתבו ל-support@seravi.eu.'
+  };
+
+  // ---- helpers ------------------------------------------------------
+  function fill(str, vars) {
+    if (!vars) return str;
+    return str.replace(/\{(\w+)\}/g, function (m, k) { return (k in vars) ? vars[k] : m; });
+  }
+  // t('key', 'English fallback', {vars})
+  function t(key, en, vars) {
+    var s = (isHe && HE[key] !== undefined) ? HE[key] : en;
+    return fill(s, vars);
+  }
+
+  var PERIOD = {
+    en: { monthly: '/ month', sixmonth: '/ 6 months', yearly: '/ year' },
+    he: { monthly: 'לחודש', sixmonth: 'ל-6 חודשים', yearly: 'לשנה' }
+  };
+  function priceLabel(amount, plan) {
+    var a = AMOUNTS[amount];
+    var p = a ? a.plan : plan;
+    var shown = a ? a.shown : LEGACY_EUR[plan];
+    if (!shown || !p) return '—';
+    return shown + ' ' + PERIOD[isHe ? 'he' : 'en'][p];
+  }
+  function currencyForAmount(amount) {
+    var a = AMOUNTS[amount];
+    return a ? a.cur : (isHe ? 'ILS' : 'EUR');
+  }
+  function valueForAmount(amount, plan) {
+    if (AMOUNTS[amount]) return amount / 100;
+    var fallback = isHe ? { monthly: 19, sixmonth: 99, yearly: 179 } : { monthly: 5, sixmonth: 27, yearly: 50 };
+    return fallback[plan] || fallback.monthly;
+  }
+
+  window.SERAVI = {
+    lang: lang,
+    isHe: isHe,
+    locale: isHe ? 'he-IL' : undefined,
+    currency: isHe ? 'ILS' : 'EUR',
+    links: isHe ? LINKS_ILS : LINKS_EUR,
+    t: t,
+    priceLabel: priceLabel,
+    currencyForAmount: currencyForAmount,
+    valueForAmount: valueForAmount,
+    apply: function () { applyPage(); },
+    setLang: function (l) {
+      try { localStorage.setItem(STORE_KEY, l); } catch (e) {}
+      // drop ?lang= so the saved choice wins
+      var url = window.location.pathname + window.location.hash;
+      for (var en in LEGAL) {
+        if (url.indexOf(en) === 0 && l === 'he') url = LEGAL[en] + window.location.hash;
+        if (url.indexOf(LEGAL[en]) === 0 && l === 'en') url = en + window.location.hash;
+      }
+      window.location.href = url;
+    }
+  };
+
+  // ---- apply to the page --------------------------------------------
+  var root = document.documentElement;
+  if (isHe) {
+    root.setAttribute('lang', 'he');
+    root.setAttribute('dir', 'rtl');
+    root.classList.add('i18n-pending');
+  }
+
+  // Styles: language button (always) + Hebrew fonts and RTL fixes
+  var css =
+    '.lang-toggle{font-family:inherit;font-size:.85rem;color:var(--ink-soft,#4a5b58);background:none;border:1.5px solid rgba(28,43,41,.15);padding:6px 12px;border-radius:999px;cursor:pointer;line-height:1.2;white-space:nowrap}' +
+    '.lang-toggle:hover{border-color:var(--teal,#16635a);color:var(--teal,#16635a)}' +
+    '@media(max-width:880px){.nav-cta{gap:8px}.nav-cta .btn{padding:10px 15px;font-size:.88rem;white-space:nowrap}.lang-toggle{padding:5px 9px;font-size:.8rem}}';
+  if (isHe) {
+    css +=
+      'html.i18n-pending body{visibility:hidden}' +
+      'body{font-family:"Outfit","Heebo",sans-serif}' +
+      'h1,h2,h3,.logo,.price,.pp,.num,.now,.head{font-family:"Fraunces","Frank Ruhl Libre",serif}' +
+      'em,i,[dir=rtl] .hero h1 em{font-style:normal}' +
+      '.eyebrow,.step-label{letter-spacing:.02em}' +
+      // dashboard
+      '[dir=rtl] .row .v{text-align:left}' +
+      '[dir=rtl] .row-msg{text-align:left}' +
+      '[dir=rtl] .adv-action{text-align:right}' +
+      '[dir=rtl] .adv-action:hover .adv-action-arrow{transform:translateX(-3px)}' +
+      '[dir=rtl] .backlink svg{transform:scaleX(-1)}' +
+      '[dir=rtl] #siteUrl,[dir=rtl] #siteSecret,[dir=rtl] .inline-input,[dir=rtl] .field textarea,[dir=rtl] .field input[type=text]{direction:ltr;unicode-bidi:isolate}' +
+      '@media(max-width:680px){[dir=rtl] .row .v{justify-content:flex-start;text-align:right}}' +
+      // setup + migrate inputs stay left-to-right
+      '[dir=rtl] .inputrow{direction:ltr}' +
+      '[dir=rtl] #srcUrl,[dir=rtl] #srcSecret,[dir=rtl] .log{direction:ltr;text-align:left}' +
+      '[dir=rtl] select{background-position:left 14px center;padding-right:16px;padding-left:42px}' +
+      // welcome
+      '[dir=rtl] .choice{text-align:right}' +
+      '[dir=rtl] #secret:placeholder-shown,[dir=rtl] #srcSecret:placeholder-shown,[dir=rtl] #newSecret:placeholder-shown{direction:rtl}' +
+      // index modal close button
+      '[dir=rtl] .modal-close{right:auto;left:18px}';
+    var fonts = document.createElement('link');
+    fonts.rel = 'stylesheet';
+    fonts.href = 'https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap';
+    document.head.appendChild(fonts);
+  }
+  var style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  var applied = false;
+  function applyPage() {
+    if (applied) return;
+    applied = true;
+    if (isHe) {
+      var els = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < els.length; i++) {
+        var k = els[i].getAttribute('data-i18n');
+        if (HE[k] !== undefined) {
+          if (els[i].tagName === 'TITLE') document.title = HE[k];
+          else els[i].innerHTML = HE[k];
+        }
+      }
+      var attrs = [['data-i18n-ph', 'placeholder'], ['data-i18n-title', 'title'], ['data-i18n-content', 'content']];
+      for (var a = 0; a < attrs.length; a++) {
+        var list = document.querySelectorAll('[' + attrs[a][0] + ']');
+        for (var j = 0; j < list.length; j++) {
+          var key = list[j].getAttribute(attrs[a][0]);
+          if (HE[key] !== undefined) list[j].setAttribute(attrs[a][1], HE[key]);
+        }
+      }
+      // Point legal links at the Hebrew versions
+      var links = document.querySelectorAll('a[href]');
+      for (var m = 0; m < links.length; m++) {
+        var href = links[m].getAttribute('href');
+        if (LEGAL[href]) links[m].setAttribute('href', LEGAL[href]);
+      }
+    }
+    // Language button(s)
+    var slots = document.querySelectorAll('.lang-slot');
+    for (var s = 0; s < slots.length; s++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lang-toggle';
+      b.textContent = isHe ? 'English' : 'עברית';
+      b.setAttribute('aria-label', isHe ? 'Switch to English' : 'מעבר לעברית');
+      b.addEventListener('click', function () { window.SERAVI.setLang(isHe ? 'en' : 'he'); });
+      slots[s].appendChild(b);
+    }
+    root.classList.remove('i18n-pending');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPage);
+  else applyPage();
+  // Safety net: never leave the page hidden
+  setTimeout(function () { root.classList.remove('i18n-pending'); }, 2500);
+})();

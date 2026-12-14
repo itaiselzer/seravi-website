@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Seravi dashboard</title>
+<title data-i18n="db.title">Your Seravi dashboard</title>
+<script src="/i18n.js"></script>
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,19 +134,19 @@
 <nav>
   <div class="wrap nav-inner">
     <div class="logo" id="logoLink"><span class="dot"></span>Seravi</div>
-    <button class="signout" id="signOut" style="display:none">Sign out</button>
+    <div style="display:flex;gap:10px;align-items:center"><span class="lang-slot"></span><button class="signout" id="signOut" style="display:none" data-i18n="common.signout">Sign out</button></div>
   </div>
 </nav>
 
 <div id="loading" class="wrap">
   <div class="spinner"></div>
-  <p style="color:var(--ink-soft)">Loading your dashboard…</p>
+  <p style="color:var(--ink-soft)" data-i18n="db.loading">Loading your dashboard…</p>
 </div>
 
 <div id="gate" class="wrap" style="display:none">
-  <h2>Please sign in</h2>
-  <p style="color:var(--ink-soft);max-width:34ch">You need to be signed in to view your dashboard.</p>
-  <a href="/" class="btn">Back to home</a>
+  <h2 data-i18n="common.pleaseSignIn">Please sign in</h2>
+  <p style="color:var(--ink-soft);max-width:34ch" data-i18n="db.gateP">You need to be signed in to view your dashboard.</p>
+  <a href="/" class="btn" data-i18n="common.backHome">Back to home</a>
 </div>
 
 <main id="app">
@@ -154,112 +155,112 @@
     <p class="sub" id="email"></p>
     <div class="backlink" id="backLink">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      <span>Back to main page</span>
+      <span data-i18n="db.back">Back to main page</span>
     </div>
 
     <div class="panel" id="sitePanel" style="display:none">
-      <h3>Your Nightscout site</h3>
+      <h3 data-i18n="db.siteH3">Your Nightscout site</h3>
       <p class="muted" id="siteMuted">Here's your private Nightscout site.</p>
-      <div id="sitePrep" class="status prep" style="display:none"><span class="minispin"></span>&nbsp;Preparing your site… this can take a few minutes.</div>
+      <div id="sitePrep" class="status prep" style="display:none"><span class="minispin"></span>&nbsp;<span data-i18n="db.preparing">Preparing your site… this can take a few minutes.</span></div>
       <div id="siteLive" class="status live" style="display:none"><span class="pip"></span><span id="siteLiveText">Live</span></div>
-      <div id="siteDown" class="status down" style="display:none"><span class="pip"></span>Site suspended</div>
+      <div id="siteDown" class="status down" style="display:none"><span class="pip"></span><span data-i18n="db.suspended">Site suspended</span></div>
 
       <div id="siteRows" style="margin-top:18px;display:none">
-        <div class="row"><span class="k">Your site</span><span class="v"><a id="siteUrl" href="#" target="_blank"></a></span></div>
+        <div class="row"><span class="k" data-i18n="db.yourSite">Your site</span><span class="v"><a id="siteUrl" href="#" target="_blank"></a></span></div>
         <div class="row">
-          <span class="k">API secret</span>
+          <span class="k" data-i18n="db.apiSecret">API secret</span>
           <span class="v" id="secretView">
             <span id="siteSecret">—</span>
-            <button class="edit-btn" id="secretEditBtn" title="Change API secret">✎</button>
+            <button class="edit-btn" id="secretEditBtn" title="Change API secret" data-i18n-title="db.changeSecret">✎</button>
           </span>
           <span class="v" id="secretEdit" style="display:none">
-            <input class="inline-input" id="newSecret" type="text" placeholder="At least 12 characters" autocomplete="off" spellcheck="false">
-            <button class="mini-btn" id="secretSaveBtn" title="Save" disabled>✓</button>
-            <button class="mini-btn cancel" id="secretCancelBtn" title="Cancel">✕</button>
+            <input class="inline-input" id="newSecret" type="text" placeholder="At least 12 characters" data-i18n-ph="db.min12" autocomplete="off" spellcheck="false">
+            <button class="mini-btn" id="secretSaveBtn" title="Save" data-i18n-title="db.save" disabled>✓</button>
+            <button class="mini-btn cancel" id="secretCancelBtn" title="Cancel" data-i18n-title="db.cancel">✕</button>
           </span>
         </div>
         <div class="row">
-          <span class="k">Display units</span>
+          <span class="k" data-i18n="db.units">Display units</span>
           <span class="v">
             <span class="unitpill" id="unitMgdl" data-u="mg/dl">mg/dL</span>
             <span class="unitpill" id="unitMmol" data-u="mmol">mmol/L</span>
-            <button class="mini-btn" id="unitSaveBtn" title="Save" style="display:none">✓</button>
+            <button class="mini-btn" id="unitSaveBtn" title="Save" data-i18n-title="db.save" style="display:none">✓</button>
           </span>
         </div>
       </div>
       <div class="row-msg" id="rowMsg"></div>
 
       <button class="adv-toggle" id="advToggle" style="display:none">
-        <span>Advanced settings</span>
+        <span data-i18n="db.advanced">Advanced settings</span>
         <span class="chev">▾</span>
       </button>
       <div class="adv-drop" id="advDrop">
         <button class="adv-action" id="openLoopSettings">
           <div>
-            <div class="adv-action-title">Loop remote control <span class="planpill muted" id="loopAdvPill" style="font-size:.7rem;padding:2px 9px;vertical-align:middle">Off</span></div>
-            <div class="adv-action-sub">Send remote overrides from Nightscout to the Loop app on your iPhone.</div>
+            <div class="adv-action-title"><span data-i18n="db.loopTitle">Loop remote control</span> <span class="planpill muted" id="loopAdvPill" style="font-size:.7rem;padding:2px 9px;vertical-align:middle">Off</span></div>
+            <div class="adv-action-sub" data-i18n="db.loopSub">Send remote overrides from Nightscout to the Loop app on your iPhone.</div>
           </div>
           <span class="adv-action-arrow">→</span>
         </button>
         <a class="adv-action" href="/migrate.html">
           <div>
-            <div class="adv-action-title">Migrate from another Nightscout</div>
-            <div class="adv-action-sub">Bring history from an existing Nightscout site.</div>
+            <div class="adv-action-title" data-i18n="db.migTitle">Migrate from another Nightscout</div>
+            <div class="adv-action-sub" data-i18n="db.migSub">Bring history from an existing Nightscout site.</div>
           </div>
           <span class="adv-action-arrow">→</span>
         </a>
       </div>
 
-      <div id="downMsg" class="down-msg" style="display:none">
+      <div id="downMsg" class="down-msg" style="display:none" data-i18n="db.downMsg">
         <strong>Your subscription is not active.</strong> Your Nightscout site has been suspended and is currently unreachable. Your data is safe — once you reactivate your subscription below, the site will come back online within a minute or two.
       </div>
 
       <div class="loop-box" id="loopBox">
         <div class="loop-status-row">
-          <h3 style="font-size:1.1rem;margin:0">Loop remote control</h3>
+          <h3 style="font-size:1.1rem;margin:0" data-i18n="db.loopTitle">Loop remote control</h3>
           <span class="planpill muted" id="loopBoxPill">Off</span>
         </div>
 
         <div id="loopEnableForm">
-          <div class="warn">
+          <div class="warn" data-i18n="db.loopWarn">
             <strong>For Loop users:</strong> this lets you send remote overrides and commands from Nightscout to the Loop app on your iPhone. You'll need an <strong>APNS key</strong> from your Apple Developer account — the same account you used to build Loop. Saving restarts your site (1–3 minutes).
           </div>
           <div class="field">
-            <label class="field-label">APNS key (.p8 file contents)</label>
-            <textarea id="loopKey" placeholder="-----BEGIN PRIVATE KEY-----&#10;(paste the whole file here)&#10;-----END PRIVATE KEY-----" spellcheck="false"></textarea>
-            <div class="hint">Open the .p8 file you downloaded from Apple in any text editor and paste everything, including the BEGIN and END lines.</div>
+            <label class="field-label" data-i18n="db.apnsLabel">APNS key (.p8 file contents)</label>
+            <textarea id="loopKey" data-i18n-ph="db.apnsPh" placeholder="-----BEGIN PRIVATE KEY-----&#10;(paste the whole file here)&#10;-----END PRIVATE KEY-----" spellcheck="false"></textarea>
+            <div class="hint" data-i18n="db.apnsHint">Open the .p8 file you downloaded from Apple in any text editor and paste everything, including the BEGIN and END lines.</div>
           </div>
           <div class="field">
-            <label class="field-label">Key ID</label>
-            <input type="text" id="loopKeyId" placeholder="e.g. ABC123DEFG" maxlength="10" autocomplete="off" spellcheck="false">
-            <div class="hint">10 characters, shown next to your key in the Apple Developer portal (also in the file name: AuthKey_<b>ABC123DEFG</b>.p8).</div>
+            <label class="field-label" data-i18n="db.keyIdLabel">Key ID</label>
+            <input type="text" id="loopKeyId" placeholder="e.g. ABC123DEFG" data-i18n-ph="db.keyIdPh" maxlength="10" autocomplete="off" spellcheck="false">
+            <div class="hint" data-i18n="db.keyIdHint">10 characters, shown next to your key in the Apple Developer portal (also in the file name: AuthKey_<b>ABC123DEFG</b>.p8).</div>
           </div>
           <div class="field">
-            <label class="field-label">Team ID</label>
-            <input type="text" id="loopTeamId" placeholder="e.g. A1B2C3D4E5" maxlength="10" autocomplete="off" spellcheck="false">
-            <div class="hint">10 characters, shown in the top-right of your Apple Developer account (Membership details).</div>
+            <label class="field-label" data-i18n="db.teamIdLabel">Team ID</label>
+            <input type="text" id="loopTeamId" placeholder="e.g. A1B2C3D4E5" data-i18n-ph="db.teamIdPh" maxlength="10" autocomplete="off" spellcheck="false">
+            <div class="hint" data-i18n="db.teamIdHint">10 characters, shown in the top-right of your Apple Developer account (Membership details).</div>
           </div>
           <div class="field">
-            <label class="field-label">How did you install Loop?</label>
+            <label class="field-label" data-i18n="db.howInstalled">How did you install Loop?</label>
             <div class="buildpick">
-              <div class="buildopt" data-env="production" id="envProd"><div class="bt">TestFlight / Browser Build</div><div class="bs">Built with GitHub, installed via TestFlight</div></div>
-              <div class="buildopt" data-env="development" id="envDev"><div class="bt">Xcode on a Mac</div><div class="bs">Built and installed with a cable</div></div>
+              <div class="buildopt" data-env="production" id="envProd"><div class="bt" data-i18n="db.envProdT">TestFlight / Browser Build</div><div class="bs" data-i18n="db.envProdS">Built with GitHub, installed via TestFlight</div></div>
+              <div class="buildopt" data-env="development" id="envDev"><div class="bt" data-i18n="db.envDevT">Xcode on a Mac</div><div class="bs" data-i18n="db.envDevS">Built and installed with a cable</div></div>
             </div>
           </div>
           <div class="check" id="loopCheck"></div>
           <div class="secret-actions">
-            <button class="btn small" id="loopSaveBtn">Enable Loop remote control</button>
-            <button class="btn ghost small" id="loopCancelBtn">Cancel</button>
+            <button class="btn small" id="loopSaveBtn" data-i18n="db.loopEnable">Enable Loop remote control</button>
+            <button class="btn ghost small" id="loopCancelBtn" data-i18n="db.cancel">Cancel</button>
           </div>
         </div>
 
         <div id="loopManage" style="display:none;text-align:center">
-          <p style="color:var(--ink-soft);font-size:.95rem;margin-bottom:6px">Loop remote control is <strong style="color:var(--teal)">enabled</strong> on your site.</p>
+          <p style="color:var(--ink-soft);font-size:.95rem;margin-bottom:6px" data-i18n="db.loopEnabledP">Loop remote control is <strong style="color:var(--teal)">enabled</strong> on your site.</p>
           <p style="color:var(--ink-soft);font-size:.88rem;margin-bottom:18px" id="loopManageDetail"></p>
           <div class="secret-actions">
-            <button class="btn ghost small" id="loopUpdateBtn">Update settings</button>
-            <button class="btn danger small" id="loopDisableBtn">Disable</button>
-            <button class="btn ghost small" id="loopCloseBtn">Close</button>
+            <button class="btn ghost small" id="loopUpdateBtn" data-i18n="db.loopUpdate">Update settings</button>
+            <button class="btn danger small" id="loopDisableBtn" data-i18n="db.loopDisable">Disable</button>
+            <button class="btn ghost small" id="loopCloseBtn" data-i18n="db.close">Close</button>
           </div>
         </div>
 
@@ -268,29 +269,29 @@
     </div>
 
     <div class="panel" id="planPanel" style="display:none">
-      <h3>Choose your plan</h3>
-      <p class="muted">Start with 30 days free. Cancel any time during the trial — no charge.</p>
+      <h3 data-i18n="db.planH3">Choose your plan</h3>
+      <p class="muted" data-i18n="db.planMuted">Start with 30 days free. Cancel any time during the trial — no charge.</p>
       <div class="planrow">
-        <div class="planopt" onclick="goCheckout('monthly')"><div class="pn">Monthly</div><div class="pp">€5</div><div class="pper">per month, after trial</div><span class="go">Start free trial</span></div>
-        <div class="planopt featured" onclick="goCheckout('yearly')"><span class="tagbest">Best value</span><div class="pn">Yearly</div><div class="pp">€50</div><div class="pper">per year, after trial</div><span class="go">Start free trial</span></div>
-        <div class="planopt" onclick="goCheckout('sixmonth')"><div class="pn">6 Months</div><div class="pp">€27</div><div class="pper">every 6 months, after trial</div><span class="go">Start free trial</span></div>
+        <div class="planopt" onclick="goCheckout('monthly')"><div class="pn" data-i18n="db.planMonthly">Monthly</div><div class="pp" data-i18n="db.ppMonthly">€5</div><div class="pper" data-i18n="db.perMonthly">per month, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt featured" onclick="goCheckout('yearly')"><span class="tagbest" data-i18n="db.bestValue">Best value</span><div class="pn" data-i18n="db.planYearly">Yearly</div><div class="pp" data-i18n="db.ppYearly">€50</div><div class="pper" data-i18n="db.perYearly">per year, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt" onclick="goCheckout('sixmonth')"><div class="pn" data-i18n="db.planSix">6 Months</div><div class="pp" data-i18n="db.ppSix">€27</div><div class="pper" data-i18n="db.perSix">every 6 months, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
       </div>
     </div>
 
     <div class="panel">
-      <h3>Account</h3>
-      <div class="row"><span class="k">Signed in as</span><span class="v" id="acctEmail">—</span></div>
+      <h3 data-i18n="db.account">Account</h3>
+      <div class="row"><span class="k" data-i18n="db.signedInAs">Signed in as</span><span class="v" id="acctEmail">—</span></div>
     </div>
 
     <div class="panel" id="billingPanel" style="display:none">
-      <h3>Billing</h3>
-      <p class="muted">Your current subscription.</p>
-      <div class="row"><span class="k">Plan</span><span class="v"><span class="planpill" id="billPlan">—</span></span></div>
-      <div class="row"><span class="k">Price</span><span class="v" id="billPrice">—</span></div>
-      <div class="row"><span class="k">Status</span><span class="v"><span class="planpill" id="billStatus">—</span></span></div>
+      <h3 data-i18n="db.billing">Billing</h3>
+      <p class="muted" data-i18n="db.billingMuted">Your current subscription.</p>
+      <div class="row"><span class="k" data-i18n="db.plan">Plan</span><span class="v"><span class="planpill" id="billPlan">—</span></span></div>
+      <div class="row"><span class="k" data-i18n="db.price">Price</span><span class="v" id="billPrice">—</span></div>
+      <div class="row"><span class="k" data-i18n="db.status">Status</span><span class="v"><span class="planpill" id="billStatus">—</span></span></div>
       <div class="billing-actions" id="billingActions" style="display:none">
-        <button class="btn ghost small" id="planSettingsBtn">Plan settings</button>
-        <button class="btn small" id="reactivateBtn" style="display:none">Reactivate subscription</button>
+        <button class="btn ghost small" id="planSettingsBtn" data-i18n="db.planSettings">Plan settings</button>
+        <button class="btn small" id="reactivateBtn" style="display:none" data-i18n="db.reactivate">Reactivate subscription</button>
       </div>
     </div>
   </div>
@@ -298,6 +299,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  SERAVI.apply();
+  const T = SERAVI.t;
   const SUPABASE_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co";
   const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eW9kdW1jcGxicXd4bWtmZHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NTU3ODQsImV4cCI6MjA5NTUzMTc4NH0.gGIqbHu-MWW8QmJdIehR5qJB8W2sQMB3kXTMyi0rld8";
   const FACTORY_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co/functions/v1/Factory";
@@ -307,14 +310,10 @@
   const SITE_SETTINGS_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co/functions/v1/site-settings";
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
-  const LINKS = {
-    monthly:  "https://buy.stripe.com/bJe14n5sI8k58761NR97G03",
-    sixmonth: "https://buy.stripe.com/28E00j2gwfMxevueAD97G05",
-    yearly:   "https://buy.stripe.com/3cIbJ19IYcAlgDC64797G04"
-  };
-  const PLAN_LABELS = { monthly: "Monthly", sixmonth: "6 Months", yearly: "Yearly", unknown: "Active plan" };
-  const PLAN_PRICES = { monthly: "€5 / month", sixmonth: "€27 / 6 months", yearly: "€50 / year", unknown: "—" };
-  const STATUS_LABELS = { active: "Active", past_due: "Past due", canceled: "Canceled" };
+  // Checkout links come from i18n.js: euro links in English, shekel links in Hebrew
+  const LINKS = SERAVI.links;
+  const PLAN_LABELS = { monthly: T('db.lblMonthly', "Monthly"), sixmonth: T('db.lblSix', "6 Months"), yearly: T('db.lblYearly', "Yearly"), unknown: T('db.lblUnknown', "Active plan") };
+  const STATUS_LABELS = { active: T('db.stActive', "Active"), past_due: T('db.stPastDue', "Past due"), canceled: T('db.stCanceled', "Canceled") };
 
   let currentEmail = "", session = null, user = null, currentSite = null;
 
@@ -350,7 +349,7 @@
 
   function renderLoopStatus(){
     const enabled = !!(currentSite && currentSite.loop_enabled);
-    const label = enabled ? 'On' : 'Off';
+    const label = enabled ? T('db.on', 'On') : T('db.off', 'Off');
     const advPill = document.getElementById('loopAdvPill');
     advPill.textContent = label;
     advPill.className = 'planpill ' + (enabled ? '' : 'muted');
@@ -385,15 +384,15 @@
 
     if(isSuspended){
       document.getElementById('siteDown').style.display='inline-flex';
-      document.getElementById('siteMuted').textContent = 'Your site is currently suspended.';
+      document.getElementById('siteMuted').textContent = T('db.siteSuspendedMuted', 'Your site is currently suspended.');
       document.getElementById('downMsg').style.display='block';
       return;
     }
 
     if(site.status === 'active'){
       document.getElementById('siteLive').style.display='inline-flex';
-      document.getElementById('siteLiveText').textContent='Live';
-      document.getElementById('siteMuted').textContent='Your private Nightscout site is ready.';
+      document.getElementById('siteLiveText').textContent=T('db.live', 'Live');
+      document.getElementById('siteMuted').textContent=T('db.siteReadyMuted', 'Your private Nightscout site is ready.');
       document.getElementById('siteRows').style.display='block';
       const a=document.getElementById('siteUrl'); a.href=url; a.textContent=url;
       document.getElementById('siteSecret').textContent = site.api_secret || '—';
@@ -402,7 +401,7 @@
       renderLoopStatus();
     } else {
       document.getElementById('sitePrep').style.display='inline-flex';
-      document.getElementById('siteMuted').textContent='We\u2019re building your site now.';
+      document.getElementById('siteMuted').textContent=T('db.buildingMuted', 'We\u2019re building your site now.');
     }
   }
 
@@ -412,7 +411,7 @@
     const status = payment.status || 'active';
     document.getElementById('billingPanel').style.display='block';
     document.getElementById('billPlan').textContent = PLAN_LABELS[plan] || PLAN_LABELS.unknown;
-    document.getElementById('billPrice').textContent = PLAN_PRICES[plan] || '—';
+    document.getElementById('billPrice').textContent = SERAVI.priceLabel(payment.amount, plan);
 
     const statusEl = document.getElementById('billStatus');
     statusEl.textContent = STATUS_LABELS[status] || status;
@@ -423,20 +422,20 @@
   }
 
   // Fire Google Ads conversion exactly once per paying user, on first dashboard visit
-  function maybeFireConversion(plan){
+  function maybeFireConversion(plan, amount){
     if(!user || !user.id) return;
     const key = 'seravi_conv_' + user.id;
     try{
       if(localStorage.getItem(key) === '1') return;
     }catch(e){ return; }
     if(typeof gtag !== 'function') return;
-    // Map plan to value in EUR
-    const valueMap = { monthly: 5, sixmonth: 27, yearly: 50 };
-    const value = valueMap[plan] || 5;
+    // Value + currency come from the amount actually paid (EUR or ILS)
+    const value = SERAVI.valueForAmount(amount, plan);
+    const currency = SERAVI.currencyForAmount(amount);
     gtag('event', 'conversion', {
       'send_to': 'AW-646987078/d4tcCMGQ3LocEMb6wLQC',
       'value': value,
-      'currency': 'EUR',
+      'currency': currency,
       'transaction_id': user.id
     });
     try{ localStorage.setItem(key, '1'); }catch(e){}
@@ -485,7 +484,7 @@
       secretOK = v.length >= 12;
       saveBtn.disabled = !secretOK;
       if(v.length > 0 && !secretOK){
-        rowMessage('bad', 'API secret needs at least 12 characters (' + v.length + '/12).');
+        rowMessage('bad', T('db.secretTooShort', 'API secret needs at least 12 characters ({n}/12).', { n: v.length }));
       } else {
         clearRowMessage();
       }
@@ -495,7 +494,7 @@
     saveBtn.addEventListener('click', async ()=>{
       if(!secretOK) return;
       const newSecret = input.value;
-      if(!confirm("Change your API secret? Your site will restart (1–3 min) and your CGM uploader will stop working until you update the secret there too.")) return;
+      if(!confirm(T('db.secretConfirm', "Change your API secret? Your site will restart (1–3 min) and your CGM uploader will stop working until you update the secret there too."))) return;
       saveBtn.disabled=true; clearRowMessage();
       try{
         const r = await fetch(CHANGE_SECRET_URL, {
@@ -508,13 +507,13 @@
           currentSite.api_secret = newSecret;
           document.getElementById('siteSecret').textContent = newSecret;
           closeEdit();
-          rowMessage('ok', '✓ Secret updated. Site restarting (1–3 min) — update it in your uploader too.');
+          rowMessage('ok', T('db.secretOk', '✓ Secret updated. Site restarting (1–3 min) — update it in your uploader too.'));
         } else {
-          rowMessage('bad', 'Could not update: ' + (data.error || 'unknown error'));
+          rowMessage('bad', T('db.couldNotUpdate', 'Could not update: ') + (data.error || T('common.unknownErr', 'unknown error')));
           saveBtn.disabled=false;
         }
       }catch(e){
-        rowMessage('bad', 'Something went wrong. Please try again.');
+        rowMessage('bad', T('common.wrong', 'Something went wrong. Please try again.'));
         saveBtn.disabled=false;
       }
     });
@@ -546,7 +545,7 @@
     saveBtn.addEventListener('click', async ()=>{
       if(!pendingUnits) return;
       const label = pendingUnits === 'mmol' ? 'mmol/L' : 'mg/dL';
-      if(!confirm("Change display units to " + label + "? Your site will restart (1–3 minutes).")) return;
+      if(!confirm(T('db.unitsConfirm', "Change display units to {label}? Your site will restart (1–3 minutes).", { label: label }))) return;
       saveBtn.disabled = true; clearRowMessage();
       try{
         const r = await fetch(SITE_SETTINGS_URL, {
@@ -558,18 +557,22 @@
         if(r.ok && data.ok){
           currentSite.display_units = pendingUnits;
           renderUnits();
-          rowMessage('ok', '✓ Units changed to ' + label + '. Site restarting (1–3 min). If your browser has visited the site before, you may also need to switch units once in the site\u2019s ☰ settings menu.');
+          rowMessage('ok', T('db.unitsOk', '✓ Units changed to {label}. Site restarting (1–3 min). If your browser has visited the site before, you may also need to switch units once in the site\u2019s ☰ settings menu.', { label: label }));
         } else {
-          rowMessage('bad', 'Could not change units: ' + (data.error || 'unknown error'));
+          rowMessage('bad', T('db.unitsFail', 'Could not change units: ') + (data.error || T('common.unknownErr', 'unknown error')));
         }
       }catch(e){
-        rowMessage('bad', 'Something went wrong. Please try again.');
+        rowMessage('bad', T('common.wrong', 'Something went wrong. Please try again.'));
       }
       saveBtn.disabled = false;
     });
   }
 
   let loopEnv = null;
+  function loopDetail(keyId, teamId, env){
+    const envLabel = env === 'development' ? T('db.envXcode', 'Xcode build') : T('db.envTF', 'TestFlight / Browser Build');
+    return T('db.loopDetail', 'Key ID: {key} · Team ID: {team} · {env}', { key: keyId, team: teamId, env: envLabel });
+  }
   function setupLoopUI(){
     const box = document.getElementById('loopBox');
     const enableForm = document.getElementById('loopEnableForm');
@@ -599,10 +602,7 @@
       enableForm.style.display = enabled ? 'none' : 'block';
       manage.style.display = enabled ? 'block' : 'none';
       if(enabled){
-        document.getElementById('loopManageDetail').textContent =
-          'Key ID: ' + (currentSite.loop_key_id || '—') +
-          ' · Team ID: ' + (currentSite.loop_team_id || '—') +
-          ' · ' + (currentSite.loop_environment === 'development' ? 'Xcode build' : 'TestFlight / Browser Build');
+        document.getElementById('loopManageDetail').textContent = loopDetail(currentSite.loop_key_id || '—', currentSite.loop_team_id || '—', currentSite.loop_environment);
       } else {
         if(currentSite && currentSite.loop_team_id){ teamIdInput.value = currentSite.loop_team_id; }
       }
@@ -628,10 +628,10 @@
     });
 
     document.getElementById('loopDisableBtn').addEventListener('click', async ()=>{
-      if(!confirm("Disable Loop remote control? Remote overrides from Nightscout will stop working. Your site will restart (1–3 min).")) return;
+      if(!confirm(T('db.loopDisableConfirm', "Disable Loop remote control? Remote overrides from Nightscout will stop working. Your site will restart (1–3 min)."))) return;
       msg.style.display='none';
       const btn = document.getElementById('loopDisableBtn');
-      btn.disabled=true; btn.textContent='Disabling…';
+      btn.disabled=true; btn.textContent=T('db.loopDisabling', 'Disabling…');
       try{
         const r = await fetch(LOOP_SETTINGS_URL, {
           method:'POST',
@@ -643,18 +643,18 @@
           currentSite.loop_enabled=false; currentSite.loop_apns_key=null; currentSite.loop_key_id=null; currentSite.loop_team_id=null; currentSite.loop_environment=null;
           renderLoopStatus();
           msg.className='secret-msg ok';
-          msg.textContent='✓ Loop remote control disabled. Your site is restarting (1–3 min).';
+          msg.textContent=T('db.loopDisabledOk', '✓ Loop remote control disabled. Your site is restarting (1–3 min).');
           document.getElementById('loopManage').style.display='none';
           document.getElementById('loopEnableForm').style.display='block';
         } else {
           msg.className='secret-msg bad';
-          msg.textContent='Could not disable: ' + (data.error || 'unknown error');
+          msg.textContent=T('db.loopDisableFail', 'Could not disable: ') + (data.error || T('common.unknownErr', 'unknown error'));
         }
       }catch(e){
         msg.className='secret-msg bad';
-        msg.textContent='Something went wrong. Please try again.';
+        msg.textContent=T('common.wrong', 'Something went wrong. Please try again.');
       }
-      btn.disabled=false; btn.textContent='Disable';
+      btn.disabled=false; btn.textContent=T('db.loopDisable', 'Disable');
     });
 
     saveBtn.addEventListener('click', async ()=>{
@@ -663,19 +663,19 @@
       const keyId = keyIdInput.value.trim().toUpperCase();
       const teamId = teamIdInput.value.trim().toUpperCase();
       if(!key.includes('BEGIN PRIVATE KEY')){
-        check.className='check bad'; check.textContent='Please paste the full contents of your .p8 key file (including the BEGIN/END lines).'; return;
+        check.className='check bad'; check.textContent=T('db.loopNeedKey', 'Please paste the full contents of your .p8 key file (including the BEGIN/END lines).'); return;
       }
       if(!/^[A-Z0-9]{10}$/.test(keyId)){
-        check.className='check bad'; check.textContent='Key ID should be exactly 10 letters/digits.'; return;
+        check.className='check bad'; check.textContent=T('db.loopBadKeyId', 'Key ID should be exactly 10 letters/digits.'); return;
       }
       if(!/^[A-Z0-9]{10}$/.test(teamId)){
-        check.className='check bad'; check.textContent='Team ID should be exactly 10 letters/digits.'; return;
+        check.className='check bad'; check.textContent=T('db.loopBadTeamId', 'Team ID should be exactly 10 letters/digits.'); return;
       }
       if(!loopEnv){
-        check.className='check bad'; check.textContent='Please choose how you installed Loop.'; return;
+        check.className='check bad'; check.textContent=T('db.loopNeedEnv', 'Please choose how you installed Loop.'); return;
       }
-      if(!confirm("Enable Loop remote control? Your site will restart (1–3 minutes).")) return;
-      saveBtn.disabled=true; saveBtn.textContent='Enabling…'; msg.style.display='none';
+      if(!confirm(T('db.loopEnableConfirm', "Enable Loop remote control? Your site will restart (1–3 minutes)."))) return;
+      saveBtn.disabled=true; saveBtn.textContent=T('db.loopEnabling', 'Enabling…'); msg.style.display='none';
       try{
         const r = await fetch(LOOP_SETTINGS_URL, {
           method:'POST',
@@ -687,21 +687,20 @@
           currentSite.loop_enabled=true; currentSite.loop_key_id=keyId; currentSite.loop_team_id=teamId; currentSite.loop_environment=loopEnv;
           renderLoopStatus();
           msg.className='secret-msg ok';
-          msg.textContent='✓ Loop remote control enabled. Your site is restarting (1–3 min) — after that, remote commands from Nightscout should reach your Loop app.';
+          msg.textContent=T('db.loopEnabledOk', '✓ Loop remote control enabled. Your site is restarting (1–3 min) — after that, remote commands from Nightscout should reach your Loop app.');
           keyInput.value='';
           document.getElementById('loopEnableForm').style.display='none';
           document.getElementById('loopManage').style.display='block';
-          document.getElementById('loopManageDetail').textContent =
-            'Key ID: ' + keyId + ' · Team ID: ' + teamId + ' · ' + (loopEnv === 'development' ? 'Xcode build' : 'TestFlight / Browser Build');
+          document.getElementById('loopManageDetail').textContent = loopDetail(keyId, teamId, loopEnv);
         } else {
           msg.className='secret-msg bad';
-          msg.textContent='Could not enable: ' + (data.error || 'unknown error');
+          msg.textContent=T('db.loopEnableFail', 'Could not enable: ') + (data.error || T('common.unknownErr', 'unknown error'));
         }
       }catch(e){
         msg.className='secret-msg bad';
-        msg.textContent='Something went wrong. Please try again.';
+        msg.textContent=T('common.wrong', 'Something went wrong. Please try again.');
       }
-      saveBtn.disabled=false; saveBtn.textContent='Enable Loop remote control';
+      saveBtn.disabled=false; saveBtn.textContent=T('db.loopEnable', 'Enable Loop remote control');
     });
   }
 
@@ -726,7 +725,7 @@
   async function openBillingPortal(){
     const btn = document.getElementById('planSettingsBtn');
     const orig = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Opening…';
+    btn.disabled = true; btn.textContent = T('db.opening', 'Opening…');
     try{
       const r = await fetch(BILLING_PORTAL_URL, {
         method:'POST',
@@ -737,11 +736,11 @@
       if(data.url){
         window.location.href = data.url;
       } else {
-        alert("Couldn't open billing portal: " + (data.error || 'unknown error'));
+        alert(T('db.portalFail', "Couldn't open billing portal: ") + (data.error || T('common.unknownErr', 'unknown error')));
         btn.disabled = false; btn.textContent = orig;
       }
     }catch(e){
-      alert("Something went wrong opening billing.");
+      alert(T('db.portalWrong', "Something went wrong opening billing."));
       btn.disabled = false; btn.textContent = orig;
     }
   }
@@ -757,7 +756,7 @@
     const email = user.email || "—";
     currentEmail = (email!=="—") ? email : "";
     let name = m.full_name || m.name || m.given_name || (email!=="—" ? email.split('@')[0] : "there");
-    document.getElementById('hello').textContent = "Welcome, " + name.split(' ')[0] + " 👋";
+    document.getElementById('hello').textContent = T('db.welcomeName', "Welcome, {name} 👋", { name: name.split(' ')[0] });
     document.getElementById('email').textContent = email;
     document.getElementById('acctEmail').textContent = email;
     document.getElementById('signOut').style.display = 'inline-block';
@@ -776,7 +775,7 @@
 
     // Fire Google Ads conversion if user is actively paying (only fires once per user)
     if(payment && (payment.status === 'active' || !payment.status)){
-      maybeFireConversion(payment.plan);
+      maybeFireConversion(payment.plan, payment.amount);
     }
 
     let site = null;

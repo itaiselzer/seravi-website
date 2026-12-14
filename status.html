@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seravi Status — Service health</title>
+<title data-i18n="st.title">Seravi Status — Service health</title>
+<script src="/i18n.js"></script>
 <meta name="description" content="Live service status for Seravi managed Nightscout hosting. All customer sites are monitored automatically every hour.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seravi.eu/status.html">
@@ -57,27 +58,27 @@
 <nav>
   <div class="wrap nav-inner">
     <a href="/" class="logo"><span class="dot"></span>Seravi</a>
-    <a href="/" class="back">← Back to seravi.eu</a>
+    <div style="display:flex;gap:14px;align-items:center"><span class="lang-slot"></span><a href="/" class="back" data-i18n="common.backToSite">← Back to seravi.eu</a></div>
   </div>
 </nav>
 <main>
   <div class="wrap">
     <div class="status-card">
-      <div class="badge ok" id="badge"><span class="dot"></span><span id="badgeText">Checking…</span></div>
-      <h1 id="headline">Checking service status…</h1>
-      <p class="sub" id="subline">One moment — fetching the latest monitoring data.</p>
+      <div class="badge ok" id="badge"><span class="dot"></span><span id="badgeText" data-i18n="st.checkingBadge">Checking…</span></div>
+      <h1 id="headline" data-i18n="st.checkingH1">Checking service status…</h1>
+      <p class="sub" id="subline" data-i18n="st.checkingSub">One moment — fetching the latest monitoring data.</p>
       <div class="metrics">
-        <div class="metric"><div class="num" id="mTotal">–</div><div class="lbl">Customer sites</div></div>
-        <div class="metric"><div class="num" id="mUp">–</div><div class="lbl">Online now</div></div>
-        <div class="metric"><div class="num">1h</div><div class="lbl">Check interval</div></div>
+        <div class="metric"><div class="num" id="mTotal">–</div><div class="lbl" data-i18n="st.mTotal">Customer sites</div></div>
+        <div class="metric"><div class="num" id="mUp">–</div><div class="lbl" data-i18n="st.mUp">Online now</div></div>
+        <div class="metric"><div class="num">1h</div><div class="lbl" data-i18n="st.mInterval">Check interval</div></div>
       </div>
       <div class="checked" id="checked"></div>
     </div>
     <div class="explain">
-      <h2>How Seravi monitoring works</h2>
-      <p>Every Seravi customer site is checked automatically every hour by our monitoring system, which runs on infrastructure separate from the sites themselves.</p>
-      <p>If a site becomes unreachable, its owner is notified by email immediately, our team is alerted at the same time, and a confirmation email is sent as soon as the site is restored. You never need to report an outage — we already know.</p>
-      <p>Questions? Email <a href="mailto:support@seravi.eu" style="color:var(--teal);text-decoration:underline">support@seravi.eu</a> — a real person replies.</p>
+      <h2 data-i18n="st.howH2">How Seravi monitoring works</h2>
+      <p data-i18n="st.howP1">Every Seravi customer site is checked automatically every hour by our monitoring system, which runs on infrastructure separate from the sites themselves.</p>
+      <p data-i18n="st.howP2">If a site becomes unreachable, its owner is notified by email immediately, our team is alerted at the same time, and a confirmation email is sent as soon as the site is restored. You never need to report an outage — we already know.</p>
+      <p data-i18n="st.howP3">Questions? Email <a href="mailto:support@seravi.eu" style="color:var(--teal);text-decoration:underline">support@seravi.eu</a> — a real person replies.</p>
     </div>
   </div>
 </main>
@@ -85,6 +86,8 @@
   <div class="wrap">© 2026 Seravi · <a href="/" style="color:var(--teal)">seravi.eu</a></div>
 </footer>
 <script>
+  SERAVI.apply();
+  const T = SERAVI.t;
   const STATUS_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co/functions/v1/status";
   function setState(cls, badgeText, headline, subline){
     const b = document.getElementById('badge');
@@ -103,25 +106,25 @@
       if(d.last_checked){
         const dt = new Date(d.last_checked);
         document.getElementById('checked').textContent =
-          "Last check: " + dt.toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'});
+          T('st.lastCheck', "Last check: ") + dt.toLocaleString(SERAVI.locale, {dateStyle:'medium', timeStyle:'short'});
       }
       if(d.overall === "operational"){
-        setState('ok', 'All systems operational',
-          'All systems operational',
-          'Every customer site is online and responding normally.');
+        setState('ok', T('st.okBadge', 'All systems operational'),
+          T('st.okH1', 'All systems operational'),
+          T('st.okSub', 'Every customer site is online and responding normally.'));
       } else if(d.overall === "partial"){
-        setState('warn', 'Partial disruption',
-          'Some sites are experiencing issues',
-          'We are aware and actively working on it. Affected customers have been notified by email.');
+        setState('warn', T('st.partBadge', 'Partial disruption'),
+          T('st.partH1', 'Some sites are experiencing issues'),
+          T('st.partSub', 'We are aware and actively working on it. Affected customers have been notified by email.'));
       } else {
-        setState('bad', 'Service disruption',
-          'We are experiencing a disruption',
-          'Our team has been alerted and is working on restoring service. Affected customers have been notified by email.');
+        setState('bad', T('st.badBadge', 'Service disruption'),
+          T('st.badH1', 'We are experiencing a disruption'),
+          T('st.badSub', 'Our team has been alerted and is working on restoring service. Affected customers have been notified by email.'));
       }
     } catch(e) {
-      setState('warn', 'Status unavailable',
-        'Status information unavailable',
-        'We could not load live status data right now. This does not necessarily mean sites are down. If your site is unreachable, email support@seravi.eu.');
+      setState('warn', T('st.naBadge', 'Status unavailable'),
+        T('st.naH1', 'Status information unavailable'),
+        T('st.naSub', 'We could not load live status data right now. This does not necessarily mean sites are down. If your site is unreachable, email support@seravi.eu.'));
     }
   })();
 </script>

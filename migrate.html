@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Migrate to Seravi</title>
+<title data-i18n="mg.title">Migrate to Seravi</title>
+<script src="/i18n.js"></script>
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,76 +73,76 @@
 <nav>
   <div class="nav-inner">
     <div class="logo" id="logoLink"><span class="dot"></span>Seravi</div>
-    <button class="signout" id="signOut" style="display:none">Sign out</button>
+    <div style="display:flex;gap:10px;align-items:center"><span class="lang-slot"></span><button class="signout" id="signOut" style="display:none" data-i18n="common.signout">Sign out</button></div>
   </div>
 </nav>
 
 <div id="loading" class="wrap">
   <div class="spinner"></div>
-  <p style="color:var(--ink-soft)">Loading…</p>
+  <p style="color:var(--ink-soft)" data-i18n="common.loading">Loading…</p>
 </div>
 
 <div id="gate" class="wrap" style="display:none">
-  <h2>Please sign in</h2>
-  <p style="color:var(--ink-soft);max-width:34ch">You need to be signed in to migrate.</p>
-  <a href="/" class="submit" style="display:inline-block;text-align:center;text-decoration:none;max-width:220px">Back to home</a>
+  <h2 data-i18n="common.pleaseSignIn">Please sign in</h2>
+  <p style="color:var(--ink-soft);max-width:34ch" data-i18n="mg.gateP">You need to be signed in to migrate.</p>
+  <a href="/" class="submit" style="display:inline-block;text-align:center;text-decoration:none;max-width:220px" data-i18n="common.backHome">Back to home</a>
 </div>
 
 <main id="app">
   <div class="wrap">
     <div class="backlink" id="backLink">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      <span>Back to dashboard</span>
+      <span data-i18n="mg.back">Back to dashboard</span>
     </div>
 
-    <h1 class="title">Migrate from another Nightscout</h1>
-    <p class="lead">We'll copy your history (entries, treatments, profile, device status) from your current Nightscout site into your new Seravi site. Your current site is left untouched.</p>
+    <h1 class="title" data-i18n="mg.h1">Migrate from another Nightscout</h1>
+    <p class="lead" data-i18n="mg.lead">We'll copy your history (entries, treatments, profile, device status) from your current Nightscout site into your new Seravi site. Your current site is left untouched.</p>
 
     <div class="panel" id="formPanel">
-      <div class="warn">
+      <div class="warn" data-i18n="mg.warn">
         <strong>Keep this tab open</strong> during the migration. Closing it will pause the process — you can come back and resume later.
       </div>
 
-      <label for="srcUrl">Current Nightscout URL</label>
+      <label for="srcUrl" data-i18n="mg.urlLabel">Current Nightscout URL</label>
       <input id="srcUrl" type="text" placeholder="https://yourname.nightscoutpro.com" autocomplete="off" spellcheck="false">
-      <p class="hint">The full URL of your existing Nightscout site, including https://</p>
+      <p class="hint" data-i18n="mg.urlHint">The full URL of your existing Nightscout site, including https://</p>
 
-      <label for="srcSecret">API secret for the URL above</label>
-      <input id="srcSecret" type="password" placeholder="Your existing site's API secret" autocomplete="off" spellcheck="false">
-      <p class="hint">This is the secret you use to upload data to that site. We don't store it.</p>
+      <label for="srcSecret" data-i18n="mg.secLabel">API secret for the URL above</label>
+      <input id="srcSecret" type="password" placeholder="Your existing site's API secret" data-i18n-ph="mg.secPh" autocomplete="off" spellcheck="false">
+      <p class="hint" data-i18n="mg.secHint">This is the secret you use to upload data to that site. We don't store it.</p>
 
-      <label for="rangeSel">How much data should we migrate?</label>
+      <label for="rangeSel" data-i18n="mg.rangeLabel">How much data should we migrate?</label>
       <select id="rangeSel">
-        <option value="0">All my data</option>
-        <option value="730">Last 2 years</option>
-        <option value="365">Last 1 year</option>
-        <option value="180">Last 6 months</option>
-        <option value="90">Last 3 months</option>
+        <option value="0" data-i18n="mg.rAll">All my data</option>
+        <option value="730" data-i18n="mg.r730">Last 2 years</option>
+        <option value="365" data-i18n="mg.r365">Last 1 year</option>
+        <option value="180" data-i18n="mg.r180">Last 6 months</option>
+        <option value="90" data-i18n="mg.r90">Last 3 months</option>
       </select>
-      <p class="hint">Migrating less data is faster. You can always migrate more later.</p>
+      <p class="hint" data-i18n="mg.rangeHint">Migrating less data is faster. You can always migrate more later.</p>
 
-      <button class="submit" id="startBtn">Start migration</button>
+      <button class="submit" id="startBtn" data-i18n="mg.start">Start migration</button>
       <div class="formerr" id="formErr"></div>
     </div>
 
     <div class="panel progress-panel" id="progressPanel">
-      <h3 style="font-size:1.15rem;margin-bottom:18px">Migration in progress</h3>
+      <h3 style="font-size:1.15rem;margin-bottom:18px" data-i18n="mg.inProgress">Migration in progress</h3>
 
       <div class="progress-row">
-        <span class="k">Profile</span>
-        <span class="v"><span class="stat"><span class="pip" id="pipProfile"></span><span id="statProfile">Waiting…</span></span></span>
+        <span class="k" data-i18n="mg.kProfile">Profile</span>
+        <span class="v"><span class="stat"><span class="pip" id="pipProfile"></span><span id="statProfile" data-i18n="mg.waiting">Waiting…</span></span></span>
       </div>
       <div class="progress-row">
-        <span class="k">Entries (glucose readings)</span>
-        <span class="v"><span class="stat"><span class="pip" id="pipEntries"></span><span id="statEntries">Waiting…</span></span></span>
+        <span class="k" data-i18n="mg.kEntries">Entries (glucose readings)</span>
+        <span class="v"><span class="stat"><span class="pip" id="pipEntries"></span><span id="statEntries" data-i18n="mg.waiting">Waiting…</span></span></span>
       </div>
       <div class="progress-row">
-        <span class="k">Treatments</span>
-        <span class="v"><span class="stat"><span class="pip" id="pipTreatments"></span><span id="statTreatments">Waiting…</span></span></span>
+        <span class="k" data-i18n="mg.kTreatments">Treatments</span>
+        <span class="v"><span class="stat"><span class="pip" id="pipTreatments"></span><span id="statTreatments" data-i18n="mg.waiting">Waiting…</span></span></span>
       </div>
       <div class="progress-row">
-        <span class="k">Device status</span>
-        <span class="v"><span class="stat"><span class="pip" id="pipDevicestatus"></span><span id="statDevicestatus">Waiting…</span></span></span>
+        <span class="k" data-i18n="mg.kDevice">Device status</span>
+        <span class="v"><span class="stat"><span class="pip" id="pipDevicestatus"></span><span id="statDevicestatus" data-i18n="mg.waiting">Waiting…</span></span></span>
       </div>
 
       <div class="bar"><div class="bar-fill" id="barFill"></div></div>
@@ -154,6 +155,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  SERAVI.apply();
+  const T = SERAVI.t;
   const SUPABASE_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co";
   const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eW9kdW1jcGxicXd4bWtmZHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NTU3ODQsImV4cCI6MjA5NTUzMTc4NH0.gGIqbHu-MWW8QmJdIehR5qJB8W2sQMB3kXTMyi0rld8";
   const PROXY_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co/functions/v1/migration-proxy";
@@ -169,7 +172,7 @@
   function logLine(s){
     const el = document.getElementById('log');
     el.classList.add('show');
-    const t = new Date().toLocaleTimeString();
+    const t = new Date().toLocaleTimeString(SERAVI.locale);
     el.textContent += '[' + t + '] ' + s + '\n';
     el.scrollTop = el.scrollHeight;
   }
@@ -230,10 +233,10 @@
 
   async function migrateProfile(srcUrl, srcSecret, skipProgress){
     try{
-      setStatus('Profile','Fetching…','run');
+      setStatus('Profile',T('mg.fetching','Fetching…'),'run');
       const profile = await proxyGet(srcUrl, srcSecret, '/api/v1/profile.json?count=10');
       if(!Array.isArray(profile) || profile.length===0){
-        setStatus('Profile','None found (skipped)','skip');
+        setStatus('Profile',T('mg.noneSkipped','None found (skipped)'),'skip');
         logLine('Profile: none found, skipping.');
         skipProgress.profile = true;
         return 0;
@@ -241,20 +244,20 @@
       const latest = profile[0];
       const clean = Object.assign({}, latest);
       delete clean._id;
-      setStatus('Profile','Uploading…','run');
+      setStatus('Profile',T('mg.uploading','Uploading…'),'run');
       try{
         await postToMine('/api/v1/profile.json', clean);
-        setStatus('Profile','Done — 1 profile','ok');
+        setStatus('Profile',T('mg.profileDone','Done — 1 profile'),'ok');
         logLine('Profile: migrated.');
         return 1;
       } catch(e){
-        setStatus('Profile','Skipped (existing profile in use)','skip');
+        setStatus('Profile',T('mg.profileExisting','Skipped (existing profile in use)'),'skip');
         logLine('Profile upload failed (non-fatal): ' + e.message);
         skipProgress.profile = true;
         return 0;
       }
     } catch(e){
-      setStatus('Profile','Skipped','skip');
+      setStatus('Profile',T('mg.skipped','Skipped'),'skip');
       logLine('Profile fetch failed (non-fatal): ' + e.message);
       skipProgress.profile = true;
       return 0;
@@ -262,7 +265,7 @@
   }
 
   async function migrateInDaySlices(label, key, srcUrl, srcSecret, basePath, lookbackMs){
-    setStatus(key, 'Starting…', 'run');
+    setStatus(key, T('mg.startingS','Starting…'), 'run');
     const PER_REQUEST = 500;
     const MAX_EMPTY_STREAK = 14;
     const now = Date.now();
@@ -280,7 +283,7 @@
         + '&find[date][$gte]=' + sliceStart
         + '&find[date][$lt]=' + cursorEnd;
 
-      setStatus(key, 'Fetching day ' + dayIndex + '…', 'run');
+      setStatus(key, T('mg.fetchDay','Fetching day {n}…',{n:dayIndex}), 'run');
       let batch = [];
       try{
         batch = await proxyGet(srcUrl, srcSecret, path);
@@ -300,7 +303,7 @@
         emptyStreak = 0;
         totalFetched += batch.length;
         const clean = stripIds(batch);
-        setStatus(key, 'Uploading ' + totalFetched.toLocaleString() + '…', 'run');
+        setStatus(key, T('mg.uploadingN','Uploading {n}…',{n:totalFetched.toLocaleString()}), 'run');
         try{
           await postToMine(basePath, clean);
           totalUploaded += batch.length;
@@ -315,18 +318,18 @@
     }
 
     if(totalUploaded === 0 && totalFetched === 0){
-      setStatus(key, 'None found', 'skip');
+      setStatus(key, T('mg.noneFound','None found'), 'skip');
       logLine(label + ': none found.');
     } else {
-      const failMsg = totalFailed > 0 ? ' (' + totalFailed + ' failed)' : '';
-      setStatus(key, totalUploaded.toLocaleString() + ' uploaded' + failMsg, totalFailed === 0 ? 'ok' : 'skip');
+      const failMsg = totalFailed > 0 ? T('mg.failed',' ({n} failed)',{n:totalFailed}) : '';
+      setStatus(key, T('mg.uploaded','{n} uploaded',{n:totalUploaded.toLocaleString()}) + failMsg, totalFailed === 0 ? 'ok' : 'skip');
       logLine(label + ': uploaded ' + totalUploaded + ' / fetched ' + totalFetched + (totalFailed?(' / failed ' + totalFailed):''));
     }
     return totalUploaded;
   }
 
   async function migrateInWeekSlices(label, key, srcUrl, srcSecret, basePath, lookbackMs){
-    setStatus(key, 'Starting…', 'run');
+    setStatus(key, T('mg.startingS','Starting…'), 'run');
     const PER_REQUEST = 10000;
     const MAX_EMPTY_STREAK = 4;
     const now = Date.now();
@@ -344,7 +347,7 @@
         + '&find[created_at][$gte]=' + new Date(sliceStart).toISOString()
         + '&find[created_at][$lt]=' + new Date(cursorEnd).toISOString();
 
-      setStatus(key, 'Fetching week ' + weekIndex + '…', 'run');
+      setStatus(key, T('mg.fetchWeek','Fetching week {n}…',{n:weekIndex}), 'run');
       let batch = [];
       try{
         batch = await proxyGet(srcUrl, srcSecret, path);
@@ -364,7 +367,7 @@
         emptyStreak = 0;
         totalFetched += batch.length;
         const clean = stripIds(batch);
-        setStatus(key, 'Uploading ' + totalFetched.toLocaleString() + '…', 'run');
+        setStatus(key, T('mg.uploadingN','Uploading {n}…',{n:totalFetched.toLocaleString()}), 'run');
         try{
           await postToMine(basePath, clean);
           totalUploaded += batch.length;
@@ -379,11 +382,11 @@
     }
 
     if(totalUploaded === 0 && totalFetched === 0){
-      setStatus(key, 'None found', 'skip');
+      setStatus(key, T('mg.noneFound','None found'), 'skip');
       logLine(label + ': none found.');
     } else {
-      const failMsg = totalFailed > 0 ? ' (' + totalFailed + ' failed)' : '';
-      setStatus(key, totalUploaded.toLocaleString() + ' uploaded' + failMsg, totalFailed === 0 ? 'ok' : 'skip');
+      const failMsg = totalFailed > 0 ? T('mg.failed',' ({n} failed)',{n:totalFailed}) : '';
+      setStatus(key, T('mg.uploaded','{n} uploaded',{n:totalUploaded.toLocaleString()}) + failMsg, totalFailed === 0 ? 'ok' : 'skip');
       logLine(label + ': uploaded ' + totalUploaded + ' / fetched ' + totalFetched + (totalFailed?(' / failed ' + totalFailed):''));
     }
     return totalUploaded;
@@ -418,12 +421,13 @@
     const sum = document.getElementById('summary');
     sum.classList.add('show');
     sum.innerHTML =
-      '<strong>✓ Migration finished.</strong><br>' +
-      'Entries: ' + totals.entries.toLocaleString() + ' &middot; ' +
-      'Treatments: ' + totals.treatments.toLocaleString() + ' &middot; ' +
-      'Device status: ' + totals.devicestatus.toLocaleString() + ' &middot; ' +
-      'Profile: ' + (totals.profile ? 'yes' : 'skipped') + '<br>' +
-      '<a href="https://' + mySite.subdomain + '" target="_blank" style="color:var(--teal-deep);font-weight:600">Open your Seravi site →</a>';
+      T('mg.finished', '<strong>✓ Migration finished.</strong><br>Entries: {e} &middot; Treatments: {t} &middot; Device status: {d} &middot; Profile: {p}<br>', {
+        e: totals.entries.toLocaleString(),
+        t: totals.treatments.toLocaleString(),
+        d: totals.devicestatus.toLocaleString(),
+        p: totals.profile ? T('mg.yes', 'yes') : T('mg.skippedWord', 'skipped')
+      }) +
+      '<a href="https://' + mySite.subdomain + '" target="_blank" style="color:var(--teal-deep);font-weight:600">' + T('mg.openSite', 'Open your Seravi site →') + '</a>';
   }
 
   document.getElementById('startBtn').addEventListener('click', async ()=>{
@@ -434,19 +438,19 @@
     const srcSecret = document.getElementById('srcSecret').value;
     const lookbackDays = parseInt(document.getElementById('rangeSel').value, 10) || 0;
 
-    if(!srcUrl.startsWith('http')){ err.textContent = 'Please include https:// in the URL.'; err.classList.add('show'); return; }
-    if(!srcSecret || srcSecret.length < 8){ err.textContent = 'Please enter the API secret for your current site.'; err.classList.add('show'); return; }
-    if(!mySite){ err.textContent = "Your Seravi site isn't ready yet. Please try again in a minute."; err.classList.add('show'); return; }
+    if(!srcUrl.startsWith('http')){ err.textContent = T('mg.needHttps', 'Please include https:// in the URL.'); err.classList.add('show'); return; }
+    if(!srcSecret || srcSecret.length < 8){ err.textContent = T('mg.needSecret', 'Please enter the API secret for your current site.'); err.classList.add('show'); return; }
+    if(!mySite){ err.textContent = T('mg.notReady', "Your Seravi site isn't ready yet. Please try again in a minute."); err.classList.add('show'); return; }
 
-    btn.disabled = true; btn.textContent = 'Starting…';
+    btn.disabled = true; btn.textContent = T('mg.starting', 'Starting…');
 
     try{
       mySite.api_secret_sha1 = await sha1Hex(mySite.api_secret);
       await runMigration(srcUrl, srcSecret, lookbackDays);
     } catch(e){
-      err.textContent = 'Migration error: ' + (e.message || e);
+      err.textContent = T('mg.err', 'Migration error: ') + (e.message || e);
       err.classList.add('show');
-      btn.disabled = false; btn.textContent = 'Start migration';
+      btn.disabled = false; btn.textContent = T('mg.start', 'Start migration');
     }
   });
 
@@ -461,14 +465,14 @@
       const { data: row } = await sb.from('sites').select('*').eq('user_id', user.id).maybeSingle();
       if(!row || row.status !== 'active'){
         document.getElementById('formErr').textContent =
-          "Your Seravi site isn't active yet. Please wait until it's live (check your dashboard) before migrating.";
+          T('mg.notActive', "Your Seravi site isn't active yet. Please wait until it's live (check your dashboard) before migrating.");
         document.getElementById('formErr').classList.add('show');
         document.getElementById('startBtn').disabled = true;
       } else {
         mySite = row;
       }
     } catch(e){
-      document.getElementById('formErr').textContent = 'Could not load your site info: ' + e.message;
+      document.getElementById('formErr').textContent = T('mg.loadFail', 'Could not load your site info: ') + e.message;
       document.getElementById('formErr').classList.add('show');
     }
 

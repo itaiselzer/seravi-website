@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Set up your Seravi site</title>
+<title data-i18n="su.title">Set up your Seravi site</title>
+<script src="/i18n.js"></script>
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,44 +53,45 @@
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+    <span class="lang-slot"></span>
   </div>
 </nav>
 
 <div id="loading" class="wrap">
   <div class="spinner"></div>
-  <p style="color:var(--ink-soft)">Loading…</p>
+  <p style="color:var(--ink-soft)" data-i18n="common.loading">Loading…</p>
 </div>
 
 <div id="gate" class="wrap" style="display:none">
-  <h2>Please sign in</h2>
-  <p style="color:var(--ink-soft);max-width:34ch">You need to be signed in to set up your site.</p>
-  <a href="/" class="submit" style="max-width:220px;display:inline-block;text-align:center;text-decoration:none">Back to home</a>
+  <h2 data-i18n="common.pleaseSignIn">Please sign in</h2>
+  <p style="color:var(--ink-soft);max-width:34ch" data-i18n="su.gateP">You need to be signed in to set up your site.</p>
+  <a href="/" class="submit" style="max-width:220px;display:inline-block;text-align:center;text-decoration:none" data-i18n="common.backHome">Back to home</a>
 </div>
 
 <main id="app">
   <div class="wrap">
-    <div class="step-label">Final step</div>
-    <h1 class="title">Set up your Nightscout site</h1>
-    <p class="lead">Two quick details and we'll build your private site.</p>
+    <div class="step-label" data-i18n="su.step">Final step</div>
+    <h1 class="title" data-i18n="su.h1">Set up your Nightscout site</h1>
+    <p class="lead" data-i18n="su.lead">Two quick details and we'll build your private site.</p>
 
     <div class="panel" id="formPanel">
-      <label for="username">Choose your site address</label>
+      <label for="username" data-i18n="su.userLabel">Choose your site address</label>
       <div class="inputrow">
         <input id="username" type="text" placeholder="yourname" autocomplete="off" autocapitalize="off" spellcheck="false">
         <span class="suffix">.seravi.eu</span>
       </div>
       <div class="check" id="userCheck"></div>
-      <p class="hint">Lowercase letters, numbers and hyphens only. This becomes your site's web address.</p>
+      <p class="hint" data-i18n="su.userHint">Lowercase letters, numbers and hyphens only. This becomes your site's web address.</p>
 
-      <label for="secret">Your API secret</label>
+      <label for="secret" data-i18n="su.secretLabel">Your API secret</label>
       <div class="inputrow">
-        <input id="secret" type="text" placeholder="At least 12 characters" autocomplete="off" spellcheck="false">
-        <button class="genbtn" id="genBtn" type="button">Generate</button>
+        <input id="secret" type="text" placeholder="At least 12 characters" data-i18n-ph="su.secretPh" autocomplete="off" spellcheck="false">
+        <button class="genbtn" id="genBtn" type="button" data-i18n="su.generate">Generate</button>
       </div>
       <div class="check" id="secretCheck"></div>
-      <p class="hint">This protects your site. Keep it private — you'll use it to connect your CGM. Migrating from an existing Nightscout? Enter your current secret to keep your uploader working.</p>
+      <p class="hint" data-i18n="su.secretHint">This protects your site. Keep it private — you'll use it to connect your CGM. Migrating from an existing Nightscout? Enter your current secret to keep your uploader working.</p>
 
-      <button class="submit" id="submitBtn" disabled>Create my site</button>
+      <button class="submit" id="submitBtn" disabled data-i18n="su.create">Create my site</button>
       <div class="formerr" id="formErr"></div>
     </div>
   </div>
@@ -97,6 +99,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  SERAVI.apply();
+  const T = SERAVI.t;
   const SUPABASE_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co";
   const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eW9kdW1jcGxicXd4bWtmZHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NTU3ODQsImV4cCI6MjA5NTUzMTc4NH0.gGIqbHu-MWW8QmJdIehR5qJB8W2sQMB3kXTMyi0rld8";
   const FACTORY_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co/functions/v1/Factory";
@@ -115,15 +119,15 @@
     userInput.value = v;
     userOK = false; refreshSubmit();
     clearTimeout(checkTimer);
-    if(v.length < 3){ userCheck.className='check bad'; userCheck.textContent = v.length?'Too short (min 3 characters).':''; return; }
-    if(RESERVED.includes(v)){ userCheck.className='check bad'; userCheck.textContent='That name is reserved — pick another.'; return; }
-    userCheck.className='check'; userCheck.textContent='Checking availability…';
+    if(v.length < 3){ userCheck.className='check bad'; userCheck.textContent = v.length?T('su.tooShort', 'Too short (min 3 characters).'):''; return; }
+    if(RESERVED.includes(v)){ userCheck.className='check bad'; userCheck.textContent=T('su.reserved', 'That name is reserved — pick another.'); return; }
+    userCheck.className='check'; userCheck.textContent=T('su.checking', 'Checking availability…');
     checkTimer = setTimeout(async ()=>{
       try{
         const { data, error } = await sb.from('sites').select('username').eq('username', v).maybeSingle();
         if(error){ userCheck.className='check'; userCheck.textContent=''; userOK=true; refreshSubmit(); return; }
-        if(data){ userCheck.className='check bad'; userCheck.textContent='Sorry, that address is taken.'; userOK=false; }
-        else { userCheck.className='check ok'; userCheck.textContent='✓ '+v+'.seravi.eu is available'; userOK=true; }
+        if(data){ userCheck.className='check bad'; userCheck.textContent=T('su.taken', 'Sorry, that address is taken.'); userOK=false; }
+        else { userCheck.className='check ok'; userCheck.textContent=T('su.available', '✓ {addr} is available', { addr: v+'.seravi.eu' }); userOK=true; }
       }catch(e){ userCheck.className='check'; userCheck.textContent=''; userOK=true; }
       refreshSubmit();
     }, 450);
@@ -134,8 +138,8 @@
   function validateSecret(){
     const v = secretInput.value;
     if(v.length === 0){ secretCheck.textContent=''; secretOK=false; }
-    else if(v.length < 12){ secretCheck.className='check bad'; secretCheck.textContent='Needs at least 12 characters ('+v.length+'/12).'; secretOK=false; }
-    else { secretCheck.className='check ok'; secretCheck.textContent='✓ Looks good'; secretOK=true; }
+    else if(v.length < 12){ secretCheck.className='check bad'; secretCheck.textContent=T('su.needs12', 'Needs at least 12 characters ({n}/12).', { n: v.length }); secretOK=false; }
+    else { secretCheck.className='check ok'; secretCheck.textContent=T('su.looksGood', '✓ Looks good'); secretOK=true; }
     refreshSubmit();
   }
   secretInput.addEventListener('input', validateSecret);
@@ -159,7 +163,7 @@
 
   document.getElementById('submitBtn').addEventListener('click', async ()=>{
     const btn=document.getElementById('submitBtn'); const err=document.getElementById('formErr');
-    err.classList.remove('show'); btn.disabled=true; btn.textContent='Creating…';
+    err.classList.remove('show'); btn.disabled=true; btn.textContent=T('su.creating', 'Creating…');
     const username = userInput.value.trim();
     const secret = secretInput.value;
     const fqdn = username + '.seravi.eu';
@@ -174,19 +178,19 @@
       });
       if(error){
         if((error.message||'').toLowerCase().includes('duplicate')){
-          err.textContent = 'That address was just taken, or you already set up a site. Try another name.';
+          err.textContent = T('su.dup', 'That address was just taken, or you already set up a site. Try another name.');
         } else {
-          err.textContent = 'Something went wrong: ' + error.message;
+          err.textContent = T('su.wrongMsg', 'Something went wrong: ') + error.message;
         }
-        err.classList.add('show'); btn.disabled=false; btn.textContent='Create my site'; return;
+        err.classList.add('show'); btn.disabled=false; btn.textContent=T('su.create', 'Create my site'); return;
       }
 
       await triggerFactory();
       window.location.href = '/welcome.html';
 
     }catch(e){
-      err.textContent='Something went wrong. Please try again.'; err.classList.add('show');
-      btn.disabled=false; btn.textContent='Create my site';
+      err.textContent=T('common.wrong', 'Something went wrong. Please try again.'); err.classList.add('show');
+      btn.disabled=false; btn.textContent=T('su.create', 'Create my site');
     }
   });
 

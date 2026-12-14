@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome to Seravi</title>
+<title data-i18n="wl.title">Welcome to Seravi</title>
+<script src="/i18n.js"></script>
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,59 +56,61 @@
 <nav>
   <div class="nav-inner">
     <div class="logo" id="logoLink"><span class="dot"></span>Seravi</div>
-    <button class="signout" id="signOut" style="display:none">Sign out</button>
+    <div style="display:flex;gap:10px;align-items:center"><span class="lang-slot"></span><button class="signout" id="signOut" style="display:none" data-i18n="common.signout">Sign out</button></div>
   </div>
 </nav>
 
 <div id="loading" class="wrap">
   <div class="spinner"></div>
-  <p style="color:var(--ink-soft)">Loading…</p>
+  <p style="color:var(--ink-soft)" data-i18n="common.loading">Loading…</p>
 </div>
 
 <div id="gate" class="wrap" style="display:none">
-  <h2>Please sign in</h2>
-  <p style="color:var(--ink-soft);max-width:34ch">You need to be signed in to view this page.</p>
-  <a href="/" class="submit" style="background:var(--teal);color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none">Back to home</a>
+  <h2 data-i18n="common.pleaseSignIn">Please sign in</h2>
+  <p style="color:var(--ink-soft);max-width:34ch" data-i18n="wl.gateP">You need to be signed in to view this page.</p>
+  <a href="/" class="submit" style="background:var(--teal);color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none" data-i18n="common.backHome">Back to home</a>
 </div>
 
 <main id="app">
   <div class="wrap">
-    <div class="step-label">Welcome</div>
-    <h1 class="title" id="welcomeTitle">You're all set 🎉</h1>
-    <p class="lead" id="welcomeSub">Your Seravi site is being prepared. While we work on it, choose what's next.</p>
+    <div class="step-label" data-i18n="wl.step">Welcome</div>
+    <h1 class="title" id="welcomeTitle" data-i18n="wl.h1">You're all set 🎉</h1>
+    <p class="lead" id="welcomeSub" data-i18n="wl.lead">Your Seravi site is being prepared. While we work on it, choose what's next.</p>
 
     <div id="pendingCard" class="pending-card">
       <div class="minispin"></div>
-      <h3>Building your site…</h3>
-      <p id="pendingText">This takes about 1–2 minutes. You can pick what you'd like to do next while we set it up.</p>
+      <h3 data-i18n="wl.building">Building your site…</h3>
+      <p id="pendingText" data-i18n="wl.pendingText">This takes about 1–2 minutes. You can pick what you'd like to do next while we set it up.</p>
     </div>
 
-    <div id="liveRow" class="live-row">
+    <div id="liveRow" class="live-row" data-i18n="wl.live">
       ✓ Your site is live at <strong id="liveUrl"></strong>
     </div>
 
     <div class="choice-grid">
       <a href="/dashboard.html" class="choice" id="choiceFresh">
         <div class="choice-ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></div>
-        <h3>Start fresh</h3>
-        <p>Go to your dashboard and start using your new Nightscout site right away.</p>
-        <span class="arrow">Take me there →</span>
+        <h3 data-i18n="wl.freshH">Start fresh</h3>
+        <p data-i18n="wl.freshP">Go to your dashboard and start using your new Nightscout site right away.</p>
+        <span class="arrow" data-i18n="wl.freshGo">Take me there →</span>
       </a>
 
       <a href="/migrate.html" class="choice" id="choiceMigrate">
         <div class="choice-ico"><svg viewBox="0 0 24 24"><path d="M3 12h13M13 5l7 7-7 7"/></svg></div>
-        <h3>Migrate my data</h3>
-        <p>Bring your history from an existing Nightscout site so you don't start from scratch.</p>
-        <span class="arrow">Migrate now →</span>
+        <h3 data-i18n="wl.migH">Migrate my data</h3>
+        <p data-i18n="wl.migP">Bring your history from an existing Nightscout site so you don't start from scratch.</p>
+        <span class="arrow" data-i18n="wl.migGo">Migrate now →</span>
       </a>
     </div>
 
-    <p class="skip">You can do this later from the <a href="/dashboard.html">dashboard</a> too.</p>
+    <p class="skip" data-i18n="wl.skip">You can do this later from the <a href="/dashboard.html">dashboard</a> too.</p>
   </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  SERAVI.apply();
+  const T = SERAVI.t;
   const SUPABASE_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co";
   const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eW9kdW1jcGxicXd4bWtmZHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NTU3ODQsImV4cCI6MjA5NTUzMTc4NH0.gGIqbHu-MWW8QmJdIehR5qJB8W2sQMB3kXTMyi0rld8";
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
@@ -142,7 +145,7 @@
     const m = user.user_metadata || {};
     let name = m.full_name || m.name || m.given_name || (user.email ? user.email.split('@')[0] : '');
     if(name){
-      document.getElementById('welcomeTitle').textContent = "You're all set, " + name.split(' ')[0] + " 🎉";
+      document.getElementById('welcomeTitle').textContent = T('wl.h1Name', "You're all set, {name} 🎉", { name: name.split(' ')[0] });
     }
     document.getElementById('signOut').style.display = 'inline-block';
 
