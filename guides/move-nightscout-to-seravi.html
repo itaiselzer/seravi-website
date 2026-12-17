@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Move your Nightscout site to a new host without losing data | Seravi</title>
+<meta name="description" content="Moving from Heroku, Railway, Northflank, Azure or a DIY server? Copy your glucose history, treatments and profile to a new Nightscout site, then switch your uploaders over.">
+<link rel="canonical" href="https://seravi.eu/guides/move-nightscout-to-seravi.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16635a">
+<link rel="icon" type="image/svg+xml" href="/monster.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seravi.eu/guides/move-nightscout-to-seravi.html">
+<meta property="og:title" content="Move your Nightscout site to a new host without losing data | Seravi">
+<meta property="og:description" content="Moving from Heroku, Railway, Northflank, Azure or a DIY server? Copy your glucose history, treatments and profile to a new Nightscout site, then switch your uploaders over.">
+<meta property="og:image" content="https://seravi.eu/og-image.png">
+<meta property="og:site_name" content="Seravi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seravi.eu/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to move your Nightscout site (and keep your history)", "description": "Moving from Heroku, Railway, Northflank, Azure or a DIY server? Copy your glucose history, treatments and profile to a new Nightscout site, then switch your uploaders over.", "dateModified": "2026-12-17", "datePublished": "2026-12-17", "inLanguage": "en", "mainEntityOfPage": "https://seravi.eu/guides/move-nightscout-to-seravi.html", "image": "https://seravi.eu/og-image.png", "author": {"@type": "Organization", "name": "Seravi", "url": "https://seravi.eu"}, "publisher": {"@type": "Organization", "name": "Seravi", "logo": {"@type": "ImageObject", "url": "https://seravi.eu/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seravi", "item": "https://seravi.eu/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://seravi.eu/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to move your Nightscout site (and keep your history)", "item": "https://seravi.eu/guides/move-nightscout-to-seravi.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+  <div class="nav-links"><a href="/guides/">Guides</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+  <a href="/#pricing" class="btn">Start free trial</a>
+</div></nav>
+<main class="wrap article">
+  <div class="crumbs"><a href="/">Seravi</a> › <a href="/guides/">Guides</a> › <span>Getting started</span></div>
+  <h1>How to move your Nightscout site (and keep your history)</h1>
+  <p class="meta">Updated December 2026 · by the Seravi team</p>
+  <article>
+<p class="lead">Free plans end, cloud bills creep up, and DIY servers break at 3 a.m. If you're ready to stop maintaining your own Nightscout, you can move to Seravi and bring your history with you. Your old site stays untouched until you decide to switch it off.</p>
+
+<h2>What gets copied</h2>
+<p>Seravi's built-in migration tool copies your <b>glucose readings</b>, <b>treatments</b> (insulin, carbs, notes), <b>profile</b> and <b>device status</b> from your current Nightscout site. You choose how far back to go — everything, or the last 2 years, 1 year, 6 months or 3 months.</p>
+
+<h2>Step 1: create your Seravi site</h2>
+<ol class="steps-list">
+  <li>Go to <a href="/#pricing">seravi.eu</a> and start your 30-day free trial with Google or Apple.</li>
+  <li>Choose your new site address, e.g. <code>yourname.seravi.eu</code>.</li>
+  <li><b>Tip:</b> on the setup screen, choose to enter your <b>current API secret</b>. Your uploaders then keep working with the same secret — you'll only need to change the address.</li>
+  <li>Create the site. It's ready within a few minutes.</li>
+</ol>
+
+<h2>Step 2: copy your history</h2>
+<ol class="steps-list">
+  <li>In your <a href="/dashboard.html">dashboard</a>, open <b>Advanced settings → Migrate from another Nightscout</b>.</li>
+  <li>Enter your <b>current Nightscout URL</b> (the full address, including <code>https://</code>) and <b>its API secret</b>. Seravi uses it only for the copy and doesn't store it.</li>
+  <li>Choose how much history to bring, and tap <b>Start migration</b>.</li>
+  <li>Keep the tab open while it runs. If you close it, the migration pauses and you can resume later.</li>
+</ol>
+
+<h2>Step 3: switch your apps over</h2>
+<ul>
+  <li><b>Uploaders</b> — change the site address in Loop, Trio, AndroidAPS or xDrip+ to your new Seravi address. See the guides for <a href="connect-loop-to-nightscout.html">Loop</a>, <a href="connect-xdrip-to-nightscout.html">xDrip+</a> and <a href="connect-androidaps-to-nightscout.html">AndroidAPS</a>.</li>
+  <li><b>Followers</b> — send everyone the new address or new read-only links (<a href="follow-nightscout-on-phone-and-watch.html">how to share safely</a>).</li>
+  <li><b>Loop remote commands</b> — enable them on the new site from your dashboard (<a href="loop-remote-commands-nightscout.html">guide</a>).</li>
+</ul>
+
+<h2>Step 4: retire the old site</h2>
+<p>Once new readings are arriving on Seravi and your followers have switched, you can shut down the old site and cancel the services behind it (your cloud host and database). Many people keep it running for a week, just in case.</p>
+
+<p>Want help with the move? Email <a href="mailto:support@seravi.eu">support@seravi.eu</a> — we're happy to check your setup with you.</p>
+</article>
+  <aside class="cta">
+  <h2>Skip the server work</h2>
+  <p>Seravi builds and runs your private Nightscout site for you — EU-hosted, backed up, monitored every hour and always up to date. Real human support when you're stuck.</p>
+  <a href="/#pricing" class="btn">Start your 30-day free trial →</a>
+  <small>€5/month after the trial · cancel anytime</small>
+</aside>
+  <p class="disclaimer">This guide is general information about setting up software, not medical advice. Nightscout and the apps mentioned are not medical devices. Keep your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team. See our <a href="/medical-disclaimer.html">medical disclaimer</a>.</p>
+  <h2 class="rel-h">Related guides</h2>
+  <div class="rels"><a class="rel" href="connect-loop-to-nightscout.html"><b>How to connect Loop to Nightscout</b><span>Send glucose, insulin, carbs and Loop status from your iPhone to your Nightscout site.</span></a><a class="rel" href="what-is-nightscout.html"><b>What is Nightscout?</b><span>The plain-English explanation: what Nightscout does, how the pieces fit together, and what you need to run it.</span></a><a class="rel" href="follow-nightscout-on-phone-and-watch.html"><b>How to follow Nightscout on a phone or watch</b><span>Ways for parents and partners to watch the numbers: browser, Nightguard, LoopFollow, xDrip+.</span></a></div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a href="/" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:28ch">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/status.html">Status</a></div>
+    <div class="foot-col"><h4>Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/">All guides →</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/medical-disclaimer.html">Medical Disclaimer</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Seravi. Not affiliated with the Nightscout Foundation. Nightscout, Loop, Trio, AndroidAPS and xDrip+ are community projects.</span><span>Made with care in the EU 🇪🇺</span></div>
+</div></footer>
+</body>
+</html>

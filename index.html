@@ -6,11 +6,14 @@
 <meta name="google-site-verification" content="Mu1ggTRhx9cXi1mLXpYkCeCFjYIMdAkA-wqT0JMrOyg" />
 
 <!-- Primary SEO -->
-<title data-i18n="idx.title">Seravi — Effortless Nightscout hosting</title>
+<title data-i18n="idx.title">Nightscout Hosting in Europe — Seravi | 30 days free</title>
 <meta name="description" data-i18n-content="idx.metaDesc" content="Seravi is managed Nightscout hosting for people with diabetes. Sign in with Google or Apple and get a private, EU-hosted Nightscout site in minutes. Start with 30 days free. From €5/month, cancel anytime.">
 <meta name="author" content="Seravi">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seravi.eu/">
+<link rel="alternate" hreflang="en" href="https://seravi.eu/">
+<link rel="alternate" hreflang="he" href="https://seravi.eu/?lang=he">
+<link rel="alternate" hreflang="x-default" href="https://seravi.eu/">
 <meta name="theme-color" content="#16635a">
 
 <!-- Favicons -->
@@ -73,16 +76,74 @@
 <!-- Structured data: FAQ -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What is Seravi?","acceptedAnswer":{"@type":"Answer","text":"Seravi is a managed hosting service for the open-source Nightscout software. We set up and run your private Nightscout site so you do not have to configure servers or manage hosting yourself."}},
-    {"@type":"Question","name":"What is Nightscout?","acceptedAnswer":{"@type":"Answer","text":"Nightscout is an open-source cloud application that lets people with diabetes view and share their continuous glucose monitor data in real time. It is developed by the Nightscout community and is not affiliated with Seravi."}},
-    {"@type":"Question","name":"Where is my data hosted?","acceptedAnswer":{"@type":"Answer","text":"Your data is hosted in the European Union, in German data centres, and is backed up regularly. Your Seravi site is private and only accessible to you and the people you share it with."}},
-    {"@type":"Question","name":"Is Seravi a medical device?","acceptedAnswer":{"@type":"Answer","text":"No. Seravi provides hosting infrastructure only. It is not a medical device and should not be used for diagnostic or treatment decisions. Always consult your healthcare provider."}},
-    {"@type":"Question","name":"How much does Seravi cost?","acceptedAnswer":{"@type":"Answer","text":"Seravi costs €5 per month, €27 every 6 months, or €50 per year. You can cancel at any time from your dashboard."}},
-    {"@type":"Question","name":"Can I cancel anytime?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can cancel your subscription at any time from the billing portal in your dashboard. Your site remains active until the end of your current billing period."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Seravi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seravi is managed hosting for the open-source Nightscout software. We set up and run your private Nightscout site, so you never have to configure servers or manage hosting yourself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is Nightscout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nightscout is open-source software that lets people with diabetes see and share their continuous glucose monitor (CGM) data in real time, on a phone, watch or any browser. It is built by the Nightscout community; Seravi is not affiliated with the Nightscout Foundation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which apps work with my Seravi site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seravi runs standard Nightscout, so it works with the usual uploaders and follower apps — for example Loop, Trio, AndroidAPS and xDrip+, and followers like Nightguard and LoopFollow. Our setup guides walk you through the most common ones."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I move my existing Nightscout site to Seravi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The built-in migration tool copies your glucose readings, treatments, profile and device status from your current Nightscout site. Your old site is left untouched."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my data hosted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the European Union, in German data centres, with automatic backups. Your site is private and only visible to you and the people you share it with."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does Seravi cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "€5 per month, €27 every 6 months, or €50 per year — after a 30-day free trial with no charge."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I cancel anytime?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You can cancel at any time from the billing portal in your dashboard. Your site stays active until the end of the period you've paid for."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Seravi a medical device?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Seravi provides hosting only. It is not a medical device and must not be used to make diagnostic or treatment decisions. Always follow your healthcare team's advice."
+   }
+  }
+ ]
 }
 </script>
 
@@ -208,6 +269,14 @@
   .prov-google:hover{border-color:var(--teal)}
   .prov-apple{background:#111;color:#fff;border:none}
   .prov-apple:hover{opacity:.85}
+  .faq{max-width:760px;margin:0 auto}
+  .faq-item{background:var(--white);border:1px solid rgba(28,43,41,.08);border-radius:14px;margin-bottom:12px;padding:0 24px}
+  .faq-item summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:500;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:var(--teal);font-size:1.4rem;line-height:1}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item p{color:var(--ink-soft);padding:0 0 20px}
+  .faq-item a{color:var(--teal);text-decoration:underline}
   @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:48px}.phones{order:-1;font-size:7.2px}.features,.plans,.steps{grid-template-columns:1fr}.steps::before{display:none}.step{margin-bottom:36px}.about{grid-template-columns:1fr}.nav-links{display:none}}
 </style>
 </head>
@@ -220,6 +289,7 @@
       <a href="#features" data-i18n="idx.navFeatures">Features</a>
       <a href="#pricing" data-i18n="idx.navPricing">Pricing</a>
       <a href="#about" data-i18n="idx.navAbout">About</a>
+      <a href="/guides/" data-i18n="idx.navGuides">Guides</a>
     </div>
     <div class="nav-cta" id="navCtaLoggedOut">
       <span class="lang-slot"></span>
@@ -754,6 +824,24 @@
     </div>
   </div>
 </section>
+<section class="block" id="faq" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="idx.faqEyebrow">Questions</span>
+      <h2 data-i18n="idx.faqH2">Nightscout hosting, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item"><summary data-i18n="idx.faqq1">What is Seravi?</summary><p data-i18n="idx.faqq1a">Seravi is managed hosting for the open-source Nightscout software. We set up and run your private Nightscout site, so you never have to configure servers or manage hosting yourself.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq2">What is Nightscout?</summary><p data-i18n="idx.faqq2a">Nightscout is open-source software that lets people with diabetes see and share their continuous glucose monitor (CGM) data in real time, on a phone, watch or any browser. It is built by the Nightscout community; Seravi is not affiliated with the Nightscout Foundation.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq3">Which apps work with my Seravi site?</summary><p data-i18n="idx.faqq3a">Seravi runs standard Nightscout, so it works with the usual uploaders and follower apps — for example Loop, Trio, AndroidAPS and xDrip+, and followers like Nightguard and LoopFollow. Our <a href="/guides/">setup guides</a> walk you through the most common ones.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq4">Can I move my existing Nightscout site to Seravi?</summary><p data-i18n="idx.faqq4a">Yes. The built-in migration tool copies your glucose readings, treatments, profile and device status from your current Nightscout site. Your old site is left untouched.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq5">Where is my data hosted?</summary><p data-i18n="idx.faqq5a">In the European Union, in German data centres, with automatic backups. Your site is private and only visible to you and the people you share it with.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq6">How much does Seravi cost?</summary><p data-i18n="idx.faqq6a">€5 per month, €27 every 6 months, or €50 per year — after a 30-day free trial with no charge.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq7">Can I cancel anytime?</summary><p data-i18n="idx.faqq7a">Yes. You can cancel at any time from the billing portal in your dashboard. Your site stays active until the end of the period you've paid for.</p></details>
+      <details class="faq-item"><summary data-i18n="idx.faqq8">Is Seravi a medical device?</summary><p data-i18n="idx.faqq8a">No. Seravi provides hosting only. It is not a medical device and must not be used to make diagnostic or treatment decisions. Always follow your healthcare team's advice.</p></details>
+    </div>
+  </div>
+</section>
 <section class="final">
   <div class="wrap final-inner reveal">
     <h2 data-i18n="idx.finalH2">Ready when you are.</h2>
@@ -766,6 +854,7 @@
     <div class="foot-grid">
       <div><a href="#" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:26ch" data-i18n="idx.footTag">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
       <div class="foot-col"><h4 data-i18n="idx.footProduct">Product</h4><a href="#how" data-i18n="idx.navHow">How it works</a><a href="#features" data-i18n="idx.navFeatures">Features</a><a href="#pricing" data-i18n="idx.navPricing">Pricing</a><a href="/status.html" data-i18n="idx.footStatus">Status</a></div>
+      <div class="foot-col"><h4 data-i18n="idx.footGuides">Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/connect-androidaps-to-nightscout.html">Connect AndroidAPS</a><a href="/guides/move-nightscout-to-seravi.html">Move your Nightscout</a><a href="/guides/" data-i18n="idx.footAllGuides">All guides →</a></div>
       <div class="foot-col"><h4 data-i18n="idx.footCompany">Company</h4><a href="#about" data-i18n="idx.navAbout">About</a><a href="mailto:support@seravi.eu" data-i18n="idx.footContact">Contact</a><a href="mailto:support@seravi.eu" data-i18n="idx.footSupport">Support</a></div>
       <div class="foot-col"><h4 data-i18n="idx.footLegal">Legal</h4><a href="/privacy.html" data-i18n="idx.footPrivacy">Privacy</a><a href="/terms.html" data-i18n="idx.footTerms">Terms</a><a href="/medical-disclaimer.html" data-i18n="idx.footMedical">Medical Disclaimer</a></div>
     </div>

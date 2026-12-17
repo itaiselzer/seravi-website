@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to connect AndroidAPS (AAPS) to Nightscout | Seravi</title>
+<meta name="description" content="Connect AndroidAPS (AAPS) to your Nightscout site with NSClient or NSClientV3, including how to create the access token NSClientV3 needs.">
+<link rel="canonical" href="https://seravi.eu/guides/connect-androidaps-to-nightscout.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16635a">
+<link rel="icon" type="image/svg+xml" href="/monster.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seravi.eu/guides/connect-androidaps-to-nightscout.html">
+<meta property="og:title" content="How to connect AndroidAPS (AAPS) to Nightscout | Seravi">
+<meta property="og:description" content="Connect AndroidAPS (AAPS) to your Nightscout site with NSClient or NSClientV3, including how to create the access token NSClientV3 needs.">
+<meta property="og:image" content="https://seravi.eu/og-image.png">
+<meta property="og:site_name" content="Seravi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seravi.eu/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect AndroidAPS to Nightscout", "description": "Connect AndroidAPS (AAPS) to your Nightscout site with NSClient or NSClientV3, including how to create the access token NSClientV3 needs.", "dateModified": "2026-12-17", "datePublished": "2026-12-17", "inLanguage": "en", "mainEntityOfPage": "https://seravi.eu/guides/connect-androidaps-to-nightscout.html", "image": "https://seravi.eu/og-image.png", "author": {"@type": "Organization", "name": "Seravi", "url": "https://seravi.eu"}, "publisher": {"@type": "Organization", "name": "Seravi", "logo": {"@type": "ImageObject", "url": "https://seravi.eu/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seravi", "item": "https://seravi.eu/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://seravi.eu/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to connect AndroidAPS to Nightscout", "item": "https://seravi.eu/guides/connect-androidaps-to-nightscout.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+  <div class="nav-links"><a href="/guides/">Guides</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+  <a href="/#pricing" class="btn">Start free trial</a>
+</div></nav>
+<main class="wrap article">
+  <div class="crumbs"><a href="/">Seravi</a> › <a href="/guides/">Guides</a> › <span>Connect your uploader</span></div>
+  <h1>How to connect AndroidAPS to Nightscout</h1>
+  <p class="meta">Updated December 2026 · by the Seravi team</p>
+  <article>
+<p class="lead">AndroidAPS (AAPS) uses Nightscout to upload glucose, insulin, carbs and loop status, and to sync profiles and caregiver actions. AAPS connects through a plugin called <b>NSClient</b>, which comes in two versions.</p>
+<div class="note"><b>Before you start:</b> open your <a href="/dashboard.html">Seravi dashboard</a> and keep two things at hand: your <b>site address</b> (for example <code>https://yourname.seravi.eu</code>) and your <b>API secret</b>. Treat the API secret like a password — anyone who has it can write to your site.</div>
+
+<h2>NSClient or NSClientV3?</h2>
+<ul>
+  <li><b>NSClient</b> (the original) connects with your site address and <b>API secret</b>.</li>
+  <li><b>NSClientV3</b> (newer, recommended in recent AAPS versions) connects with your site address and an <b>access token</b> that you create on your Nightscout site.</li>
+</ul>
+<p>Seravi always runs the latest Nightscout release, so both work. Menu names can move between AAPS versions — if something below doesn't match your screen, the <a href="https://androidaps.readthedocs.io/" rel="noopener" target="_blank">AndroidAPS documentation</a> is the reference.</p>
+
+<h2>Option A: NSClient (API secret)</h2>
+<ol class="steps-list">
+  <li>In AAPS, open the menu and go to <b>Config Builder</b>.</li>
+  <li>Under <b>Synchronization</b>, select <b>NSClient</b> and tap its settings (cog) icon.</li>
+  <li>Enter your <b>Nightscout URL</b>, e.g. <code>https://yourname.seravi.eu</code>.</li>
+  <li>Enter your <b>Nightscout API secret</b>.</li>
+  <li>Choose what to upload and sync, then check the <b>NSClient</b> tab for a connected status.</li>
+</ol>
+
+<h2>Option B: NSClientV3 (access token)</h2>
+<h3>1. Create a token on your Nightscout site</h3>
+<ol class="steps-list">
+  <li>Open your site in a browser and sign in with your API secret (the lock icon or the menu).</li>
+  <li>Open the menu (☰) and choose <b>Admin Tools</b>.</li>
+  <li>Under <b>Subjects</b>, tap <b>Add new Subject</b>.</li>
+  <li>Name it <code>aaps</code>, give it the <b>admin</b> role, and save.</li>
+  <li>Copy the access token that appears next to it — it looks like <code>aaps-1a2b3c4d5e6f7a8b</code>.</li>
+</ol>
+<h3>2. Connect AAPS</h3>
+<ol class="steps-list">
+  <li>In <b>Config Builder → Synchronization</b>, select <b>NSClientV3</b> and open its settings.</li>
+  <li>Enter your <b>Nightscout URL</b> and paste the <b>NS access token</b>.</li>
+  <li>Choose what to upload and sync, then check the NSClient tab for a connected status.</li>
+</ol>
+
+<h2>If it doesn't connect</h2>
+<ul>
+  <li>Use the site address only — <code>https://yourname.seravi.eu</code> — without <code>/api/v1</code> at the end.</li>
+  <li>For NSClientV3, make sure you pasted the <b>token</b>, not the API secret, and that the subject has the right role.</li>
+  <li>Check that AAPS isn't restricted to Wi-Fi only or paused by battery optimisation.</li>
+  <li>Still stuck? Email <a href="mailto:support@seravi.eu">support@seravi.eu</a>.</li>
+</ul>
+</article>
+  <aside class="cta">
+  <h2>Skip the server work</h2>
+  <p>Seravi builds and runs your private Nightscout site for you — EU-hosted, backed up, monitored every hour and always up to date. Real human support when you're stuck.</p>
+  <a href="/#pricing" class="btn">Start your 30-day free trial →</a>
+  <small>€5/month after the trial · cancel anytime</small>
+</aside>
+  <p class="disclaimer">This guide is general information about setting up software, not medical advice. Nightscout and the apps mentioned are not medical devices. Keep your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team. See our <a href="/medical-disclaimer.html">medical disclaimer</a>.</p>
+  <h2 class="rel-h">Related guides</h2>
+  <div class="rels"><a class="rel" href="follow-nightscout-on-phone-and-watch.html"><b>How to follow Nightscout on a phone or watch</b><span>Ways for parents and partners to watch the numbers: browser, Nightguard, LoopFollow, xDrip+.</span></a><a class="rel" href="connect-xdrip-to-nightscout.html"><b>How to connect xDrip+ to Nightscout</b><span>Upload CGM readings from xDrip+ on Android — with the exact Base URL format.</span></a><a class="rel" href="move-nightscout-to-seravi.html"><b>How to move your Nightscout site (and keep your history)</b><span>Leaving a free tier or a DIY server? Copy your full history to Seravi and switch over safely.</span></a></div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a href="/" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:28ch">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/status.html">Status</a></div>
+    <div class="foot-col"><h4>Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/">All guides →</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/medical-disclaimer.html">Medical Disclaimer</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Seravi. Not affiliated with the Nightscout Foundation. Nightscout, Loop, Trio, AndroidAPS and xDrip+ are community projects.</span><span>Made with care in the EU 🇪🇺</span></div>
+</div></footer>
+</body>
+</html>

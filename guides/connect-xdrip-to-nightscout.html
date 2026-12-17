@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to connect xDrip+ to Nightscout (REST API upload) | Seravi</title>
+<meta name="description" content="Set up xDrip+ on Android to upload your CGM readings to your Nightscout site using Nightscout Sync (REST-API), with the exact Base URL format and common fixes.">
+<link rel="canonical" href="https://seravi.eu/guides/connect-xdrip-to-nightscout.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16635a">
+<link rel="icon" type="image/svg+xml" href="/monster.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seravi.eu/guides/connect-xdrip-to-nightscout.html">
+<meta property="og:title" content="How to connect xDrip+ to Nightscout (REST API upload) | Seravi">
+<meta property="og:description" content="Set up xDrip+ on Android to upload your CGM readings to your Nightscout site using Nightscout Sync (REST-API), with the exact Base URL format and common fixes.">
+<meta property="og:image" content="https://seravi.eu/og-image.png">
+<meta property="og:site_name" content="Seravi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seravi.eu/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect xDrip+ to Nightscout", "description": "Set up xDrip+ on Android to upload your CGM readings to your Nightscout site using Nightscout Sync (REST-API), with the exact Base URL format and common fixes.", "dateModified": "2026-12-17", "datePublished": "2026-12-17", "inLanguage": "en", "mainEntityOfPage": "https://seravi.eu/guides/connect-xdrip-to-nightscout.html", "image": "https://seravi.eu/og-image.png", "author": {"@type": "Organization", "name": "Seravi", "url": "https://seravi.eu"}, "publisher": {"@type": "Organization", "name": "Seravi", "logo": {"@type": "ImageObject", "url": "https://seravi.eu/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seravi", "item": "https://seravi.eu/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://seravi.eu/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to connect xDrip+ to Nightscout", "item": "https://seravi.eu/guides/connect-xdrip-to-nightscout.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+  <div class="nav-links"><a href="/guides/">Guides</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+  <a href="/#pricing" class="btn">Start free trial</a>
+</div></nav>
+<main class="wrap article">
+  <div class="crumbs"><a href="/">Seravi</a> › <a href="/guides/">Guides</a> › <span>Connect your uploader</span></div>
+  <h1>How to connect xDrip+ to Nightscout</h1>
+  <p class="meta">Updated December 2026 · by the Seravi team</p>
+  <article>
+<p class="lead">xDrip+ is a popular open-source Android app that reads many CGMs and can upload every reading to Nightscout. The only tricky part is the address format — here it is, step by step.</p>
+<div class="note"><b>Before you start:</b> open your <a href="/dashboard.html">Seravi dashboard</a> and keep two things at hand: your <b>site address</b> (for example <code>https://yourname.seravi.eu</code>) and your <b>API secret</b>. Treat the API secret like a password — anyone who has it can write to your site.</div>
+
+<h2>Build your Base URL</h2>
+<p>xDrip+ puts the API secret <i>inside</i> the address. The format is:</p>
+<pre>https://<b>YOUR-API-SECRET</b>@<b>yourname</b>.seravi.eu/api/v1/</pre>
+<p>For example, if your secret is <code>MySecret12345</code> and your site is <code>anna.seravi.eu</code>:</p>
+<pre>https://MySecret12345@anna.seravi.eu/api/v1/</pre>
+<p>Keep the <code>/api/v1/</code> at the end. If your secret contains symbols like <code>@ : / ? #</code>, they will break the address — change your secret in the Seravi dashboard to one with only letters and numbers (and update your other uploaders).</p>
+
+<h2>Turn on upload in xDrip+</h2>
+<ol class="steps-list">
+  <li>Open <b>xDrip+</b>, tap the menu (☰) and open <b>Settings</b>.</li>
+  <li>Tap <b>Cloud Upload</b>, then <b>Nightscout Sync (REST-API)</b>.</li>
+  <li>Switch <b>Enabled</b> on.</li>
+  <li>Tap <b>Base URL</b> and paste the address you built above.</li>
+  <li>Optional: under <b>Extra Options</b>, turn on <b>Upload treatments</b> if you log insulin or carbs in xDrip+.</li>
+</ol>
+<p>New readings should appear on your site within a few minutes.</p>
+
+<h2>Following someone else with xDrip+</h2>
+<p>xDrip+ can also <i>read</i> from a Nightscout site, which is handy for parents and partners on Android. In <b>Settings → Hardware Data Source</b>, choose <b>Nightscout Follower</b> and enter the site address. Don't turn on upload on a follower phone.</p>
+
+<h2>If it doesn't work</h2>
+<ul>
+  <li><b>Nothing uploads:</b> check the Base URL character by character — missing <code>https://</code>, a missing <code>@</code>, or a missing <code>/api/v1/</code> are the usual culprits.</li>
+  <li><b>Authentication errors:</b> the secret in the URL must match the one in your dashboard exactly, including capital letters.</li>
+  <li><b>Gaps in data:</b> Android battery optimisation can stop xDrip+ running in the background. Exclude xDrip+ from battery optimisation in your phone's settings.</li>
+  <li>Still stuck? Email <a href="mailto:support@seravi.eu">support@seravi.eu</a>.</li>
+</ul>
+</article>
+  <aside class="cta">
+  <h2>Skip the server work</h2>
+  <p>Seravi builds and runs your private Nightscout site for you — EU-hosted, backed up, monitored every hour and always up to date. Real human support when you're stuck.</p>
+  <a href="/#pricing" class="btn">Start your 30-day free trial →</a>
+  <small>€5/month after the trial · cancel anytime</small>
+</aside>
+  <p class="disclaimer">This guide is general information about setting up software, not medical advice. Nightscout and the apps mentioned are not medical devices. Keep your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team. See our <a href="/medical-disclaimer.html">medical disclaimer</a>.</p>
+  <h2 class="rel-h">Related guides</h2>
+  <div class="rels"><a class="rel" href="follow-nightscout-on-phone-and-watch.html"><b>How to follow Nightscout on a phone or watch</b><span>Ways for parents and partners to watch the numbers: browser, Nightguard, LoopFollow, xDrip+.</span></a><a class="rel" href="connect-androidaps-to-nightscout.html"><b>How to connect AndroidAPS to Nightscout</b><span>Use NSClient or NSClientV3 in AAPS — including creating the access token.</span></a><a class="rel" href="what-is-nightscout.html"><b>What is Nightscout?</b><span>The plain-English explanation: what Nightscout does, how the pieces fit together, and what you need to run it.</span></a></div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a href="/" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:28ch">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/status.html">Status</a></div>
+    <div class="foot-col"><h4>Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/">All guides →</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/medical-disclaimer.html">Medical Disclaimer</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Seravi. Not affiliated with the Nightscout Foundation. Nightscout, Loop, Trio, AndroidAPS and xDrip+ are community projects.</span><span>Made with care in the EU 🇪🇺</span></div>
+</div></footer>
+</body>
+</html>
