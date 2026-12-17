@@ -87,7 +87,6 @@
     'common.unknownErr': 'שגיאה לא ידועה',
 
     /* index: meta */
-    'idx.title': 'Seravi — אחסון Nightscout בקלות',
     'idx.metaDesc': 'Seravi הוא אחסון Nightscout מנוהל לאנשים עם סוכרת. מתחברים עם Google או Apple ומקבלים אתר Nightscout פרטי, מאוחסן באירופה, תוך דקות. 30 ימים חינם, ואז מ-₪19 לחודש. ביטול בכל עת.',
 
     /* index: nav */
@@ -195,6 +194,29 @@
     'idx.footTerms': 'תנאי שימוש',
     'idx.footMedical': 'הצהרה רפואית',
     'idx.footCopy': '© 2026 Seravi. ללא קשר ל-Nightscout Foundation.',
+    /* index: FAQ + guides */
+    'idx.title': 'אחסון Nightscout באירופה — Seravi | 30 ימים חינם',
+    'idx.navGuides': 'מדריכים',
+    'idx.footGuides': 'מדריכים',
+    'idx.footAllGuides': 'כל המדריכים ←',
+    'idx.faqEyebrow': 'שאלות',
+    'idx.faqH2': 'כל מה שרציתם לדעת על אחסון Nightscout',
+    'idx.faqq1': "מה זה Seravi?",
+    'idx.faqq1a': "Seravi הוא שירות אחסון מנוהל לתוכנת הקוד הפתוח Nightscout. אנחנו מקימים ומפעילים עבורכם אתר Nightscout פרטי, כך שלא תצטרכו להגדיר שרתים או לנהל אחסון בעצמכם.",
+    'idx.faqq2': "מה זה Nightscout?",
+    'idx.faqq2a': "Nightscout היא תוכנת קוד פתוח שמאפשרת לאנשים עם סוכרת לראות ולשתף את נתוני החיישן (CGM) בזמן אמת — בטלפון, בשעון או בכל דפדפן. היא מפותחת על ידי קהילת Nightscout; ל-Seravi אין קשר ל-Nightscout Foundation.",
+    'idx.faqq3': "אילו אפליקציות עובדות עם האתר שלי?",
+    'idx.faqq3a': "Seravi מריצה Nightscout סטנדרטי, ולכן היא עובדת עם אפליקציות ההעלאה והמעקב המוכרות — למשל Loop, Trio, AndroidAPS ו-xDrip+, ואפליקציות מעקב כמו Nightguard ו-LoopFollow. <a href=\"/guides/\">מדריכי ההתקנה</a> שלנו (באנגלית) מסבירים את הנפוצות שבהן.",
+    'idx.faqq4': "אפשר להעביר אתר Nightscout קיים ל-Seravi?",
+    'idx.faqq4a': "כן. כלי ההעברה המובנה מעתיק את ערכי הסוכר, הטיפולים, הפרופיל ונתוני המכשיר מאתר ה-Nightscout הנוכחי שלכם. האתר הישן נשאר כמו שהוא.",
+    'idx.faqq5': "איפה הנתונים שלי מאוחסנים?",
+    'idx.faqq5a': "באיחוד האירופי, במרכזי נתונים בגרמניה, עם גיבויים אוטומטיים. האתר שלכם פרטי וגלוי רק לכם ולמי שתשתפו איתו.",
+    'idx.faqq6': "כמה זה עולה?",
+    'idx.faqq6a': "₪19 לחודש, ₪99 ל-6 חודשים או ₪179 לשנה — אחרי 30 ימי ניסיון ללא חיוב.",
+    'idx.faqq7': "אפשר לבטל בכל עת?",
+    'idx.faqq7a': "כן. אפשר לבטל בכל רגע דרך פורטל החיובים בלוח הבקרה. האתר נשאר פעיל עד סוף התקופה ששילמתם עליה.",
+    'idx.faqq8': "האם Seravi היא מכשיר רפואי?",
+    'idx.faqq8a': "לא. Seravi מספקת אחסון בלבד. היא אינה מכשיר רפואי ואין להשתמש בה לקבלת החלטות אבחון או טיפול. תמיד פעלו לפי הנחיות הצוות המטפל.",
     'idx.footMade': 'נבנה באכפתיות · מאוחסן באירופה 🇪🇺',
 
     /* index: sign-in modal */
@@ -488,6 +510,11 @@
 
   // ---- apply to the page --------------------------------------------
   var root = document.documentElement;
+  if (isHe && (path === '/' || path === '/index.html')) {
+    // Hebrew homepage is listed for search engines as /?lang=he (see hreflang in index.html)
+    var canon = document.querySelector('link[rel=canonical]');
+    if (canon) canon.setAttribute('href', 'https://seravi.eu/?lang=he');
+  }
   if (isHe) {
     root.setAttribute('lang', 'he');
     root.setAttribute('dir', 'rtl');

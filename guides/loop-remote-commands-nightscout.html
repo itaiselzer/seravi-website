@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loop remote commands with Nightscout: APNs key setup | Seravi</title>
+<meta name="description" content="Let caregivers send overrides, carbs and boluses to Loop through Nightscout. How to create the Apple APNs key, find your Key ID and Team ID, and turn it on.">
+<link rel="canonical" href="https://seravi.eu/guides/loop-remote-commands-nightscout.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16635a">
+<link rel="icon" type="image/svg+xml" href="/monster.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seravi.eu/guides/loop-remote-commands-nightscout.html">
+<meta property="og:title" content="Loop remote commands with Nightscout: APNs key setup | Seravi">
+<meta property="og:description" content="Let caregivers send overrides, carbs and boluses to Loop through Nightscout. How to create the Apple APNs key, find your Key ID and Team ID, and turn it on.">
+<meta property="og:image" content="https://seravi.eu/og-image.png">
+<meta property="og:site_name" content="Seravi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seravi.eu/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Loop remote commands with Nightscout", "description": "Let caregivers send overrides, carbs and boluses to Loop through Nightscout. How to create the Apple APNs key, find your Key ID and Team ID, and turn it on.", "dateModified": "2026-12-17", "datePublished": "2026-12-17", "inLanguage": "en", "mainEntityOfPage": "https://seravi.eu/guides/loop-remote-commands-nightscout.html", "image": "https://seravi.eu/og-image.png", "author": {"@type": "Organization", "name": "Seravi", "url": "https://seravi.eu"}, "publisher": {"@type": "Organization", "name": "Seravi", "logo": {"@type": "ImageObject", "url": "https://seravi.eu/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seravi", "item": "https://seravi.eu/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://seravi.eu/guides/"}, {"@type": "ListItem", "position": 3, "name": "Loop remote commands with Nightscout", "item": "https://seravi.eu/guides/loop-remote-commands-nightscout.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+  <div class="nav-links"><a href="/guides/">Guides</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+  <a href="/#pricing" class="btn">Start free trial</a>
+</div></nav>
+<main class="wrap article">
+  <div class="crumbs"><a href="/">Seravi</a> › <a href="/guides/">Guides</a> › <span>Followers &amp; caregivers</span></div>
+  <h1>Loop remote commands with Nightscout</h1>
+  <p class="meta">Updated December 2026 · by the Seravi team</p>
+  <article>
+<p class="lead">With remote commands, a parent or partner can send a temporary override, carbs or a bolus to the Loop app on the looper's iPhone — through Nightscout or a caregiver app such as LoopCaregiver or LoopFollow. Setting it up is the part most people get stuck on. Here's the whole thing.</p>
+
+<h2>How it works</h2>
+<p>Your Nightscout site sends each command to the looper's iPhone as an Apple push notification. To be allowed to do that, Nightscout needs an <b>Apple Push Notification (APNs) key</b> from the <b>same Apple Developer account that was used to build that copy of Loop</b>. A key from a different account won't work — this is the most common reason remote commands fail.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>Loop 3 connected to your Nightscout site (see <a href="connect-loop-to-nightscout.html">connect Loop to Nightscout</a>).</li>
+  <li>Access to the Apple Developer account that built Loop.</li>
+  <li>Your Seravi dashboard.</li>
+</ul>
+
+<h2>1. Create an APNs key</h2>
+<ol class="steps-list">
+  <li>Sign in at <b>developer.apple.com</b> with the account that built Loop and open <b>Certificates, Identifiers &amp; Profiles</b>.</li>
+  <li>Open <b>Keys</b> and click <b>+</b> to create a new key.</li>
+  <li>Give it a name (e.g. "Nightscout"), tick <b>Apple Push Notifications service (APNs)</b>, then continue and register.</li>
+  <li><b>Download</b> the key file. It's named like <code>AuthKey_ABC123DEFG.p8</code>. Apple lets you download it only once, so keep it somewhere safe.</li>
+  <li>Note the <b>Key ID</b> — 10 characters, shown next to the key (and in the file name).</li>
+  <li>Note your <b>Team ID</b> — 10 characters, in the top-right corner of the developer site or under <b>Membership details</b>.</li>
+</ol>
+<p>Already have an APNs key on that account? You can reuse it.</p>
+
+<h2>2. Turn on remote control in Seravi</h2>
+<ol class="steps-list">
+  <li>Open your <a href="/dashboard.html">Seravi dashboard</a>, expand <b>Advanced settings</b> and choose <b>Loop remote control</b>.</li>
+  <li>Open the <code>.p8</code> file in any text editor and paste <b>everything</b>, including the <code>BEGIN</code> and <code>END</code> lines.</li>
+  <li>Enter the <b>Key ID</b> and <b>Team ID</b>.</li>
+  <li>Choose how Loop was installed: <b>TestFlight / Browser Build</b> or <b>Xcode on a Mac</b>. This decides which Apple push server is used, so it must match.</li>
+  <li>Tap <b>Enable</b>. Your site restarts, which takes one to three minutes.</li>
+</ol>
+<p>That's all the server setup — no configuration variables to edit by hand.</p>
+
+<h2>3. Send commands</h2>
+<ul>
+  <li><b>Overrides</b> can be sent from your Nightscout site's care portal or a caregiver app.</li>
+  <li><b>Carbs and boluses</b> also need Loop's one-time password (OTP). In Loop, open <b>Settings → Services → Nightscout</b> to find it — caregiver apps such as LoopCaregiver can scan its QR code.</li>
+</ul>
+<p>Remote boluses are powerful. Agree as a family on who may send what, and always check the looper's current insulin on board first.</p>
+
+<h2>If commands don't arrive</h2>
+<ul>
+  <li><b>Wrong account:</b> the key and Team ID must come from the developer account that built <i>this</i> Loop. If someone else built it for you, use their account's key.</li>
+  <li><b>Wrong install type:</b> TestFlight and browser builds use Apple's production server; Xcode builds use the development server. Pick the matching option and save again.</li>
+  <li><b>Incomplete key:</b> paste the whole <code>.p8</code> file, including the first and last lines.</li>
+  <li><b>Loop not uploading:</b> remote commands only work when Loop is already connected to Nightscout.</li>
+  <li>Still stuck? Email <a href="mailto:support@seravi.eu">support@seravi.eu</a> — we set this up for people every week.</li>
+</ul>
+</article>
+  <aside class="cta">
+  <h2>Skip the server work</h2>
+  <p>Seravi builds and runs your private Nightscout site for you — EU-hosted, backed up, monitored every hour and always up to date. Real human support when you're stuck.</p>
+  <a href="/#pricing" class="btn">Start your 30-day free trial →</a>
+  <small>€5/month after the trial · cancel anytime</small>
+</aside>
+  <p class="disclaimer">This guide is general information about setting up software, not medical advice. Nightscout and the apps mentioned are not medical devices. Keep your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team. See our <a href="/medical-disclaimer.html">medical disclaimer</a>.</p>
+  <h2 class="rel-h">Related guides</h2>
+  <div class="rels"><a class="rel" href="connect-loop-to-nightscout.html"><b>How to connect Loop to Nightscout</b><span>Send glucose, insulin, carbs and Loop status from your iPhone to your Nightscout site.</span></a><a class="rel" href="follow-nightscout-on-phone-and-watch.html"><b>How to follow Nightscout on a phone or watch</b><span>Ways for parents and partners to watch the numbers: browser, Nightguard, LoopFollow, xDrip+.</span></a><a class="rel" href="what-is-nightscout.html"><b>What is Nightscout?</b><span>The plain-English explanation: what Nightscout does, how the pieces fit together, and what you need to run it.</span></a></div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a href="/" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:28ch">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/status.html">Status</a></div>
+    <div class="foot-col"><h4>Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/">All guides →</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/medical-disclaimer.html">Medical Disclaimer</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Seravi. Not affiliated with the Nightscout Foundation. Nightscout, Loop, Trio, AndroidAPS and xDrip+ are community projects.</span><span>Made with care in the EU 🇪🇺</span></div>
+</div></footer>
+</body>
+</html>

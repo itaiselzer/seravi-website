@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to connect Loop (and Trio) to Nightscout — step by step | Seravi</title>
+<meta name="description" content="Step-by-step: connect the Loop or Trio app on your iPhone to your Nightscout site so glucose, insulin and carbs upload automatically. Includes troubleshooting.">
+<link rel="canonical" href="https://seravi.eu/guides/connect-loop-to-nightscout.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16635a">
+<link rel="icon" type="image/svg+xml" href="/monster.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seravi.eu/guides/connect-loop-to-nightscout.html">
+<meta property="og:title" content="How to connect Loop (and Trio) to Nightscout — step by step | Seravi">
+<meta property="og:description" content="Step-by-step: connect the Loop or Trio app on your iPhone to your Nightscout site so glucose, insulin and carbs upload automatically. Includes troubleshooting.">
+<meta property="og:image" content="https://seravi.eu/og-image.png">
+<meta property="og:site_name" content="Seravi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seravi.eu/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect Loop to Nightscout", "description": "Step-by-step: connect the Loop or Trio app on your iPhone to your Nightscout site so glucose, insulin and carbs upload automatically. Includes troubleshooting.", "dateModified": "2026-12-17", "datePublished": "2026-12-17", "inLanguage": "en", "mainEntityOfPage": "https://seravi.eu/guides/connect-loop-to-nightscout.html", "image": "https://seravi.eu/og-image.png", "author": {"@type": "Organization", "name": "Seravi", "url": "https://seravi.eu"}, "publisher": {"@type": "Organization", "name": "Seravi", "logo": {"@type": "ImageObject", "url": "https://seravi.eu/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seravi", "item": "https://seravi.eu/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://seravi.eu/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to connect Loop to Nightscout", "item": "https://seravi.eu/guides/connect-loop-to-nightscout.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+  <div class="nav-links"><a href="/guides/">Guides</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+  <a href="/#pricing" class="btn">Start free trial</a>
+</div></nav>
+<main class="wrap article">
+  <div class="crumbs"><a href="/">Seravi</a> › <a href="/guides/">Guides</a> › <span>Connect your uploader</span></div>
+  <h1>How to connect Loop to Nightscout</h1>
+  <p class="meta">Updated December 2026 · by the Seravi team</p>
+  <article>
+<p class="lead">Connecting Loop to Nightscout takes about two minutes. Once it's done, Loop uploads your glucose readings, insulin, carbs and loop status, and everyone following your site sees them in real time.</p>
+<div class="note"><b>Before you start:</b> open your <a href="/dashboard.html">Seravi dashboard</a> and keep two things at hand: your <b>site address</b> (for example <code>https://yourname.seravi.eu</code>) and your <b>API secret</b>. Treat the API secret like a password — anyone who has it can write to your site.</div>
+
+<h2>Connect Loop</h2>
+<ol class="steps-list">
+  <li>Open the <b>Loop</b> app and tap the <b>Settings</b> (gear) icon.</li>
+  <li>Scroll to <b>Services</b> and tap <b>Nightscout</b>. (On older Loop versions: tap <b>Add Service</b>, then choose <b>Nightscout</b>.)</li>
+  <li>In <b>Site URL</b>, enter your full site address, including <code>https://</code> — for example <code>https://yourname.seravi.eu</code>. Don't add anything after it.</li>
+  <li>In <b>API Secret</b>, enter your API secret exactly as it appears in your dashboard. It's case-sensitive.</li>
+  <li>Tap <b>Continue</b> (or <b>Save</b>). Loop checks the connection and adds Nightscout to your services.</li>
+</ol>
+<p>Open your site in a browser after a few minutes. You should see new readings arrive, and a <b>Loop</b> status pill showing when Loop last ran.</p>
+
+<h2>Using Trio instead?</h2>
+<p>Trio connects the same way: open <b>Settings → Services → Nightscout</b>, enter the same site URL and API secret, connect, and make sure uploading is switched on.</p>
+
+<h2>If it doesn't connect</h2>
+<ul>
+  <li><b>"Invalid secret" or authentication errors:</b> re-type the API secret carefully. If you changed it in the Seravi dashboard, every uploader needs the new one.</li>
+  <li><b>"Invalid URL":</b> the address must start with <code>https://</code> and end with <code>.seravi.eu</code> — no spaces, no slash or path at the end.</li>
+  <li><b>Connected, but no data appears:</b> check that your phone is online and that Loop itself is receiving CGM data. Uploads happen in the background, so give it five minutes.</li>
+  <li>Still stuck? Email <a href="mailto:support@seravi.eu">support@seravi.eu</a> — a real person who uses this tech will help.</li>
+</ul>
+
+<h2>Next: let caregivers send commands</h2>
+<p>With Loop connected, caregivers can send overrides, carbs and boluses remotely through Nightscout. Seravi sets that up from your dashboard — see <a href="loop-remote-commands-nightscout.html">Loop remote commands with Nightscout</a>.</p>
+</article>
+  <aside class="cta">
+  <h2>Skip the server work</h2>
+  <p>Seravi builds and runs your private Nightscout site for you — EU-hosted, backed up, monitored every hour and always up to date. Real human support when you're stuck.</p>
+  <a href="/#pricing" class="btn">Start your 30-day free trial →</a>
+  <small>€5/month after the trial · cancel anytime</small>
+</aside>
+  <p class="disclaimer">This guide is general information about setting up software, not medical advice. Nightscout and the apps mentioned are not medical devices. Keep your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team. See our <a href="/medical-disclaimer.html">medical disclaimer</a>.</p>
+  <h2 class="rel-h">Related guides</h2>
+  <div class="rels"><a class="rel" href="loop-remote-commands-nightscout.html"><b>Loop remote commands with Nightscout</b><span>Let caregivers send overrides, carbs and boluses to Loop — APNs key, Key ID and Team ID explained.</span></a><a class="rel" href="follow-nightscout-on-phone-and-watch.html"><b>How to follow Nightscout on a phone or watch</b><span>Ways for parents and partners to watch the numbers: browser, Nightguard, LoopFollow, xDrip+.</span></a><a class="rel" href="move-nightscout-to-seravi.html"><b>How to move your Nightscout site (and keep your history)</b><span>Leaving a free tier or a DIY server? Copy your full history to Seravi and switch over safely.</span></a></div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a href="/" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:28ch">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/status.html">Status</a></div>
+    <div class="foot-col"><h4>Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/">All guides →</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/medical-disclaimer.html">Medical Disclaimer</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Seravi. Not affiliated with the Nightscout Foundation. Nightscout, Loop, Trio, AndroidAPS and xDrip+ are community projects.</span><span>Made with care in the EU 🇪🇺</span></div>
+</div></footer>
+</body>
+</html>

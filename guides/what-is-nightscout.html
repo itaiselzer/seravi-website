@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is Nightscout? How it works and how to get your own site | Seravi</title>
+<meta name="description" content="Nightscout is free, open-source software that shows CGM glucose data in real time on any phone, watch or browser. Here&#x27;s how it works, what you need, and where to host it.">
+<link rel="canonical" href="https://seravi.eu/guides/what-is-nightscout.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16635a">
+<link rel="icon" type="image/svg+xml" href="/monster.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seravi.eu/guides/what-is-nightscout.html">
+<meta property="og:title" content="What is Nightscout? How it works and how to get your own site | Seravi">
+<meta property="og:description" content="Nightscout is free, open-source software that shows CGM glucose data in real time on any phone, watch or browser. Here&#x27;s how it works, what you need, and where to host it.">
+<meta property="og:image" content="https://seravi.eu/og-image.png">
+<meta property="og:site_name" content="Seravi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seravi.eu/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is Nightscout?", "description": "Nightscout is free, open-source software that shows CGM glucose data in real time on any phone, watch or browser. Here's how it works, what you need, and where to host it.", "dateModified": "2026-12-17", "datePublished": "2026-12-17", "inLanguage": "en", "mainEntityOfPage": "https://seravi.eu/guides/what-is-nightscout.html", "image": "https://seravi.eu/og-image.png", "author": {"@type": "Organization", "name": "Seravi", "url": "https://seravi.eu"}, "publisher": {"@type": "Organization", "name": "Seravi", "logo": {"@type": "ImageObject", "url": "https://seravi.eu/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seravi", "item": "https://seravi.eu/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://seravi.eu/guides/"}, {"@type": "ListItem", "position": 3, "name": "What is Nightscout?", "item": "https://seravi.eu/guides/what-is-nightscout.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <a href="/" class="logo"><span class="dot"></span>Seravi</a>
+  <div class="nav-links"><a href="/guides/">Guides</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+  <a href="/#pricing" class="btn">Start free trial</a>
+</div></nav>
+<main class="wrap article">
+  <div class="crumbs"><a href="/">Seravi</a> › <a href="/guides/">Guides</a> › <span>Getting started</span></div>
+  <h1>What is Nightscout?</h1>
+  <p class="meta">Updated December 2026 · by the Seravi team</p>
+  <article>
+<p class="lead">Nightscout is free, open-source software that puts your continuous glucose monitor (CGM) data on your own private website — so you, your family or your caregivers can see it in real time on any phone, watch or browser.</p>
+
+<h2>What Nightscout does</h2>
+<p>It started in 2013 when parents of children with type 1 diabetes wanted to see their child's glucose readings remotely — at school, at night, at a sleepover. Today it's used by thousands of families around the world, and it's maintained by volunteers in the Nightscout community.</p>
+<p>A Nightscout site gives you:</p>
+<ul>
+  <li><b>Live glucose readings</b> with trend arrows, viewable from anywhere.</li>
+  <li><b>History and reports</b> — days, weeks and months of data, plus reports you can share with your diabetes team.</li>
+  <li><b>Insulin and carbs</b> alongside your glucose, if your pump or looping app uploads them.</li>
+  <li><b>Following</b> — parents, partners and caregivers can watch the numbers from their own phones and watches.</li>
+  <li><b>Looping support</b> — apps like Loop, Trio and AndroidAPS use Nightscout to share what they're doing, and to accept remote commands from caregivers.</li>
+</ul>
+
+<h2>How it works</h2>
+<p>There are three parts:</p>
+<ol class="steps-list">
+  <li><b>Your CGM and an uploader app.</b> An app on your phone (for example Loop, Trio, AndroidAPS or xDrip+) reads your sensor and sends each reading to your Nightscout site over the internet.</li>
+  <li><b>Your Nightscout site.</b> A small web application with a database that stores your data. It has its own address, like <code>yourname.seravi.eu</code>, and is protected by an <b>API secret</b> that only your uploader knows.</li>
+  <li><b>Viewers and followers.</b> Anyone you give access to can open the site in a browser, or use follower apps like Nightguard, LoopFollow or xDrip+ to see the data and get alarms.</li>
+</ol>
+
+<h2>Where to host Nightscout</h2>
+<p>Nightscout has to run somewhere on the internet, 24 hours a day. You have two options:</p>
+<h3>Host it yourself</h3>
+<p>The Nightscout community has step-by-step guides for setting it up on cloud providers. It can cost little or nothing, but you are the system administrator: you create accounts with a cloud provider and a database service, set configuration variables, apply updates, keep an eye on it, and fix it when something breaks. Free hosting plans have a habit of disappearing — Heroku's free tier, which most people used for years, ended in 2022 and forced thousands of people to move.</p>
+<h3>Use a managed Nightscout host</h3>
+<p>A managed host runs the site for you. <a href="/">Seravi</a> is one: you sign in with Google or Apple, choose your site address, and your private Nightscout site is built automatically, hosted in the EU, backed up, monitored every hour and kept up to date. It costs €5 a month after a 30-day free trial.</p>
+
+<h2>What you need to get started</h2>
+<ul>
+  <li>A CGM that your uploader app supports (Dexcom, FreeStyle Libre, Medtronic and others — it depends on the app).</li>
+  <li>An uploader app on your phone. See our guides for <a href="connect-loop-to-nightscout.html">Loop and Trio</a>, <a href="connect-xdrip-to-nightscout.html">xDrip+</a> and <a href="connect-androidaps-to-nightscout.html">AndroidAPS</a>.</li>
+  <li>A Nightscout site — <a href="/#pricing">start one free on Seravi</a>, or <a href="move-nightscout-to-seravi.html">move your existing one</a>.</li>
+</ul>
+
+<h2>Is Nightscout a medical device?</h2>
+<p>No. Nightscout is a do-it-yourself, community project and is not approved as a medical device. Keep using your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team.</p>
+</article>
+  <aside class="cta">
+  <h2>Skip the server work</h2>
+  <p>Seravi builds and runs your private Nightscout site for you — EU-hosted, backed up, monitored every hour and always up to date. Real human support when you're stuck.</p>
+  <a href="/#pricing" class="btn">Start your 30-day free trial →</a>
+  <small>€5/month after the trial · cancel anytime</small>
+</aside>
+  <p class="disclaimer">This guide is general information about setting up software, not medical advice. Nightscout and the apps mentioned are not medical devices. Keep your CGM's official app and alarms as your primary source, and make treatment decisions with your healthcare team. See our <a href="/medical-disclaimer.html">medical disclaimer</a>.</p>
+  <h2 class="rel-h">Related guides</h2>
+  <div class="rels"><a class="rel" href="connect-loop-to-nightscout.html"><b>How to connect Loop to Nightscout</b><span>Send glucose, insulin, carbs and Loop status from your iPhone to your Nightscout site.</span></a><a class="rel" href="connect-xdrip-to-nightscout.html"><b>How to connect xDrip+ to Nightscout</b><span>Upload CGM readings from xDrip+ on Android — with the exact Base URL format.</span></a><a class="rel" href="follow-nightscout-on-phone-and-watch.html"><b>How to follow Nightscout on a phone or watch</b><span>Ways for parents and partners to watch the numbers: browser, Nightguard, LoopFollow, xDrip+.</span></a></div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a href="/" class="logo"><span class="dot"></span>Seravi</a><p style="margin-top:14px;max-width:28ch">Effortless, EU-hosted Nightscout for everyone living with diabetes.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/status.html">Status</a></div>
+    <div class="foot-col"><h4>Guides</h4><a href="/guides/what-is-nightscout.html">What is Nightscout?</a><a href="/guides/connect-loop-to-nightscout.html">Connect Loop</a><a href="/guides/connect-xdrip-to-nightscout.html">Connect xDrip+</a><a href="/guides/">All guides →</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/medical-disclaimer.html">Medical Disclaimer</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Seravi. Not affiliated with the Nightscout Foundation. Nightscout, Loop, Trio, AndroidAPS and xDrip+ are community projects.</span><span>Made with care in the EU 🇪🇺</span></div>
+</div></footer>
+</body>
+</html>
