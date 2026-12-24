@@ -183,7 +183,7 @@
   .hero h1{font-size:clamp(2.6rem,5.2vw,4rem);margin-bottom:22px}
   .hero h1 em{font-style:italic;color:var(--teal)}
   .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:30ch;margin-bottom:34px}
-  .hero-cta{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .hero-cta{display:inline-flex;flex-direction:column;gap:14px;align-items:center}
   .hero-cta .btn{min-width:290px;justify-content:center}
   .hero-cta .btn.ghost{min-width:0;padding:7px 16px}
   #startBtnHero{font-size:1.08rem;padding:16px 30px;animation:ctaPulse 1.8s ease-in-out infinite}
@@ -233,7 +233,7 @@
   .section-head .eyebrow{margin-bottom:18px}
   /* tiny owl perched on the first letter of the hero label */
   .hero .eyebrow{position:relative;margin-top:30px}
-  .perch-owl{position:absolute;bottom:calc(100% - 9px);inset-inline-start:5px;width:28px;height:35px;pointer-events:none;z-index:3;will-change:transform}
+  .perch-owl{position:absolute;bottom:calc(100% - 9px);inset-inline-start:5px;width:28px;height:35px;pointer-events:none;z-index:9;will-change:transform}
   #startBtnHero{position:relative}
   #startBtnHero .perch-owl{inset-inline-start:auto;right:16px;bottom:calc(100% - 8px)}
   .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:16px}
@@ -911,7 +911,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   SERAVI.apply();
-  // Tiny owl: perches on the hero label, then after 3s flies to the right side of the trial button
+  // Tiny owl: perches on the hero label, then after 2s flies to the iPhone, loops around it, and lands on the trial button
   (function(){
     var label = document.querySelector('.hero .eyebrow');
     var btn = document.getElementById('startBtnHero');
@@ -925,21 +925,42 @@
     setTimeout(function(){
       var from = owl.getBoundingClientRect();
       var b = btn.getBoundingClientRect();
-      var dx = (b.right - 16 - from.width) - from.left;
-      var dy = (b.top + 8 - from.height) - from.top;
-      var lift = Math.min(-40, dy * -0.25 - 60);
-      var fly = owl.animate([
-        { transform: 'translate(0,0) rotate(0deg)', offset: 0 },
-        { transform: 'translate(' + (dx*0.12) + 'px,' + lift + 'px) rotate(' + (dx>0?14:-14) + 'deg)', offset: 0.22 },
-        { transform: 'translate(' + (dx*0.6) + 'px,' + (dy*0.45 + lift*0.6) + 'px) rotate(' + (dx>0?10:-10) + 'deg)', offset: 0.6 },
-        { transform: 'translate(' + (dx*0.97) + 'px,' + (dy - 14) + 'px) rotate(' + (dx>0?-6:6) + 'deg)', offset: 0.9 },
-        { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0deg)', offset: 1 }
-      ], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' });
+      var w = from.width, h = from.height;
+      var S = { x: from.left + w/2, y: from.top + h/2 };
+      var T = { x: b.right - 16 - w/2, y: b.top + 8 - h/2 };
+      var phone = document.querySelector('.phone.iphone');
+      var pts = [];
+      var bez = function(P0, P1, P2, t){ var u = 1 - t; return { x: u*u*P0.x + 2*u*t*P1.x + t*t*P2.x, y: u*u*P0.y + 2*u*t*P1.y + t*t*P2.y }; };
+      var i, t;
+      if(phone){
+        // label -> iPhone, one full loop around it, -> button
+        var p = phone.getBoundingClientRect();
+        var C = { x: p.left + p.width/2, y: p.top + p.height/2 };
+        var rx = p.width/2 + 26, ry = p.height/2 + 22;
+        var a0 = Math.atan2((S.y - C.y)/ry, (S.x - C.x)/rx);
+        var dir = S.x > C.x ? -1 : 1;                      // start the loop over the top of the phone
+        var E = { x: C.x + rx*Math.cos(a0), y: C.y + ry*Math.sin(a0) };
+        var c1 = { x: (S.x + E.x)/2, y: Math.min(S.y, E.y) - 70 };
+        for(i = 0; i <= 14; i++) pts.push(bez(S, c1, E, i/14));
+        for(i = 1; i <= 40; i++){ t = a0 + dir*2*Math.PI*i/40; pts.push({ x: C.x + rx*Math.cos(t), y: C.y + ry*Math.sin(t) }); }
+        var c2 = { x: (E.x + T.x)/2, y: Math.min(E.y, T.y) - 90 };
+        for(i = 1; i <= 16; i++) pts.push(bez(E, c2, T, i/16));
+      } else {
+        var c0 = { x: (S.x + T.x)/2, y: Math.min(S.y, T.y) - 80 };
+        for(i = 0; i <= 20; i++) pts.push(bez(S, c0, T, i/20));
+      }
+      var frames = [];
+      for(i = 0; i < pts.length; i++){
+        var nx = pts[Math.min(i + 1, pts.length - 1)].x - pts[Math.max(i - 1, 0)].x;
+        var tilt = (i === 0 || i === pts.length - 1) ? 0 : Math.max(-16, Math.min(16, nx * 1.2));
+        frames.push({ transform: 'translate(' + (pts[i].x - S.x).toFixed(1) + 'px,' + (pts[i].y - S.y).toFixed(1) + 'px) rotate(' + tilt.toFixed(1) + 'deg)' });
+      }
+      var fly = owl.animate(frames, { duration: phone ? 4200 : 1500, easing: 'ease-in-out', fill: 'forwards' });
       fly.onfinish = function(){
         btn.appendChild(owl);   // now it sits on the button and moves with it
         fly.cancel();
       };
-    }, 3000);
+    }, 2000);
   })();
   const SUPABASE_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co";
   const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eW9kdW1jcGxicXd4bWtmZHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NTU3ODQsImV4cCI6MjA5NTUzMTc4NH0.gGIqbHu-MWW8QmJdIehR5qJB8W2sQMB3kXTMyi0rld8";
