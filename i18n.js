@@ -526,6 +526,15 @@
     '.lang-toggle{font-family:inherit;font-size:.85rem;color:var(--ink-soft,#4a5b58);background:none;border:1.5px solid rgba(28,43,41,.15);padding:6px 12px;border-radius:999px;cursor:pointer;line-height:1.2;white-space:nowrap}' +
     '.lang-toggle:hover{border-color:var(--teal,#16635a);color:var(--teal,#16635a)}' +
     '.logo-lang{display:inline-flex;align-items:center;gap:12px}' +
+    '.lang-dd{position:relative;display:inline-flex}' +
+    'button.lang-toggle{display:inline-flex;align-items:center;gap:7px;padding:6px 9px}' +
+    '.lang-toggle svg,.lang-item svg{display:block;border-radius:2.5px;box-shadow:0 0 0 1px rgba(28,43,41,.18)}' +
+    '.lang-toggle svg.lang-caret{box-shadow:none;border-radius:0}' +
+    '.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;display:flex;flex-direction:column;gap:2px;padding:5px;background:#fffdf8;border:1px solid rgba(28,43,41,.14);border-radius:12px;box-shadow:0 14px 30px -14px rgba(14,69,63,.45)}' +
+    '.lang-menu[hidden]{display:none}' +
+    '.lang-item{background:none;border:0;padding:7px 9px;border-radius:8px;cursor:pointer;display:flex}' +
+    '.lang-item:hover,.lang-item.current{background:rgba(22,99,90,.1)}' +
+    '@media(max-width:880px){button.lang-toggle{padding:5px 7px;gap:5px}}' +
     'select.lang-toggle{-webkit-appearance:none;appearance:none;padding-inline-end:26px;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M1 1l4 4 4-4%27 fill=%27none%27 stroke=%27%234a5b58%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") no-repeat right 10px center}' +
     '[dir=rtl] select.lang-toggle{background-position:left 10px center;padding:6px 12px 6px 26px}' +
     '@media(max-width:880px){.logo-lang{gap:7px}select.lang-toggle,[dir=rtl] select.lang-toggle{padding-top:5px;padding-bottom:5px;font-size:.78rem}.nav-cta .btn{padding:9px 12px;font-size:.84rem}}' +
@@ -597,32 +606,62 @@
         if (LEGAL[href]) links[m].setAttribute('href', LEGAL[href]);
       }
     }
-    // Language dropdown: sits right next to the logo (falls back to .lang-slot)
-    var makeSelect = function () {
-      var sel = document.createElement('select');
-      sel.className = 'lang-toggle';
-      sel.setAttribute('aria-label', isHe ? 'שפה' : 'Language');
-      var opts = [['he', 'עברית'], ['en', 'English']];
-      for (var o = 0; o < opts.length; o++) {
-        var op = document.createElement('option');
-        op.value = opts[o][0];
-        op.textContent = opts[o][1];
-        if (opts[o][0] === lang) op.selected = true;
-        sel.appendChild(op);
+    // Language dropdown: flags only, sits just before the logo (falls back to .lang-slot)
+    var FLAGS = {
+      en: '<svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><g fill="#b22234"><rect width="24" height="2.3"/><rect y="4.57" width="24" height="2.3"/><rect y="9.14" width="24" height="2.3"/><rect y="13.7" width="24" height="2.3"/></g><rect width="10.5" height="8.6" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".6"/><circle cx="5.2" cy="1.8" r=".6"/><circle cx="8.4" cy="1.8" r=".6"/><circle cx="3.6" cy="4.3" r=".6"/><circle cx="6.8" cy="4.3" r=".6"/><circle cx="2" cy="6.8" r=".6"/><circle cx="5.2" cy="6.8" r=".6"/><circle cx="8.4" cy="6.8" r=".6"/></g></svg>',
+      he: '<svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="1.8" width="24" height="2.2" fill="#0038b8"/><rect y="12" width="24" height="2.2" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width=".8" stroke-linejoin="round"><path d="M12 5.2 L14.4 9.4 H9.6 Z"/><path d="M12 10.8 L9.6 6.6 H14.4 Z"/></g></svg>'
+    };
+    var NAMES = { en: 'English', he: 'עברית' };
+    var makeDropdown = function () {
+      var dd = document.createElement('span');
+      dd.className = 'lang-dd';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lang-toggle';
+      btn.setAttribute('aria-haspopup', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', (isHe ? 'שפה: ' : 'Language: ') + NAMES[lang]);
+      btn.innerHTML = FLAGS[lang] + '<svg class="lang-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      var menu = document.createElement('span');
+      menu.className = 'lang-menu';
+      menu.hidden = true;
+      var order = ['he', 'en'];
+      for (var o = 0; o < order.length; o++) {
+        (function (code) {
+          var it = document.createElement('button');
+          it.type = 'button';
+          it.className = 'lang-item' + (code === lang ? ' current' : '');
+          it.setAttribute('aria-label', NAMES[code]);
+          it.title = NAMES[code];
+          it.innerHTML = FLAGS[code];
+          it.addEventListener('click', function () {
+            if (code === lang) { menu.hidden = true; return; }
+            window.SERAVI.setLang(code);
+          });
+          menu.appendChild(it);
+        })(order[o]);
       }
-      sel.addEventListener('change', function () { window.SERAVI.setLang(sel.value); });
-      return sel;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        menu.hidden = !menu.hidden;
+        btn.setAttribute('aria-expanded', String(!menu.hidden));
+      });
+      document.addEventListener('click', function () { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+      dd.appendChild(btn);
+      dd.appendChild(menu);
+      return dd;
     };
     var logo = document.querySelector('nav .logo, header .logo') || document.querySelector('.logo');
     if (logo && logo.parentNode) {
       var wrap = document.createElement('span');
       wrap.className = 'logo-lang';
       logo.parentNode.insertBefore(wrap, logo);
+      wrap.appendChild(makeDropdown());
       wrap.appendChild(logo);
-      wrap.appendChild(makeSelect());
     } else {
       var slots = document.querySelectorAll('.lang-slot');
-      if (slots.length) slots[0].appendChild(makeSelect());
+      if (slots.length) slots[0].appendChild(makeDropdown());
     }
     root.classList.remove('i18n-pending');
     startHeadline();
