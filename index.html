@@ -363,6 +363,21 @@
   .faq-item p{color:var(--ink-soft);padding:0 0 20px}
   .faq-item a{color:var(--teal);text-decoration:underline}
   @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:48px}.phones{order:-1;font-size:7.2px}.features,.plans,.steps{grid-template-columns:1fr}.steps::before{display:none}.step{margin-bottom:36px}.about{grid-template-columns:1fr}.nav-links{display:none}}
+  /* Every section fills one computer screen, content centred */
+  @media(min-width:881px){
+    section.block,section.final{min-height:calc(100vh - 73px);min-height:calc(100dvh - 73px);display:flex;align-items:center;padding-top:clamp(20px,4.5vh,64px);padding-bottom:clamp(20px,4.5vh,64px);scroll-margin-top:73px}
+    section.block>.wrap,section.final>.wrap{width:100%}
+    .section-head{margin-bottom:clamp(20px,4.2vh,58px)}
+    .faq{max-width:1120px;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;align-items:start}
+    .faq-item{margin-bottom:0}
+  }
+  @media(min-width:881px) and (max-height:920px){
+    .features{gap:18px}
+    .card{padding:22px 24px}
+    .card .ico{width:40px;height:40px;margin-bottom:12px}
+    .card h3{font-size:1.12rem;margin-bottom:6px}
+    .section-head h2{font-size:clamp(1.8rem,3vw,2.3rem);margin-bottom:10px}
+  }
 </style>
 </head>
 <body>
@@ -550,6 +565,33 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   SERAVI.apply();
+  // Keep every section inside one computer screen: if its content is taller than the
+  // screen, shrink that section's content a little until it fits.
+  (function(){
+    var secs = document.querySelectorAll('section.block, section.final');
+    var fit = function(){
+      var desktop = window.innerWidth > 880;
+      for(var i = 0; i < secs.length; i++){
+        var wrap = secs[i].querySelector('.wrap'); if(!wrap) continue;
+        wrap.style.zoom = '';
+        if(!desktop) continue;
+        var avail = window.innerHeight - 73 - 40, natural = wrap.offsetHeight;
+        var k = natural > avail ? Math.max(0.56, avail / natural) : 1;
+        if(k < 1) wrap.style.zoom = k.toFixed(3);
+        // second look: other spacing in the section can still push it past one screen
+        for(var t = 0; t < 4; t++){
+          var over = secs[i].offsetHeight - (window.innerHeight - 73);
+          if(over <= 0 || k <= 0.56) break;
+          k = Math.max(0.56, k * (1 - (over + 2) / Math.max(1, wrap.offsetHeight * k)));
+          wrap.style.zoom = k.toFixed(3);
+        }
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
   // ---- Customer reviews roller -------------------------------------------------
   // Add REAL customer reviews here (with the customer's permission). While the list
   // is empty the roller stays hidden. stars: 4 or 5. Use 'he' and/or 'en' text.
