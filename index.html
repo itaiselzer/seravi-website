@@ -233,7 +233,9 @@
   .section-head .eyebrow{margin-bottom:18px}
   /* tiny owl perched on the first letter of the hero label */
   .hero .eyebrow{position:relative;margin-top:30px}
-  .hero .eyebrow::before{content:"";position:absolute;bottom:calc(100% - 9px);inset-inline-start:5px;width:28px;height:35px;background:url(/owl-full.svg) center bottom/contain no-repeat;pointer-events:none}
+  .perch-owl{position:absolute;bottom:calc(100% - 9px);inset-inline-start:5px;width:28px;height:35px;pointer-events:none;z-index:3;will-change:transform}
+  #startBtnHero{position:relative}
+  #startBtnHero .perch-owl{inset-inline-start:auto;right:16px;bottom:calc(100% - 8px)}
   .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:16px}
   .section-head p{color:var(--ink-soft);font-size:1.08rem}
   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -909,6 +911,36 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   SERAVI.apply();
+  // Tiny owl: perches on the hero label, then after 3s flies to the right side of the trial button
+  (function(){
+    var label = document.querySelector('.hero .eyebrow');
+    var btn = document.getElementById('startBtnHero');
+    if(!label || !btn) return;
+    var owl = document.createElement('img');
+    owl.src = '/owl-full.svg'; owl.alt = ''; owl.className = 'perch-owl';
+    owl.setAttribute('aria-hidden','true');
+    label.appendChild(owl);
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(still || !owl.animate) return;
+    setTimeout(function(){
+      var from = owl.getBoundingClientRect();
+      var b = btn.getBoundingClientRect();
+      var dx = (b.right - 16 - from.width) - from.left;
+      var dy = (b.top + 8 - from.height) - from.top;
+      var lift = Math.min(-40, dy * -0.25 - 60);
+      var fly = owl.animate([
+        { transform: 'translate(0,0) rotate(0deg)', offset: 0 },
+        { transform: 'translate(' + (dx*0.12) + 'px,' + lift + 'px) rotate(' + (dx>0?14:-14) + 'deg)', offset: 0.22 },
+        { transform: 'translate(' + (dx*0.6) + 'px,' + (dy*0.45 + lift*0.6) + 'px) rotate(' + (dx>0?10:-10) + 'deg)', offset: 0.6 },
+        { transform: 'translate(' + (dx*0.97) + 'px,' + (dy - 14) + 'px) rotate(' + (dx>0?-6:6) + 'deg)', offset: 0.9 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0deg)', offset: 1 }
+      ], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' });
+      fly.onfinish = function(){
+        btn.appendChild(owl);   // now it sits on the button and moves with it
+        fly.cancel();
+      };
+    }, 3000);
+  })();
   const SUPABASE_URL = "https://xuyodumcplbqwxmkfdyr.supabase.co";
   const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eW9kdW1jcGxicXd4bWtmZHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NTU3ODQsImV4cCI6MjA5NTUzMTc4NH0.gGIqbHu-MWW8QmJdIehR5qJB8W2sQMB3kXTMyi0rld8";
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
