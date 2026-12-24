@@ -195,7 +195,7 @@
     'idx.footMedical': 'הצהרה רפואית',
     'idx.footCopy': '© 2026 Seravi. ללא קשר ל-Nightscout Foundation.',
     /* index: FAQ + guides */
-    'idx.title': 'אחסון Nightscout באירופה — Seravi | 30 ימים חינם',
+    'idx.title': 'יצירת חשבון נייטסקאוט מאובטח! | 30 ימים חינם',
     'idx.navGuides': 'מדריכים',
     'idx.footGuides': 'מדריכים',
     'idx.footAllGuides': 'כל המדריכים ←',
