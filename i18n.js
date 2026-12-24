@@ -102,9 +102,9 @@
     /* index: hero */
     'idx.eyebrow': 'יצירה וניהול נייטסקאוט',
     'idx.h1': '<span class="h1-line">יצירת נייטסקאוט מאובטח!</span><br><em class="typed" data-words="שירות 24/7.|1-2 דקות הקמה." aria-label="שירות 24/7. 1-2 דקות הקמה.">שירות 24/7.</em>',
-    'idx.lead': 'Seravi מייצרת ומנהלת עבורכם חשבון נייטסקאוט מאובטח ואמין תוך <span style="white-space:nowrap">1-2 דקות!</span>',
+    'idx.lead': 'Seravi מייצרת ומנהלת עבורכם חשבון נייטסקאוט מאובטח ואמין תוך <strong style="white-space:nowrap;color:var(--ink)">1-2 דקות!</strong>',
     'idx.lead2': 'נסו עכשיו ל30 ימים חינם ללא התחייבות!',
-    'idx.ctaTrial': 'להתחיל 30 ימי ניסיון חינם ←',
+    'idx.ctaTrial': 'נסו עכשיו חינם!',
     'idx.ctaHow': 'איך זה עובד',
     'idx.re1': '30 ימים חינם',
     'idx.re2': 'מאוחסן באירופה ומאובטח',
