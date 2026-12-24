@@ -100,7 +100,7 @@
     'idx.hi': 'שלום, {name}',
 
     /* index: hero */
-    'idx.eyebrow': 'אחסון Nightscout מנוהל',
+    'idx.eyebrow': 'יצירה וניהול נייטסקאוט',
     'idx.h1': '<span class="h1-line">יצירת נייטסקאוט מאובטח!</span><br><em class="typed" data-words="שירות 24/7.|1-2 דקות הקמה." aria-label="שירות 24/7. 1-2 דקות הקמה.">שירות 24/7.</em>',
     'idx.lead': 'Seravi מייצרת עבורכם חשבון נייטסקאוט מאובטח ואמין תוך <span style="white-space:nowrap">1-2 דקות!!</span>',
     'idx.ctaTrial': 'להתחיל 30 ימי ניסיון חינם ←',
