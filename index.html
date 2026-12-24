@@ -248,6 +248,7 @@
   .rr-track{display:flex;width:max-content;height:100%;align-items:center;animation:rrMove 40s linear infinite}
   .reviews-roller:hover .rr-track{animation-play-state:paused}
   .rr-item{display:flex;align-items:center;gap:10px;padding:0 26px;font-size:.92rem;color:var(--ink);white-space:nowrap;border-inline-end:1px solid rgba(28,43,41,.1)}
+  .rr-av{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
   .rr-stars{color:#f2b705;letter-spacing:1px;font-size:.95rem}
   .rr-stars b{color:#d9d4c6;font-weight:400}
   .rr-name{color:var(--ink-soft);font-size:.85rem}
@@ -568,6 +569,12 @@
           if(n < 5){ var g = document.createElement('b'); g.textContent = '★★★★★'.slice(0, 5 - n); st.appendChild(g); }
         }
         var tx = document.createElement('span'); tx.textContent = '“' + txt + '”';
+        if(r.name){   // initial in a coloured circle, like a contact icon
+          var av = document.createElement('span'); av.className = 'rr-av'; av.setAttribute('aria-hidden','true');
+          av.textContent = r.name.trim().charAt(0);
+          av.style.background = ['#16635a','#e0a800','#2b4a8a','#c2573a','#6b4fa3','#2f9e86'][list.indexOf(r) % 6];
+          item.appendChild(av);
+        }
         if(st) item.appendChild(st);
         item.appendChild(tx);
         if(r.name){ var nm = document.createElement('span'); nm.className = 'rr-name'; nm.textContent = '— ' + r.name; item.appendChild(nm); }
