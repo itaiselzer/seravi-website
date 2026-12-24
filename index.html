@@ -242,6 +242,19 @@
   @keyframes arrowBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
   #how{scroll-margin-top:72px}
   @media(prefers-reduced-motion:reduce){.scroll-down{animation:none}}
+  /* Reviews roller under the top bar (shown only when REVIEWS below has real entries) */
+  .reviews-roller{overflow:hidden;background:var(--white);border-bottom:1px solid rgba(28,43,41,.08);height:46px;direction:ltr}
+  .reviews-roller[hidden]{display:none}
+  .rr-track{display:flex;width:max-content;height:100%;align-items:center;animation:rrMove 40s linear infinite}
+  .reviews-roller:hover .rr-track{animation-play-state:paused}
+  .rr-item{display:flex;align-items:center;gap:10px;padding:0 26px;font-size:.92rem;color:var(--ink);white-space:nowrap;border-inline-end:1px solid rgba(28,43,41,.1)}
+  .rr-stars{color:#f2b705;letter-spacing:1px;font-size:.95rem}
+  .rr-stars b{color:#d9d4c6;font-weight:400}
+  .rr-name{color:var(--ink-soft);font-size:.85rem}
+  @keyframes rrMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.rr-track{animation:none}.reviews-roller{overflow-x:auto}}
+  @media(min-width:881px){.has-reviews .first-screen{min-height:calc(100vh - 73px - 47px);min-height:calc(100dvh - 73px - 47px)}.has-reviews .phones{font-size:clamp(6px,calc((100vh - 282px)/60),11.5px)}}
+  @media(min-width:881px) and (max-height:760px){.has-reviews .first-screen .hero{padding:6px 0 10px !important}.has-reviews .hero h1{margin-bottom:8px}}
   /* First screen: hero + banner fill exactly one screen on computers */
   @media(min-width:881px){
     .first-screen{min-height:calc(100vh - 73px);min-height:calc(100dvh - 73px);display:flex;flex-direction:column}
@@ -366,6 +379,7 @@
     </div>
   </div>
 </nav>
+<div class="reviews-roller" id="reviewsRoller" hidden aria-label="Customer reviews"><div class="rr-track" id="rrTrack"></div></div>
 <div class="first-screen">
 <header class="hero">
   <div class="wrap hero-grid">
@@ -526,6 +540,40 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   SERAVI.apply();
+  // ---- Customer reviews roller -------------------------------------------------
+  // Add REAL customer reviews here (with the customer's permission). While the list
+  // is empty the roller stays hidden. stars: 4 or 5. Use 'he' and/or 'en' text.
+  //   { he: 'ההקמה לקחה שתי דקות', en: 'Setup took two minutes', name: 'Dana, Haifa', stars: 5 },
+  var REVIEWS = window.SERAVI_REVIEWS || [
+  ];
+  (function(){
+    var box = document.getElementById('reviewsRoller'), track = document.getElementById('rrTrack');
+    var list = REVIEWS.filter(function(r){ return r && (SERAVI.isHe ? (r.he || r.en) : (r.en || r.he)); });
+    if(!box || !list.length) return;
+    var build = function(){
+      list.forEach(function(r){
+        var item = document.createElement('span'); item.className = 'rr-item';
+        item.dir = SERAVI.isHe && r.he ? 'rtl' : 'ltr';
+        var n = Math.max(1, Math.min(5, r.stars || 5));
+        var st = document.createElement('span'); st.className = 'rr-stars'; st.setAttribute('aria-label', n + '/5');
+        st.appendChild(document.createTextNode('★★★★★'.slice(0, n)));
+        if(n < 5){ var g = document.createElement('b'); g.textContent = '★★★★★'.slice(0, 5 - n); st.appendChild(g); }
+        var tx = document.createElement('span'); tx.textContent = '“' + (SERAVI.isHe ? (r.he || r.en) : (r.en || r.he)) + '”';
+        item.appendChild(st); item.appendChild(tx);
+        if(r.name){ var nm = document.createElement('span'); nm.className = 'rr-name'; nm.textContent = '— ' + r.name; item.appendChild(nm); }
+        track.appendChild(item);
+      });
+    };
+    box.hidden = false;
+    document.documentElement.classList.add('has-reviews');
+    build();
+    // repeat until the strip is at least two screens wide, then double it for a seamless loop
+    var guard = 0;
+    while(track.scrollWidth < window.innerWidth * 1.2 && guard++ < 12) build();
+    var half = track.children.length;
+    for(var i = 0; i < half; i++) track.appendChild(track.children[i].cloneNode(true));
+    track.style.animationDuration = Math.max(25, track.scrollWidth / 2 / 45) + 's';
+  })();
   // Tiny owl: perches on the hero label, then after 2s flies to the highlighted word in the heading, loops around it, and lands on the trial button
   (function(){
     var label = document.querySelector('.hero .eyebrow');
