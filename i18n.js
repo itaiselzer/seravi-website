@@ -101,7 +101,7 @@
 
     /* index: hero */
     'idx.eyebrow': 'אחסון Nightscout מנוהל',
-    'idx.h1': 'יצירת נייטסקאוט מאובטח.<br><em>שירות 24/7.</em><br>2 דקות הקמה.',
+    'idx.h1': '<span class="h1-line">יצירת נייטסקאוט מאובטח!</span><br><em class="typed" data-words="שירות 24/7.|2 דקות הקמה." aria-label="שירות 24/7. 2 דקות הקמה.">שירות 24/7.</em>',
     'idx.lead': 'Seravi מקימה ומפעילה עבורכם את אתר ה-Nightscout. בלי שרתים, בלי הגדרות, בלי לחץ — פשוט מתחברים ומתחילים.',
     'idx.ctaTrial': 'להתחיל 30 ימי ניסיון חינם ←',
     'idx.ctaHow': 'איך זה עובד',
@@ -549,7 +549,12 @@
       '[dir=rtl] .choice{text-align:right}' +
       '[dir=rtl] #secret:placeholder-shown,[dir=rtl] #srcSecret:placeholder-shown,[dir=rtl] #newSecret:placeholder-shown{direction:rtl}' +
       // index modal close button
-      '[dir=rtl] .modal-close{right:auto;left:18px}';
+      '[dir=rtl] .modal-close{right:auto;left:18px}' +
+      '.h1-line{white-space:nowrap;display:inline-block}' +
+      '.hero-grid>*{min-width:0}' +
+      '.typed{display:inline-block;min-height:1.15em;white-space:nowrap}' +
+      '.typed::after{content:"";display:inline-block;width:.06em;height:.85em;margin-inline-start:.08em;background:currentColor;vertical-align:-.06em;animation:typedCaret .9s steps(1) infinite}' +
+      '@keyframes typedCaret{50%{opacity:0}}';
     var fonts = document.createElement('link');
     fonts.rel = 'stylesheet';
     fonts.href = 'https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap';
@@ -599,6 +604,51 @@
       slots[s].appendChild(b);
     }
     root.classList.remove('i18n-pending');
+    startHeadline();
+  }
+
+  // Headline extras: keep .h1-line on one line, and type out the rotating words
+  function startHeadline() {
+    var line = document.querySelector('.h1-line');
+    if (line) {
+      var h1 = line.parentNode;
+      var fit = function () {
+        h1.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(h1).fontSize);
+        var guard = 0;
+        while (line.offsetWidth > h1.clientWidth && size > 16 && guard++ < 60) {
+          size -= 1;
+          h1.style.fontSize = size + 'px';
+        }
+      };
+      fit();
+      window.addEventListener('resize', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
+    var el = document.querySelector('.typed[data-words]');
+    if (!el) return;
+    var words = el.getAttribute('data-words').split('|');
+    if (words.length < 2) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w = 0, n = words[0].length, deleting = true;
+    if (still) {
+      setInterval(function () { w = (w + 1) % words.length; el.textContent = words[w]; }, 3000);
+      return;
+    }
+    function tick() {
+      var word = words[w];
+      if (deleting) {
+        n--;
+        el.textContent = word.slice(0, n);
+        if (n === 0) { deleting = false; w = (w + 1) % words.length; return setTimeout(tick, 350); }
+        return setTimeout(tick, 45);
+      }
+      n++;
+      el.textContent = words[w].slice(0, n);
+      if (n === words[w].length) { deleting = true; return setTimeout(tick, 2200); }
+      setTimeout(tick, 95);
+    }
+    setTimeout(tick, 2200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPage);
