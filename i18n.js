@@ -101,8 +101,8 @@
 
     /* index: hero */
     'idx.eyebrow': 'אחסון Nightscout מנוהל',
-    'idx.h1': '<span class="h1-line">יצירת נייטסקאוט מאובטח!</span><br><em class="typed" data-words="שירות 24/7.|2 דקות הקמה." aria-label="שירות 24/7. 2 דקות הקמה.">שירות 24/7.</em>',
-    'idx.lead': 'Seravi מקימה ומפעילה עבורכם את אתר ה-Nightscout. בלי שרתים, בלי הגדרות, בלי לחץ — פשוט מתחברים ומתחילים.',
+    'idx.h1': '<span class="h1-line">יצירת נייטסקאוט מאובטח!</span><br><em class="typed" data-words="שירות 24/7.|1-2 דקות הקמה." aria-label="שירות 24/7. 1-2 דקות הקמה.">שירות 24/7.</em>',
+    'idx.lead': 'Seravi מייצרת עבורכם חשבון נייטסקאוט מאובטח ואמין תוך <span style="white-space:nowrap">1-2 דקות!!</span>',
     'idx.ctaTrial': 'להתחיל 30 ימי ניסיון חינם ←',
     'idx.ctaHow': 'איך זה עובד',
     'idx.re1': '30 ימים חינם',
@@ -525,6 +525,11 @@
   var css =
     '.lang-toggle{font-family:inherit;font-size:.85rem;color:var(--ink-soft,#4a5b58);background:none;border:1.5px solid rgba(28,43,41,.15);padding:6px 12px;border-radius:999px;cursor:pointer;line-height:1.2;white-space:nowrap}' +
     '.lang-toggle:hover{border-color:var(--teal,#16635a);color:var(--teal,#16635a)}' +
+    '.logo-lang{display:inline-flex;align-items:center;gap:12px}' +
+    'select.lang-toggle{-webkit-appearance:none;appearance:none;padding-inline-end:26px;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M1 1l4 4 4-4%27 fill=%27none%27 stroke=%27%234a5b58%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") no-repeat right 10px center}' +
+    '[dir=rtl] select.lang-toggle{background-position:left 10px center;padding:6px 12px 6px 26px}' +
+    '@media(max-width:880px){.logo-lang{gap:7px}select.lang-toggle,[dir=rtl] select.lang-toggle{padding-top:5px;padding-bottom:5px;font-size:.78rem}.nav-cta .btn{padding:9px 12px;font-size:.84rem}}' +
+    '.lang-slot:empty{display:none}' +
     '@media(max-width:880px){.nav-cta{gap:8px}.nav-cta .btn{padding:10px 15px;font-size:.88rem;white-space:nowrap}.lang-toggle{padding:5px 9px;font-size:.8rem}}';
   if (isHe) {
     css +=
@@ -592,16 +597,32 @@
         if (LEGAL[href]) links[m].setAttribute('href', LEGAL[href]);
       }
     }
-    // Language button(s)
-    var slots = document.querySelectorAll('.lang-slot');
-    for (var s = 0; s < slots.length; s++) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'lang-toggle';
-      b.textContent = isHe ? 'English' : 'עברית';
-      b.setAttribute('aria-label', isHe ? 'Switch to English' : 'מעבר לעברית');
-      b.addEventListener('click', function () { window.SERAVI.setLang(isHe ? 'en' : 'he'); });
-      slots[s].appendChild(b);
+    // Language dropdown: sits right next to the logo (falls back to .lang-slot)
+    var makeSelect = function () {
+      var sel = document.createElement('select');
+      sel.className = 'lang-toggle';
+      sel.setAttribute('aria-label', isHe ? 'שפה' : 'Language');
+      var opts = [['he', 'עברית'], ['en', 'English']];
+      for (var o = 0; o < opts.length; o++) {
+        var op = document.createElement('option');
+        op.value = opts[o][0];
+        op.textContent = opts[o][1];
+        if (opts[o][0] === lang) op.selected = true;
+        sel.appendChild(op);
+      }
+      sel.addEventListener('change', function () { window.SERAVI.setLang(sel.value); });
+      return sel;
+    };
+    var logo = document.querySelector('nav .logo, header .logo') || document.querySelector('.logo');
+    if (logo && logo.parentNode) {
+      var wrap = document.createElement('span');
+      wrap.className = 'logo-lang';
+      logo.parentNode.insertBefore(wrap, logo);
+      wrap.appendChild(logo);
+      wrap.appendChild(makeSelect());
+    } else {
+      var slots = document.querySelectorAll('.lang-slot');
+      if (slots.length) slots[0].appendChild(makeSelect());
     }
     root.classList.remove('i18n-pending');
     startHeadline();
