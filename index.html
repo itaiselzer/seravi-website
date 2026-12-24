@@ -154,7 +154,7 @@
 <style>
   :root{
     --bg:#f6f4ee;--bg-2:#efece3;--ink:#1c2b29;--ink-soft:#4a5b58;--teal:#16635a;
-    --teal-deep:#0e453f;--sand:#e7e1d3;--glow:#cfe7df;--accent:#d98b5f;--white:#fffdf8;--radius:18px;--maxw:1100px;
+    --teal-deep:#0e453f;--sand:#e7e1d3;--glow:#cfe7df;--accent:#d98b5f;--white:#fffdf8;--radius:18px;--maxw:1320px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -206,6 +206,23 @@
   .android .btn{position:absolute;right:-.4em;top:10em;width:.4em;height:4.5em;border-radius:0 .3em .3em 0;background:#3b3f45}
   .phones .mascot{position:absolute;left:-7em;bottom:-4em;width:15em;height:auto;z-index:4;filter:drop-shadow(0 10px 14px rgba(14,69,63,.25))}
   .strip{background:var(--ink);color:#cdd8d4;padding:20px 0}
+  /* First screen: hero + banner fill exactly one screen on computers */
+  @media(min-width:881px){
+    .first-screen{min-height:calc(100vh - 73px);min-height:calc(100dvh - 73px);display:flex;flex-direction:column}
+    .first-screen .hero{flex:1;display:flex;align-items:center;padding:36px 0 44px}
+    .first-screen .hero>.wrap{width:100%}
+    .hero-grid{gap:clamp(54px,8vw,140px)}
+    .phones{justify-self:end;font-size:clamp(6.4px,calc((100vh - 235px)/60),11.5px);margin-inline-start:7em}
+  }
+  @media(min-width:881px) and (max-height:840px){
+    .first-screen .hero{padding:18px 0 24px}
+    .hero h1{font-size:clamp(2.2rem,4vw,3rem);margin-bottom:14px}
+    .hero .eyebrow{margin-bottom:14px}
+    .hero p.lead{margin-bottom:22px}
+    .hero-cta{gap:10px}
+    #startBtnHero{padding:13px 26px}
+    .phones{font-size:clamp(6px,calc((100vh - 205px)/60),11.5px)}
+  }
   .strip .wrap{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;font-size:.92rem;align-items:center}
   .strip b{color:#fff;font-weight:600}
   section.block{padding:92px 0}
@@ -303,6 +320,7 @@
     </div>
   </div>
 </nav>
+<div class="first-screen">
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -763,6 +781,7 @@
     <span data-i18n="idx.strip2"><b>Automatic backups</b> every few hours</span>
     <span data-i18n="idx.strip3"><b>Always up to date</b> with the latest Nightscout</span>
   </div>
+</div>
 </div>
 <section class="block" id="how">
   <div class="wrap">
