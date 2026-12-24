@@ -250,6 +250,14 @@
   .rr-item{display:flex;align-items:center;gap:10px;padding:0 26px;font-size:.92rem;color:var(--ink);white-space:nowrap;border-inline-end:1px solid rgba(28,43,41,.1)}
   img.rr-av{object-fit:cover}
   .rr-av{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .rr-item{cursor:pointer}
+  .rr-pop{position:fixed;z-index:80;display:flex;align-items:center;gap:16px;max-width:min(440px,calc(100vw - 24px));background:var(--white);border:1px solid rgba(28,43,41,.1);border-radius:18px;padding:18px 22px;box-shadow:0 24px 50px -20px rgba(14,69,63,.45);animation:rrPop .16s ease-out}
+  .rr-pop[hidden]{display:none}
+  @keyframes rrPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+  .rr-pop .rr-av.big{width:72px;height:72px;font-size:1.9rem}
+  .rr-pop-text{font-size:1.12rem;line-height:1.45;color:var(--ink);margin:2px 0 6px}
+  .rr-pop-name{font-size:.92rem;color:var(--ink-soft);font-weight:500}
+  .rr-pop .rr-stars{font-size:1.1rem}
   .rr-stars{color:#f2b705;letter-spacing:1px;font-size:.95rem}
   .rr-stars b{color:#d9d4c6;font-weight:400}
   .rr-name{color:var(--ink-soft);font-size:.85rem}
@@ -594,6 +602,28 @@
     var half = track.children.length;
     for(var i = 0; i < half; i++) track.appendChild(track.children[i].cloneNode(true));
     track.style.animationDuration = Math.max(25, track.scrollWidth / 2 / 45) + 's';
+    // hovering (or tapping) a review opens a larger card with the photo and the full message
+    var pop = document.createElement('div'); pop.className = 'rr-pop'; pop.hidden = true; document.body.appendChild(pop);
+    var openFor = function(item){
+      pop.innerHTML = '';
+      pop.dir = item.dir;
+      var av = item.querySelector('.rr-av'); if(av){ var big = av.cloneNode(true); big.classList.add('big'); big.removeAttribute('width'); big.removeAttribute('height'); pop.appendChild(big); }
+      var body = document.createElement('div');
+      var st = item.querySelector('.rr-stars'); if(st) body.appendChild(st.cloneNode(true));
+      var q = document.createElement('p'); q.className = 'rr-pop-text'; q.textContent = item.querySelector('span:not(.rr-av):not(.rr-stars):not(.rr-name)').textContent; body.appendChild(q);
+      var nm = item.querySelector('.rr-name'); if(nm){ var n2 = document.createElement('p'); n2.className = 'rr-pop-name'; n2.textContent = nm.textContent.replace(/^—\s*/, ''); body.appendChild(n2); }
+      pop.appendChild(body);
+      pop.hidden = false;
+      var r = item.getBoundingClientRect(), b = box.getBoundingClientRect(), w = pop.offsetWidth;
+      var left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width/2 - w/2));
+      pop.style.left = left + 'px'; pop.style.top = (b.bottom + 10) + 'px';
+    };
+    var close = function(){ pop.hidden = true; };
+    track.addEventListener('mouseover', function(e){ var it = e.target.closest('.rr-item'); if(it) openFor(it); });
+    box.addEventListener('mouseleave', close);
+    track.addEventListener('click', function(e){ var it = e.target.closest('.rr-item'); if(it){ e.stopPropagation(); openFor(it); } });
+    document.addEventListener('click', close);
+    window.addEventListener('scroll', close, { passive: true });
   })();
   // Tiny owl: perches on the hero label, then after 2s flies to the highlighted word in the heading, loops around it, and lands on the trial button
   (function(){
