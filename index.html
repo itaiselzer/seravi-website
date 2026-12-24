@@ -229,6 +229,9 @@
   section.block{padding:92px 0}
   .section-head{text-align:center;max-width:640px;margin:0 auto 58px}
   .section-head .eyebrow{margin-bottom:18px}
+  /* tiny owl perched on the first letter of the hero label */
+  .hero .eyebrow{position:relative;margin-top:30px}
+  .hero .eyebrow::before{content:"";position:absolute;bottom:calc(100% - 9px);inset-inline-start:5px;width:28px;height:35px;background:url(/owl-full.svg) center bottom/contain no-repeat;pointer-events:none}
   .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:16px}
   .section-head p{color:var(--ink-soft);font-size:1.08rem}
   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -312,7 +315,7 @@
     <div class="nav-cta" id="navCtaLoggedOut">
       <span class="lang-slot"></span>
       <a href="#" id="signInLink" class="nav-links" style="color:var(--ink-soft);font-size:.95rem" data-i18n="idx.signIn">Sign in</a>
-      <a href="#" id="startBtn" class="btn" data-i18n="idx.signUp">Sign up / Sign in</a>
+      <a href="#" id="startBtn" class="btn" data-i18n="idx.signUp">Sign up</a>
     </div>
     <div class="nav-cta" id="navCtaLoggedIn" style="display:none">
       <span class="lang-slot"></span>

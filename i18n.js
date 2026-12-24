@@ -95,7 +95,7 @@
     'idx.navPricing': 'מחירים',
     'idx.navAbout': 'עלינו',
     'idx.signIn': 'התחברות',
-    'idx.signUp': 'הרשמה / התחברות',
+    'idx.signUp': 'הרשמה',
     'idx.dashboard': 'ללוח הבקרה ←',
     'idx.hi': 'שלום, {name}',
 
