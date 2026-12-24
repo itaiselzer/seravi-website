@@ -545,21 +545,31 @@
   // is empty the roller stays hidden. stars: 4 or 5. Use 'he' and/or 'en' text.
   //   { he: 'ההקמה לקחה שתי דקות', en: 'Setup took two minutes', name: 'Dana, Haifa', stars: 5 },
   var REVIEWS = window.SERAVI_REVIEWS || [
+    { he: 'אתר נפלא! ההקמה באמת מאוד פשוטה ונוחה לשימוש!', name: 'יונית ל.' },
+    { he: 'בניתי עבור הבן שלי, שירות מדהים בכל שעות היממה!', name: 'יובל א.' },
+    { he: 'כיף לדעת שיש אנשים טובים מאחור! עזרתם לי מאוד!', name: 'נועה כ.' },
+    { he: 'הכל באמת מאוד פשוט וקל לתפעל, הילדה לא חווה תקלות!', name: 'צחי ז.' },
+    { he: 'אלופים!!!! התקנתי והכל עובד כשורה', name: 'מורן מ.' },
   ];
   (function(){
     var box = document.getElementById('reviewsRoller'), track = document.getElementById('rrTrack');
-    var list = REVIEWS.filter(function(r){ return r && (SERAVI.isHe ? (r.he || r.en) : (r.en || r.he)); });
+    var list = REVIEWS.filter(function(r){ return r && (SERAVI.isHe ? (r.he || r.en) : r.en); });   // Hebrew-only reviews stay on the Hebrew site
     if(!box || !list.length) return;
     var build = function(){
       list.forEach(function(r){
         var item = document.createElement('span'); item.className = 'rr-item';
-        item.dir = SERAVI.isHe && r.he ? 'rtl' : 'ltr';
-        var n = Math.max(1, Math.min(5, r.stars || 5));
-        var st = document.createElement('span'); st.className = 'rr-stars'; st.setAttribute('aria-label', n + '/5');
-        st.appendChild(document.createTextNode('★★★★★'.slice(0, n)));
-        if(n < 5){ var g = document.createElement('b'); g.textContent = '★★★★★'.slice(0, 5 - n); st.appendChild(g); }
-        var tx = document.createElement('span'); tx.textContent = '“' + (SERAVI.isHe ? (r.he || r.en) : (r.en || r.he)) + '”';
-        item.appendChild(st); item.appendChild(tx);
+        var txt = SERAVI.isHe ? (r.he || r.en) : r.en;
+        item.dir = (txt === r.he) ? 'rtl' : 'ltr';
+        var st = null;
+        if(r.stars){   // stars are shown only when the customer gave a rating
+          var n = Math.max(1, Math.min(5, r.stars));
+          st = document.createElement('span'); st.className = 'rr-stars'; st.setAttribute('aria-label', n + '/5');
+          st.appendChild(document.createTextNode('★★★★★'.slice(0, n)));
+          if(n < 5){ var g = document.createElement('b'); g.textContent = '★★★★★'.slice(0, 5 - n); st.appendChild(g); }
+        }
+        var tx = document.createElement('span'); tx.textContent = '“' + txt + '”';
+        if(st) item.appendChild(st);
+        item.appendChild(tx);
         if(r.name){ var nm = document.createElement('span'); nm.className = 'rr-name'; nm.textContent = '— ' + r.name; item.appendChild(nm); }
         track.appendChild(item);
       });
