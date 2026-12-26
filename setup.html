@@ -184,9 +184,11 @@
     userCheck.className='check'; userCheck.textContent=T('su.checking', 'Checking availability…');
     checkTimer = setTimeout(async ()=>{
       try{
-        const { data, error } = await sb.from('sites').select('username').eq('username', v).maybeSingle();
+        // Server-side check: other customers' sites are hidden from the browser, so ask the database function
+        const { data: free, error } = await sb.rpc('username_available', { name: v });
+        if(userInput.value !== v) return;   // the visitor kept typing; a newer check is on its way
         if(error){ userCheck.className='check'; userCheck.textContent=''; userOK=true; refreshSubmit(); return; }
-        if(data){ userCheck.className='check bad'; userCheck.textContent=T('su.taken', 'Sorry, that address is taken.'); userOK=false; }
+        if(free === false){ userCheck.className='check bad'; userCheck.textContent=T('su.taken', 'Sorry, that address is taken.'); userOK=false; }
         else { userCheck.className='check ok'; userCheck.textContent=T('su.available', '✓ {addr} is available', { addr: v+'.seravi.eu' }); userOK=true; }
       }catch(e){ userCheck.className='check'; userCheck.textContent=''; userOK=true; }
       refreshSubmit();
