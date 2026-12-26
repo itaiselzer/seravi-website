@@ -329,6 +329,21 @@
     window.location.href = url;
   }
 
+  // WhatsApp welcome: asks the server to send it once the site is live. The server checks consent,
+  // sends at most one message per site, and does nothing until WhatsApp is connected.
+  let waWelcomeAsked = false;
+  function maybeSendWhatsAppWelcome(site){
+    if(waWelcomeAsked || !site || !site.whatsapp_phone || site.whatsapp_welcome_sent_at || !session) return;
+    waWelcomeAsked = true;
+    try{
+      fetch(SUPABASE_URL + '/functions/v1/whatsapp-welcome', {
+        method:'POST',
+        headers:{ 'Authorization':'Bearer '+session.access_token, 'apikey': SUPABASE_ANON, 'Content-Type':'application/json' },
+        body: JSON.stringify({ lang: SERAVI.isHe ? 'he' : 'en' })
+      }).catch(function(){});
+    }catch(e){}
+  }
+
   // New customer who chose a site name but has not started the trial yet: payment is the last step
   function showFinishPayment(site){
     document.getElementById('sitePanel').style.display='none';
@@ -432,6 +447,7 @@
     }
 
     if(site.status === 'active'){
+      maybeSendWhatsAppWelcome(site);
       document.getElementById('siteLive').style.display='inline-flex';
       document.getElementById('siteLiveText').textContent=T('db.live', 'Live');
       document.getElementById('siteMuted').textContent=T('db.siteReadyMuted', 'Your private Nightscout site is ready.');
