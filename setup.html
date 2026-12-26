@@ -189,7 +189,7 @@
       }
 
       await triggerFactory();
-      window.location.href = '/welcome.html';
+      window.location.href = '/dashboard.html';
 
     }catch(e){
       err.textContent=T('common.wrong', 'Something went wrong. Please try again.'); err.classList.add('show');
@@ -204,7 +204,7 @@
     user = session.user;
     try{
       const { data: existing } = await sb.from('sites').select('username').eq('user_id', user.id).maybeSingle();
-      if(existing){ window.location.href='/welcome.html'; return; }
+      if(existing){ window.location.href='/dashboard.html'; return; }
     }catch(e){}
     show('app');
   })();
