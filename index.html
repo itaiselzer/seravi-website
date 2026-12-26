@@ -737,9 +737,18 @@
   document.getElementById('appleBtn').addEventListener('click', function(){ signIn('apple'); });
   document.getElementById('authClose').addEventListener('click', closeAuth);
   modal.addEventListener('click', function(e){ if(e.target===modal) closeAuth(); });
-  function hook(id, plan){ const el=document.getElementById(id); if(el) el.addEventListener('click', function(e){ e.preventDefault(); openAuth(plan); }); }
-  hook('signInLink', null); hook('startBtn', null); hook('startBtnHero', null); hook('startBtnFinal', null);
-  document.querySelectorAll('.plan-btn').forEach(function(btn){ btn.addEventListener('click', function(e){ e.preventDefault(); openAuth(btn.dataset.plan); }); });
+  // Google Ads: count a "trial start click" once per visit (observation signal, not a signup)
+  function trackTrialClick(){
+    try{
+      if(sessionStorage.getItem('seravi_trial_click') === '1') return;
+      if(typeof gtag !== 'function') return;
+      gtag('event', 'conversion', { 'send_to': 'AW-646987078/aHJfCKjbwtUdEMb6wLQC', 'value': 1.0, 'currency': 'ILS' });
+      sessionStorage.setItem('seravi_trial_click', '1');
+    }catch(e){}
+  }
+  function hook(id, plan, track){ const el=document.getElementById(id); if(el) el.addEventListener('click', function(e){ e.preventDefault(); if(track) trackTrialClick(); openAuth(plan); }); }
+  hook('signInLink', null, false); hook('startBtn', null, true); hook('startBtnHero', null, true); hook('startBtnFinal', null, true);
+  document.querySelectorAll('.plan-btn').forEach(function(btn){ btn.addEventListener('click', function(e){ e.preventDefault(); trackTrialClick(); openAuth(btn.dataset.plan); }); });
   (async ()=>{
     try{
       const { data } = await sb.auth.getSession();
