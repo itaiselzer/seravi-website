@@ -325,7 +325,46 @@
     let url = LINKS[plan]; if(!url) return;
     if(currentEmail){ url += (url.indexOf('?')>-1?'&':'?') + 'prefilled_email=' + encodeURIComponent(currentEmail); }
     if(user && user.id){ url += '&client_reference_id=' + encodeURIComponent(user.id); }
+    try{ sessionStorage.setItem('seravi_checkout_started', String(Date.now())); }catch(e){}
     window.location.href = url;
+  }
+
+  // New customer who chose a site name but has not started the trial yet: payment is the last step
+  function showFinishPayment(site){
+    document.getElementById('sitePanel').style.display='none';
+    const panel = document.getElementById('planPanel');
+    panel.style.display='block';
+    const fqdn = site.subdomain || (site.username + '.seravi.eu');
+    panel.querySelector('h3').textContent = T('db.planLastH3', 'Last step: start your free trial');
+    panel.querySelector('p.muted').textContent = T('db.planLastMuted', '{site} is reserved for you. Pick a plan to start 30 days free, and we build your site right after.', { site: fqdn });
+  }
+  // Back from Stripe: the payment record can take a few seconds to arrive
+  function waitForPayment(site){
+    const panel = document.getElementById('planPanel');
+    const row = panel.querySelector('.planrow');
+    const p = panel.querySelector('p.muted');
+    row.style.display='none';
+    p.textContent = T('db.confirming', 'Confirming your payment details…');
+    let tries = 0;
+    const t = setInterval(async ()=>{
+      tries++;
+      try{
+        const { data: pay } = await sb.from('payments').select('*').eq('user_id', user.id).maybeSingle();
+        if(pay && (pay.status === 'active' || !pay.status)){
+          clearInterval(t);
+          try{ sessionStorage.removeItem('seravi_checkout_started'); }catch(e){}
+          currentBillingStatus = pay.status || 'active';
+          row.style.display='';
+          renderBilling(pay);
+          maybeFireConversion(pay.plan, pay.amount);
+          renderSite(site, currentBillingStatus);
+          await triggerFactory();
+          pollRow();
+          return;
+        }
+      }catch(e){}
+      if(tries >= 20){ clearInterval(t); row.style.display=''; showFinishPayment(site); }
+    }, 3000);
   }
 
   async function triggerFactory(){
@@ -797,13 +836,16 @@
     }catch(e){}
 
     if(!site){
-      if(payment && (payment.status === 'active' || !payment.status)){
-        window.location.href = '/setup.html';
-        return;
-      }
-      document.getElementById('planPanel').style.display='block';
+      // Onboarding order: choose the site name first, payment comes last
+      window.location.href = '/setup.html';
+      return;
     } else if(site.status === 'active'){
       renderSite(site, currentBillingStatus);
+    } else if(!payment){
+      showFinishPayment(site);
+      let started = 0;
+      try{ started = Number(sessionStorage.getItem('seravi_checkout_started') || 0); }catch(e){}
+      if(started && (Date.now() - started) < 60*60*1000){ waitForPayment(site); }
     } else {
       renderSite(site, currentBillingStatus);
       if(currentBillingStatus === 'active'){

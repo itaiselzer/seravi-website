@@ -73,9 +73,9 @@
 
 <main id="app">
   <div class="wrap">
-    <div class="step-label" data-i18n="su.step">Final step</div>
+    <div class="step-label" data-i18n="su.step">Step 1 of 2</div>
     <h1 class="title" data-i18n="su.h1">Set up your Nightscout site</h1>
-    <p class="lead" data-i18n="su.lead">Two quick details and we'll build your private site.</p>
+    <p class="lead" data-i18n="su.lead">Choose your site address and secret. Next you start your free trial, and then we build your private site.</p>
 
     <div class="panel" id="formPanel">
       <label for="username" data-i18n="su.userLabel">Choose your site address</label>
@@ -94,7 +94,14 @@
       <div class="check" id="secretCheck"></div>
       <p class="hint" data-i18n="su.secretHint">This protects your site. Keep it private — you'll use it to connect your CGM. Migrating from an existing Nightscout? Enter your current secret to keep your uploader working.</p>
 
-      <button class="submit" id="submitBtn" disabled data-i18n="su.create">Create my site</button>
+      <label for="phone"><span data-i18n="su.phoneLabel">WhatsApp number</span> <span style="font-weight:400;color:var(--ink-soft)" data-i18n="su.optional">(optional)</span></label>
+      <div class="inputrow">
+        <input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="+49 171 2345678" data-i18n-ph="su.phonePh" autocomplete="tel">
+      </div>
+      <div class="check" id="phoneCheck"></div>
+      <p class="hint" data-i18n="su.phoneHint">Add a number to get a welcome message on WhatsApp. By adding it you agree that Seravi may message you there about your site. Leave it empty to skip.</p>
+
+      <button class="submit" id="submitBtn" disabled data-i18n="su.create">Continue</button>
       <div class="formerr" id="formErr"></div>
     </div>
   </div>
@@ -110,10 +117,30 @@
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
   const RESERVED = ['www','api','app','admin','mail','ftp','dashboard','setup','login','seravi','support','help','status','blog','test','welcome','migrate'];
-  let user = null, session = null, userOK = false, secretOK = false, checkTimer = null;
+  let user = null, session = null, userOK = false, secretOK = false, phoneOK = true, checkTimer = null;
 
   function show(id){ ['loading','gate','app'].forEach(x=>{ document.getElementById(x).style.display = (x===id ? (x==='app'?'block':'flex') : 'none'); }); }
-  function refreshSubmit(){ document.getElementById('submitBtn').disabled = !(userOK && secretOK); }
+  function refreshSubmit(){ document.getElementById('submitBtn').disabled = !(userOK && secretOK && phoneOK); }
+
+  // Optional WhatsApp number -> digits with country code (no +), or null if it isn't a valid number
+  function normalizePhone(raw){
+    let v = (raw || '').replace(/[\s\-().]/g, '');
+    if(!v) return '';
+    if(v.indexOf('00') === 0) v = '+' + v.slice(2);
+    if(SERAVI.isHe && /^0\d{8,9}$/.test(v)) v = '+972' + v.slice(1);
+    if(!/^\+[1-9]\d{7,14}$/.test(v)) return null;
+    return v.slice(1);
+  }
+  const phoneInput = document.getElementById('phone');
+  const phoneCheck = document.getElementById('phoneCheck');
+  phoneInput.addEventListener('input', ()=>{
+    const n = normalizePhone(phoneInput.value);
+    if(n === null){
+      phoneOK = false; phoneCheck.className = 'check bad';
+      phoneCheck.textContent = T('su.phoneBad', 'Enter the full number with country code, for example +49 171 2345678.');
+    } else { phoneOK = true; phoneCheck.className = 'check'; phoneCheck.textContent = ''; }
+    refreshSubmit();
+  });
 
   const userInput = document.getElementById('username');
   const userCheck = document.getElementById('userCheck');
@@ -166,10 +193,11 @@
 
   document.getElementById('submitBtn').addEventListener('click', async ()=>{
     const btn=document.getElementById('submitBtn'); const err=document.getElementById('formErr');
-    err.classList.remove('show'); btn.disabled=true; btn.textContent=T('su.creating', 'Creating…');
+    err.classList.remove('show'); btn.disabled=true; btn.textContent=T('su.creating', 'Saving…');
     const username = userInput.value.trim();
     const secret = secretInput.value;
     const fqdn = username + '.seravi.eu';
+    const waPhone = normalizePhone(phoneInput.value);
     try{
       const { error } = await sb.from('sites').insert({
         user_id: user.id,
@@ -177,7 +205,9 @@
         username: username,
         api_secret: secret,
         status: 'pending',
-        subdomain: fqdn
+        subdomain: fqdn,
+        whatsapp_phone: waPhone || null,
+        whatsapp_opt_in_at: waPhone ? new Date().toISOString() : null
       });
       if(error){
         if((error.message||'').toLowerCase().includes('duplicate')){
@@ -185,7 +215,7 @@
         } else {
           err.textContent = T('su.wrongMsg', 'Something went wrong: ') + error.message;
         }
-        err.classList.add('show'); btn.disabled=false; btn.textContent=T('su.create', 'Create my site'); return;
+        err.classList.add('show'); btn.disabled=false; btn.textContent=T('su.create', 'Continue'); return;
       }
 
       await triggerFactory();
@@ -193,7 +223,7 @@
 
     }catch(e){
       err.textContent=T('common.wrong', 'Something went wrong. Please try again.'); err.classList.add('show');
-      btn.disabled=false; btn.textContent=T('su.create', 'Create my site');
+      btn.disabled=false; btn.textContent=T('su.create', 'Continue');
     }
   });
 
