@@ -356,6 +356,8 @@
   .prov-google:hover{border-color:var(--teal)}
   .prov-apple{background:#111;color:#fff;border:none}
   .prov-apple:hover{opacity:.85}
+  .prov-btn{position:relative}
+  .last-used{position:absolute;top:-9px;inset-inline-end:12px;background:var(--teal);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.02em;line-height:1;padding:4px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(22,99,90,.25);pointer-events:none}
   .faq{max-width:760px;margin:0 auto}
   .faq-item{background:var(--white);border:1px solid rgba(28,43,41,.08);border-radius:14px;margin-bottom:12px;padding:0 24px}
   .faq-item summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:500;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px}
@@ -733,6 +735,17 @@
     const { error } = await sb.auth.signInWithOAuth({ provider:provider, options:opts });
     if(error){ alert(SERAVI.t('idx.signInErr', "Sign-in isn't quite ready yet: ") + error.message); }
   }
+  // "Last used" tag on the sign-in option this browser signed in with before
+  (function(){
+    var last = null;
+    try{ last = localStorage.getItem('seravi_last_provider'); }catch(e){}
+    var btn = last === 'google' ? document.getElementById('googleBtn') : last === 'apple' ? document.getElementById('appleBtn') : null;
+    if(!btn) return;
+    var tag = document.createElement('span');
+    tag.className = 'last-used';
+    tag.textContent = SERAVI.t('idx.lastUsed', 'Last used');
+    btn.appendChild(tag);
+  })();
   document.getElementById('googleBtn').addEventListener('click', function(){ signIn('google'); });
   document.getElementById('appleBtn').addEventListener('click', function(){ signIn('apple'); });
   document.getElementById('authClose').addEventListener('click', closeAuth);

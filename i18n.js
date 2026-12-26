@@ -227,6 +227,7 @@
     'idx.mApple': 'המשך עם Apple',
     'idx.mLegal': 'בהמשך אתם מסכימים ל<a href="/terms-he.html" style="color:var(--teal);text-decoration:underline">תנאי השימוש</a> ול<a href="/privacy-he.html" style="color:var(--teal);text-decoration:underline">מדיניות הפרטיות</a>. ביטול בכל עת.',
     'idx.signInErr': 'ההתחברות עדיין לא מוכנה: ',
+    'idx.lastUsed': 'בשימוש אחרון',
 
     /* dashboard */
     'db.title': 'לוח הבקרה שלכם ב-Seravi',

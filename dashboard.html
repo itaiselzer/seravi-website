@@ -755,6 +755,14 @@
     session = data.session;
     if(!session){ show('gate'); return; }
     user = session.user;
+    // Remember which sign-in option worked, so the homepage can tag it "Last used"
+    try{
+      var prov = (user.app_metadata && user.app_metadata.provider) || '';
+      // if the account has more than one sign-in option linked, take the most recently used
+      var ids = (user.identities || []).slice().sort(function(a, b){ return String(b.last_sign_in_at || '').localeCompare(String(a.last_sign_in_at || '')); });
+      if(ids.length && ids[0].provider) prov = ids[0].provider;
+      if(prov === 'google' || prov === 'apple') localStorage.setItem('seravi_last_provider', prov);
+    }catch(e){}
     const m = user.user_metadata || {};
     const email = user.email || "—";
     currentEmail = (email!=="—") ? email : "";
