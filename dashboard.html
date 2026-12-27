@@ -34,9 +34,9 @@
   .btn.small{padding:9px 18px;font-size:.9rem;box-shadow:none}
   .btn.danger{background:transparent;color:var(--bad);box-shadow:none;border:1.5px solid rgba(180,69,47,.3)}
   .btn.danger:hover{background:rgba(180,69,47,.06);transform:none}
-  .backlink{display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft);font-size:.92rem;cursor:pointer;margin-bottom:36px;transition:color .2s}
-  .backlink:hover{color:var(--teal)}
-  .backlink svg{width:16px;height:16px}
+  .backlink{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--white);border:none;cursor:pointer;margin-bottom:36px;padding:0;box-shadow:0 10px 22px -12px rgba(22,99,90,.7);transition:transform .18s,background .2s}
+  .backlink:hover{background:var(--teal-deep);transform:translateY(-2px)}
+  .backlink svg{width:20px;height:20px}
   #loading,#gate{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
   .spinner{width:42px;height:42px;border:4px solid var(--glow);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -100,9 +100,7 @@
   .secret-msg.ok{color:var(--teal);display:block}
   .secret-msg.bad{color:var(--bad);display:block}
   .billing-actions{margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .btn.contact{background:#1f9d63;color:#fff;margin-inline-start:auto;text-decoration:none}
-  .btn.contact:hover{background:#177a4c}
-  .planopt .pmo{color:var(--teal);font-weight:600;font-size:.88rem;min-height:1.4em;margin-top:2px}
+  .btn.contact{margin-inline-start:auto;text-decoration:none}
   /* Advanced settings dropdown */
   .adv-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;border-top:1px solid rgba(28,43,41,.06);padding:16px 0 2px;margin-top:4px;cursor:pointer;font-family:inherit;font-size:.96rem;color:var(--ink-soft);transition:color .2s}
   .adv-toggle:hover{color:var(--teal)}
@@ -159,10 +157,9 @@
   <div class="wrap">
     <h1 class="hello" id="hello">Welcome 👋</h1>
     <p class="sub" id="email"></p>
-    <div class="backlink" id="backLink">
+    <button type="button" class="backlink" id="backLink" data-i18n-title="db.back" title="Back to main page" aria-label="Back to main page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      <span data-i18n="db.back">Back to main page</span>
-    </div>
+    </button>
 
     <div class="panel" id="sitePanel" style="display:none">
       <h3 data-i18n="db.siteH3">Your Nightscout site</h3>
@@ -278,9 +275,9 @@
       <h3 data-i18n="db.planH3">Choose your plan</h3>
       <p class="muted" data-i18n="db.planMuted">Start with 30 days free. Cancel any time during the trial — no charge.</p>
       <div class="planrow">
-        <div class="planopt" onclick="goCheckout('monthly')"><div class="pn" data-i18n="db.planMonthly">Monthly</div><div class="pp" data-i18n="db.ppMonthly">€5</div><div class="pmo" aria-hidden="true">&nbsp;</div><div class="pper" data-i18n="db.perMonthly">per month, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
-        <div class="planopt featured" onclick="goCheckout('yearly')"><span class="tagbest" data-i18n="db.bestValue">Best value</span><div class="pn" data-i18n="db.planYearly">Yearly</div><div class="pp" data-i18n="db.ppYearly">€50</div><div class="pmo" data-i18n="db.moYearly">= €4.17 per month</div><div class="pper" data-i18n="db.perYearly">per year, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
-        <div class="planopt" onclick="goCheckout('sixmonth')"><div class="pn" data-i18n="db.planSix">6 Months</div><div class="pp" data-i18n="db.ppSix">€27</div><div class="pmo" data-i18n="db.moSix">= €4.50 per month</div><div class="pper" data-i18n="db.perSix">every 6 months, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt" onclick="goCheckout('monthly')"><div class="pn" data-i18n="db.planMonthly">Monthly</div><div class="pp" data-i18n="db.ppMonthly">€5</div><div class="pper" data-i18n="db.perMonthly">per month, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt featured" onclick="goCheckout('yearly')"><span class="tagbest" data-i18n="db.bestValue">Best value</span><div class="pn" data-i18n="db.planYearly">Yearly</div><div class="pp" data-i18n="db.ppYearly">€50</div><div class="pper" data-i18n="db.perYearly">per year · €4.17/mo, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt" onclick="goCheckout('sixmonth')"><div class="pn" data-i18n="db.planSix">6 Months</div><div class="pp" data-i18n="db.ppSix">€27</div><div class="pper" data-i18n="db.perSix">every 6 months · €4.50/mo, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
       </div>
     </div>
 
