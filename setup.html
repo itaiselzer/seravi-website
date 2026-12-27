@@ -121,6 +121,7 @@
 
   const RESERVED = ['www','api','app','admin','mail','ftp','dashboard','setup','login','seravi','support','help','status','blog','test','welcome','migrate'];
   let user = null, session = null, userOK = false, secretOK = false, phoneOK = true, checkTimer = null;
+  let editing = null;   // set when someone with an unpaid reservation comes back to change their address
 
   function show(id){ ['loading','gate','app'].forEach(x=>{ document.getElementById(x).style.display = (x===id ? (x==='app'?'block':'flex') : 'none'); }); }
   function refreshSubmit(){ document.getElementById('submitBtn').disabled = !(userOK && secretOK && phoneOK); }
@@ -181,16 +182,17 @@
     clearTimeout(checkTimer);
     if(v.length < 3){ userCheck.className='check bad'; userCheck.textContent = v.length?T('su.tooShort', 'Too short (min 3 characters).'):''; return; }
     if(RESERVED.includes(v)){ userCheck.className='check bad'; userCheck.textContent=T('su.reserved', 'That name is reserved — pick another.'); return; }
+    if(editing && v === editing.username){ userCheck.className='check ok'; userCheck.textContent=T('su.yours', '✓ This is your current address'); userOK=true; refreshSubmit(); return; }
     userCheck.className='check'; userCheck.textContent=T('su.checking', 'Checking availability…');
     checkTimer = setTimeout(async ()=>{
       try{
         // Server-side check: other customers' sites are hidden from the browser, so ask the database function
         const { data: free, error } = await sb.rpc('username_available', { name: v });
         if(userInput.value !== v) return;   // the visitor kept typing; a newer check is on its way
-        if(error){ userCheck.className='check'; userCheck.textContent=''; userOK=true; refreshSubmit(); return; }
+        if(error){ userCheck.className='check bad'; userCheck.textContent=T('su.checkFailed', 'Couldn\u2019t check that address. Try again in a moment.'); userOK=false; refreshSubmit(); return; }
         if(free === false){ userCheck.className='check bad'; userCheck.textContent=T('su.taken', 'Sorry, that address is taken.'); userOK=false; }
         else { userCheck.className='check ok'; userCheck.textContent=T('su.available', '✓ {addr} is available', { addr: v+'.seravi.eu' }); userOK=true; }
-      }catch(e){ userCheck.className='check'; userCheck.textContent=''; userOK=true; }
+      }catch(e){ userCheck.className='check bad'; userCheck.textContent=T('su.checkFailed', 'Couldn\u2019t check that address. Try again in a moment.'); userOK=false; }
       refreshSubmit();
     }, 450);
   });
@@ -230,17 +232,30 @@
     const secret = secretInput.value;
     const fqdn = username + '.seravi.eu';
     const waPhone = normalizePhone();
+    // Final check at the moment of saving: never save an empty or malformed address
+    if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(username) || RESERVED.includes(username) || waPhone === null){
+      err.textContent = T('su.badAddr', 'Please choose a site address first (at least 3 letters or numbers).');
+      err.classList.add('show'); btn.textContent=T('su.create', 'Continue'); userOK=false; refreshSubmit(); return;
+    }
     try{
-      const { error } = await sb.from('sites').insert({
-        user_id: user.id,
-        email: user.email || null,
-        username: username,
-        api_secret: secret,
-        status: 'pending',
-        subdomain: fqdn,
-        whatsapp_phone: waPhone || null,
-        whatsapp_opt_in_at: waPhone ? new Date().toISOString() : null
-      });
+      let error = null;
+      if(editing){
+        const patch = { username: username, api_secret: secret, subdomain: fqdn };
+        if(waPhone){ patch.whatsapp_phone = waPhone; patch.whatsapp_opt_in_at = new Date().toISOString(); }
+        else { patch.whatsapp_phone = null; patch.whatsapp_opt_in_at = null; }
+        ({ error } = await sb.from('sites').update(patch).eq('user_id', user.id).eq('status', 'pending'));
+      } else {
+        ({ error } = await sb.from('sites').insert({
+          user_id: user.id,
+          email: user.email || null,
+          username: username,
+          api_secret: secret,
+          status: 'pending',
+          subdomain: fqdn,
+          whatsapp_phone: waPhone || null,
+          whatsapp_opt_in_at: waPhone ? new Date().toISOString() : null
+        }));
+      }
       if(error){
         if((error.message||'').toLowerCase().includes('duplicate')){
           err.textContent = T('su.dup', 'That address was just taken, or you already set up a site. Try another name.');
@@ -265,9 +280,22 @@
     session = data.session;
     user = session.user;
     try{
-      const { data: existing } = await sb.from('sites').select('username').eq('user_id', user.id).maybeSingle();
-      if(existing){ window.location.href='/dashboard.html'; return; }
-    }catch(e){}
+      const { data: rows } = await sb.from('sites').select('username,api_secret,status').eq('user_id', user.id).limit(1);
+      const existing = rows && rows[0];
+      if(existing){
+        // An account has one site. Coming back with ?change=1 is allowed only while it is still an unpaid reservation.
+        const wantsChange = /[?&]change=1/.test(location.search);
+        let paid = true;
+        if(wantsChange && existing.status === 'pending'){
+          const { data: pays } = await sb.from('payments').select('user_id').eq('user_id', user.id).limit(1);
+          paid = !!(pays && pays.length);
+        }
+        if(!wantsChange || existing.status !== 'pending' || paid){ window.location.href='/dashboard.html'; return; }
+        editing = existing;
+        userInput.value = existing.username; secretInput.value = existing.api_secret || '';
+        userInput.dispatchEvent(new Event('input')); secretInput.dispatchEvent(new Event('input'));
+      }
+    }catch(e){ window.location.href='/dashboard.html'; return; }
     show('app');
   })();
 </script>

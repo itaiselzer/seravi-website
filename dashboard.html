@@ -351,7 +351,12 @@
     panel.style.display='block';
     const fqdn = site.subdomain || (site.username + '.seravi.eu');
     panel.querySelector('h3').textContent = T('db.planLastH3', 'Last step: start your free trial');
-    panel.querySelector('p.muted').textContent = T('db.planLastMuted', '{site} is reserved for you. Pick a plan to start 30 days free, and we build your site right after.', { site: fqdn });
+    const p = panel.querySelector('p.muted');
+    p.textContent = T('db.planLastMuted', '{site} is reserved for you. Pick a plan to start 30 days free, and we build your site right after.', { site: fqdn }) + ' ';
+    const a = document.createElement('a');
+    a.href = '/setup.html?change=1'; a.textContent = T('db.changeAddr', 'Change address');
+    a.style.cssText = 'color:var(--teal);text-decoration:underline;white-space:nowrap';
+    p.appendChild(a);
   }
   // Back from Stripe: the payment record can take a few seconds to arrive
   function waitForPayment(site){
