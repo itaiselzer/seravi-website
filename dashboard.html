@@ -99,7 +99,10 @@
   .secret-msg{font-size:.9rem;margin-top:14px;display:none;text-align:center}
   .secret-msg.ok{color:var(--teal);display:block}
   .secret-msg.bad{color:var(--bad);display:block}
-  .billing-actions{margin-top:18px}
+  .billing-actions{margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn.contact{background:#1f9d63;color:#fff;margin-inline-start:auto;text-decoration:none}
+  .btn.contact:hover{background:#177a4c}
+  .planopt .pmo{color:var(--teal);font-weight:600;font-size:.88rem;min-height:1.4em;margin-top:2px}
   /* Advanced settings dropdown */
   .adv-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;border-top:1px solid rgba(28,43,41,.06);padding:16px 0 2px;margin-top:4px;cursor:pointer;font-family:inherit;font-size:.96rem;color:var(--ink-soft);transition:color .2s}
   .adv-toggle:hover{color:var(--teal)}
@@ -275,9 +278,9 @@
       <h3 data-i18n="db.planH3">Choose your plan</h3>
       <p class="muted" data-i18n="db.planMuted">Start with 30 days free. Cancel any time during the trial — no charge.</p>
       <div class="planrow">
-        <div class="planopt" onclick="goCheckout('monthly')"><div class="pn" data-i18n="db.planMonthly">Monthly</div><div class="pp" data-i18n="db.ppMonthly">€5</div><div class="pper" data-i18n="db.perMonthly">per month, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
-        <div class="planopt featured" onclick="goCheckout('yearly')"><span class="tagbest" data-i18n="db.bestValue">Best value</span><div class="pn" data-i18n="db.planYearly">Yearly</div><div class="pp" data-i18n="db.ppYearly">€50</div><div class="pper" data-i18n="db.perYearly">per year, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
-        <div class="planopt" onclick="goCheckout('sixmonth')"><div class="pn" data-i18n="db.planSix">6 Months</div><div class="pp" data-i18n="db.ppSix">€27</div><div class="pper" data-i18n="db.perSix">every 6 months, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt" onclick="goCheckout('monthly')"><div class="pn" data-i18n="db.planMonthly">Monthly</div><div class="pp" data-i18n="db.ppMonthly">€5</div><div class="pmo" aria-hidden="true">&nbsp;</div><div class="pper" data-i18n="db.perMonthly">per month, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt featured" onclick="goCheckout('yearly')"><span class="tagbest" data-i18n="db.bestValue">Best value</span><div class="pn" data-i18n="db.planYearly">Yearly</div><div class="pp" data-i18n="db.ppYearly">€50</div><div class="pmo" data-i18n="db.moYearly">= €4.17 per month</div><div class="pper" data-i18n="db.perYearly">per year, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
+        <div class="planopt" onclick="goCheckout('sixmonth')"><div class="pn" data-i18n="db.planSix">6 Months</div><div class="pp" data-i18n="db.ppSix">€27</div><div class="pmo" data-i18n="db.moSix">= €4.50 per month</div><div class="pper" data-i18n="db.perSix">every 6 months, after trial</div><span class="go" data-i18n="db.goTrial">Start free trial</span></div>
       </div>
     </div>
 
@@ -295,6 +298,7 @@
       <div class="billing-actions" id="billingActions" style="display:none">
         <button class="btn ghost small" id="planSettingsBtn" data-i18n="db.planSettings">Plan settings</button>
         <button class="btn small" id="reactivateBtn" style="display:none" data-i18n="db.reactivate">Reactivate subscription</button>
+        <a class="btn small contact" id="contactBtn" href="mailto:support@seravi.eu" data-i18n="db.contact">Contact us</a>
       </div>
     </div>
   </div>
@@ -480,7 +484,7 @@
     statusEl.textContent = STATUS_LABELS[status] || status;
     statusEl.className = 'planpill ' + (status === 'active' ? '' : 'bad');
 
-    document.getElementById('billingActions').style.display='block';
+    document.getElementById('billingActions').style.display='flex';
     document.getElementById('reactivateBtn').style.display = (status === 'active') ? 'none' : 'inline-flex';
   }
 
